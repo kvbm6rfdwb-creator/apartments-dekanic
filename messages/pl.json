@@ -46,14 +46,16 @@
   },
   "location": {
     "title": "Idealna lokalizacja",
-    "subtitle": "W sercu Bašky, kilka kroków od słynnej plaży, otoczeni zapierającymi dech widokami adriatyckimi.",
+    "subtitle": "W Bašce, na południu wyspy Krk, ze znaną plażą w zasięgu spaceru, wśród adriatyckich krajobrazów.",
     "directions": "Wyznacz trasę",
     "beach": "Plaża w Bašce",
     "supermarket": "Supermarket",
-    "ferry": "Prom do Loparu",
+    "ferry": "Prom na Rab (Valbiska)",
     "airport": "Lotnisko Rijeka",
     "map": "Mapa",
-    "openMap": "Otwórz w Mapach Google"
+    "openMap": "Otwórz w Mapach Google",
+    "walk": "{n} min pieszo",
+    "drive": "{n} min samochodem"
   },
   "contact": {
     "title": "Skontaktuj się",
@@ -70,7 +72,8 @@
     "countOnGoogle": "{count, plural, one {# opinia w Google} few {# opinie w Google} many {# opinii w Google} other {# opinii w Google}}"
   },
   "footer": {
-    "rights": "Wszelkie prawa zastrzeżone."
+    "rights": "Wszelkie prawa zastrzeżone.",
+    "privacy": "Prywatność"
   },
   "booking": {
     "back": "Wstecz",
@@ -118,12 +121,13 @@
     "errName": "Podaj imię i nazwisko.",
     "errEmail": "Podaj prawidłowy adres e-mail, na przykład imie@example.com.",
     "errPhone": "Podaj prawidłowy numer telefonu lub zostaw puste pole.",
-    "errDelivery": "Nie udało się dostarczyć prośby. Wyślij ją przez WhatsApp lub e-mail.",
+    "errDelivery": "Nie udało się dostarczyć zapytania. Wyślij je przez WhatsApp lub e-mail.",
     "errTaken": "Ten termin nie jest już dostępny. Wybierz inne daty.",
-    "errTooMany": "Zbyt wiele próśb. Odczekaj minutę i spróbuj ponownie.",
+    "errTooMany": "Zbyt wiele zapytań. Odczekaj minutę i spróbuj ponownie.",
     "sendByEmail": "Wyślij e-mailem",
     "sendByWhatsapp": "Wyślij przez WhatsApp",
-    "greeting": "Dzień dobry! Interesuje mnie {name}."
+    "greeting": "Dzień dobry! Interesuje mnie {name}.",
+    "privacyLink": "Jak wykorzystujemy Twoje dane"
   },
   "calendar": {
     "loading": "Ładowanie dostępności…",
@@ -218,7 +222,7 @@
     "beachAccess": "Dostęp do plaży",
     "beachTowels": "Ręczniki plażowe",
     "beachChairs": "Leżaki",
-    "beachUmbrella": "Parasol",
+    "beachUmbrella": "Parasol plażowy",
     "bikes": "Rowery",
     "seaView": "Widok na morze",
     "mountainView": "Widok na góry",

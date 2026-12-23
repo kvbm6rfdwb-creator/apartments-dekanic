@@ -46,14 +46,16 @@
   },
   "location": {
     "title": "Perfektní poloha",
-    "subtitle": "V srdci Bašky, pár kroků od slavné pláže a obklopeni úchvatnou jadranskou scenérií.",
+    "subtitle": "V Bašce na jihu ostrova Krk, se známou pláží v docházkové vzdálenosti, uprostřed jadranské krajiny.",
     "directions": "Navigovat",
     "beach": "Pláž v Bašce",
     "supermarket": "Supermarket",
-    "ferry": "Trajekt do Loparu",
+    "ferry": "Trajekt na Rab (Valbiska)",
     "airport": "Letiště Rijeka",
     "map": "Mapa",
-    "openMap": "Otevřít v Mapách Google"
+    "openMap": "Otevřít v Mapách Google",
+    "walk": "{n} min pěšky",
+    "drive": "{n} min autem"
   },
   "contact": {
     "title": "Kontaktujte nás",
@@ -70,7 +72,8 @@
     "countOnGoogle": "{count, plural, one {# recenze na Googlu} few {# recenze na Googlu} other {# recenzí na Googlu}}"
   },
   "footer": {
-    "rights": "Všechna práva vyhrazena."
+    "rights": "Všechna práva vyhrazena.",
+    "privacy": "Ochrana osobních údajů"
   },
   "booking": {
     "back": "Zpět",
@@ -118,12 +121,13 @@
     "errName": "Zadejte celé jméno.",
     "errEmail": "Zadejte platnou e-mailovou adresu, například jmeno@example.com.",
     "errPhone": "Zadejte platné telefonní číslo, nebo pole nechte prázdné.",
-    "errDelivery": "Vaši žádost se nepodařilo doručit. Pošlete ji prosím přes WhatsApp nebo e-mailem.",
+    "errDelivery": "Vaši poptávku se nepodařilo doručit. Pošlete ji prosím přes WhatsApp nebo e-mailem.",
     "errTaken": "Tento termín už není volný. Vyberte prosím jiný.",
     "errTooMany": "Příliš mnoho požadavků. Počkejte minutu a zkuste to znovu.",
     "sendByEmail": "Poslat e-mailem",
     "sendByWhatsapp": "Poslat přes WhatsApp",
-    "greeting": "Dobrý den, mám zájem o {name}."
+    "greeting": "Dobrý den, mám zájem o {name}.",
+    "privacyLink": "Jak používáme vaše údaje"
   },
   "calendar": {
     "loading": "Načítání dostupnosti…",

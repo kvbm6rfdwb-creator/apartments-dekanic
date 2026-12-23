@@ -46,14 +46,16 @@
   },
   "location": {
     "title": "Perfect Location",
-    "subtitle": "Nestled in the heart of Baška, steps away from the famous beach and surrounded by stunning Adriatic scenery.",
+    "subtitle": "In Baška, on the south of Krk, within walking distance of the well-known beach and surrounded by Adriatic scenery.",
     "directions": "Get Directions",
     "beach": "Baška beach",
     "supermarket": "Supermarket",
-    "ferry": "Ferry to Lopar",
+    "ferry": "Car ferry to Rab (Valbiska)",
     "airport": "Rijeka Airport",
     "map": "Map",
-    "openMap": "Open in Google Maps"
+    "openMap": "Open in Google Maps",
+    "walk": "{n} min walk",
+    "drive": "{n} min drive"
   },
   "contact": {
     "title": "Get in Touch",
@@ -70,7 +72,8 @@
     "countOnGoogle": "{count, plural, one {# Google review} other {# Google reviews}}"
   },
   "footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "privacy": "Privacy"
   },
   "booking": {
     "back": "Back",
@@ -123,7 +126,8 @@
     "errTooMany": "Too many requests. Please wait a minute and try again.",
     "sendByEmail": "Send by email",
     "sendByWhatsapp": "Send by WhatsApp",
-    "greeting": "Hello! I am interested in {name}."
+    "greeting": "Hello! I am interested in {name}.",
+    "privacyLink": "How your details are used"
   },
   "calendar": {
     "loading": "Loading availability…",

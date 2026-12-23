@@ -46,14 +46,16 @@
   },
   "location": {
     "title": "Popolna lokacija",
-    "subtitle": "V srcu Baške, le nekaj korakov od znane plaže in obkroženi z osupljivim jadranskim pokrajino.",
+    "subtitle": "V Baški, na jugu otoka Krk, z znano plažo, dosegljivo peš, sredi jadranske pokrajine.",
     "directions": "Pridobi navodila",
     "beach": "Plaža v Baški",
     "supermarket": "Supermarket",
-    "ferry": "Trajekt za Lopar",
+    "ferry": "Trajekt za Rab (Valbiska)",
     "airport": "Letališče Reka",
     "map": "Zemljevid",
-    "openMap": "Odpri v Google Zemljevidih"
+    "openMap": "Odpri v Google Zemljevidih",
+    "walk": "{n} min peš",
+    "drive": "{n} min z avtom"
   },
   "contact": {
     "title": "Stopite v stik",
@@ -70,7 +72,8 @@
     "countOnGoogle": "{count, plural, one {# mnenje na Googlu} two {# mnenji na Googlu} few {# mnenja na Googlu} other {# mnenj na Googlu}}"
   },
   "footer": {
-    "rights": "Vse pravice pridržane."
+    "rights": "Vse pravice pridržane.",
+    "privacy": "Zasebnost"
   },
   "booking": {
     "back": "Nazaj",
@@ -118,12 +121,13 @@
     "errName": "Vnesite ime in priimek.",
     "errEmail": "Vnesite veljaven e-poštni naslov, na primer ime@example.com.",
     "errPhone": "Vnesite veljavno telefonsko številko ali pustite prazno.",
-    "errDelivery": "Vaše zahteve ni bilo mogoče dostaviti. Pošljite jo prek WhatsAppa ali e-pošte.",
+    "errDelivery": "Vašega povpraševanja ni bilo mogoče dostaviti. Pošljite ga prek WhatsAppa ali e-pošte.",
     "errTaken": "Ti datumi niso več na voljo. Izberite druge datume.",
     "errTooMany": "Preveč zahtev. Počakajte minuto in poskusite znova.",
     "sendByEmail": "Pošlji po e-pošti",
     "sendByWhatsapp": "Pošlji prek WhatsAppa",
-    "greeting": "Pozdravljeni! Zanima me {name}."
+    "greeting": "Pozdravljeni! Zanima me {name}.",
+    "privacyLink": "Kako uporabljamo vaše podatke"
   },
   "calendar": {
     "loading": "Nalaganje razpoložljivosti…",

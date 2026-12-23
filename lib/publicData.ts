@@ -1,7 +1,8 @@
 import 'server-only';
 import { unstable_cache } from 'next/cache';
 import { loadSiteData, SITE_DATA_TAG } from './loadData';
-import type { Fee, Season } from './pricing';
+import type { GuestRates, MinStayRule, Pricing, Season } from './pricing';
+import { toNearby, type NearbyPlace } from './nearby';
 
 /**
  * The only shape of the site data that visitors may receive. The stored file also
@@ -25,7 +26,8 @@ export interface PublicApartment {
   parking: boolean;
   amenities: string[];
   images: string[];
-  pricing: { defaultNightly: number; seasons: Season[]; fees: Fee[] } | null;
+  pricing: Pricing | null;
+  minStayRules: MinStayRule[];
   minStay: number;
   /** Has real photos and basic facts, so it can be presented in full */
   complete: boolean;
@@ -37,7 +39,7 @@ export interface PublicReview {
 
 export interface PublicSite {
   apartments: PublicApartment[];
-  property: { name: string; address: string; phone: string; email: string; whatsapp: string; lat: number; lng: number };
+  property: { name: string; address: string; phone: string; email: string; whatsapp: string; lat: number; lng: number; nearby: NearbyPlace[] };
   site: { heroImage: string; heroTitle: string; heroSubtitle: string; heroButtonText: string; logoText: string };
   sections: string[];
   reviews: PublicReview[];
@@ -57,11 +59,32 @@ const ownText = (v: unknown) => (PLACEHOLDER.test(text(v)) ? '' : text(v));
 const isRealPhoto = (src: unknown): src is string =>
   typeof src === 'string' && src.trim() !== '' && !src.includes('images.unsplash.com');
 
-function toApartment(a: any, minimumStay: number): PublicApartment {
+const ratesOf = (v: any): GuestRates => Object.fromEntries(
+  Object.entries(v || {}).filter(([k, n]) => /^\d+$/.test(k) && num(n) > 0).map(([k, n]) => [k, num(n)]));
+
+function periodsOf(a: any): { seasons: Season[]; specials: Season[] } {
+  const clean = (list: any, date: RegExp): Season[] => (Array.isArray(list) ? list : [])
+    .filter((s: any) => date.test(s?.from) && date.test(s?.to) && num(s.nightly) > 0)
+    .map((s: any) => ({
+      from: s.from, to: s.to, nightly: num(s.nightly), guestRates: ratesOf(s.guestRates), minStay: num(s.minStay) || undefined,
+    }));
+  return {
+    seasons: clean(a.pricing?.seasons, /^\d{2}-\d{2}$/),
+    // The names stay private; only dates and prices are needed for a quote
+    specials: clean(a.pricing?.specials, /^\d{4}-\d{2}-\d{2}$/),
+  };
+}
+
+/** The "Minimum Stay Rules" of the admin panel. Older data kept the number inside each price season. */
+function minStayRulesOf(a: any): MinStayRule[] {
+  const list = Array.isArray(a.minStaySeasons) ? a.minStaySeasons : a.pricing?.seasons || [];
+  return list.filter((s: any) => s?.from && s?.to && num(s.minStay) > 0)
+    .map((s: any) => ({ from: s.from, to: s.to, minStay: num(s.minStay) }));
+}
+
+export function toApartment(a: any, minimumStay: number): PublicApartment {
   const images = (Array.isArray(a.images) ? a.images : []).filter(isRealPhoto);
-  const seasons: Season[] = (a.pricing?.seasons || [])
-    .filter((s: any) => s?.from && s?.to && num(s.nightly) > 0)
-    .map((s: any) => ({ from: s.from, to: s.to, nightly: num(s.nightly), minStay: num(s.minStay) || undefined }));
+  const { seasons, specials } = periodsOf(a);
   const defaultNightly = num(a.pricing?.defaultNightly);
   return {
     id: String(a.id),
@@ -82,12 +105,13 @@ function toApartment(a: any, minimumStay: number): PublicApartment {
     images,
     pricing: defaultNightly > 0 || seasons.length > 0
       ? {
-          defaultNightly, seasons,
+          defaultNightly, seasons, specials, guestRates: ratesOf(a.pricing?.guestRates),
           fees: (a.pricing?.fees || [])
             .filter((f: any) => f?.showGuest)
             .map((f: any) => ({ name: text(f.name), amount: num(f.amount), type: f.type, showGuest: true })),
         }
       : null,
+    minStayRules: minStayRulesOf(a),
     minStay: num(minimumStay) || 1,
     complete: images.length > 0 && (num(a.maxGuests) > 0 || num(a.bedrooms) > 0),
   };
@@ -107,6 +131,7 @@ export function toPublicSite(data: any): PublicSite {
       whatsapp: (text(p.whatsapp) || phone).replace(/\D/g, ''),
       lat: Number(p.mapLat ?? p.lat) || 44.9695,
       lng: Number(p.mapLng ?? p.lng) || 14.745222,
+      nearby: toNearby(p.nearby),
     },
     site: {
       // '/images/hero.jpg' is the setup default and was never uploaded
@@ -133,7 +158,7 @@ export function toPublicSite(data: any): PublicSite {
 /** Cached for five minutes and refreshed at once when the admin saves. */
 export const getPublicSite = unstable_cache(
   async () => toPublicSite(await loadSiteData()),
-  ['public-site'],
+  ['public-site-v2'],
   { tags: [SITE_DATA_TAG], revalidate: 300 },
 );
 

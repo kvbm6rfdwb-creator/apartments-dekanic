@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { parseISO, differenceInCalendarDays } from 'date-fns';
 import { loadSiteData, loadSiteDataForUpdate, saveSiteData } from '@/lib/loadData';
 import { parseBooking, stayOverlaps, type BookingInput } from '@/lib/booking';
+import { toApartment } from '@/lib/publicData';
 import { getAvailability } from '@/lib/availability';
 import { sendBookingEmail } from '@/lib/bookingEmail';
 import { calcPrice, minStayForDate } from '@/lib/pricing';
@@ -60,17 +61,20 @@ export async function POST(req: Request) {
   const apt = data.apartments?.find((a: any) => a.id === b.aptId);
   if (!apt) return fail('not_found', 404);
 
-  const capacity = (Number(apt.maxGuests) || 0) + (Number(apt.extraGuests) || 0);
+  // The same cleaned prices and rules that the guest's browser used
+  const terms = toApartment(apt, data.property?.minimumStay);
+  const capacity = terms.maxGuests + terms.extraGuests;
   if (capacity > 0 && b.guests > capacity) return fail('invalid', 400, { field: 'guests' });
 
   const from = parseISO(b.checkIn), to = parseISO(b.checkOut);
-  const minStay = minStayForDate(from, apt.pricing?.seasons, data.property?.minimumStay);
+  const minStay = minStayForDate(from, terms.minStayRules, terms.pricing?.specials, terms.minStay);
   if (differenceInCalendarDays(to, from) < minStay) return fail('min_stay', 400, { minStay });
 
   const { blocked, complete } = await getAvailability(apt, true);
   if (stayOverlaps(b.checkIn, b.checkOut, blocked)) return fail('dates_taken', 409);
 
-  const price = apt.pricing ? calcPrice(from, to, apt.pricing, b.guests) : null;
+  const price = terms.pricing
+    ? calcPrice(from, to, { ...terms.pricing, fees: apt.pricing?.fees || [] }, b.guests) : null;
   const note = complete
     ? 'Free in the connected calendars when sent'
     : 'NOT CHECKED: a connected calendar could not be read. Please check the dates.';

@@ -16,6 +16,7 @@ export default function Footer({ name, apartments }: { name: string; apartments:
               <Link href={`/${locale}/apartments/${a.slug}`} className="inline-block py-2.5 underline-offset-4 hover:underline">{a.name}</Link>
             </li>
           ))}
+          <li><Link href={`/${locale}/privacy`} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('privacy')}</Link></li>
         </ul>
         <p className="text-white/75">© {new Date().getFullYear()} {name}. {t('rights')}</p>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { includedCosts } from '@/lib/pricing';
 import { Plus, Trash2, TrendingUp, TrendingDown, DollarSign, Calendar, BarChart2, Home, BookOpen, Info, ChevronRight, ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react';
 
 // ─── Formatters ────────────────────────────────────────────────
@@ -34,7 +35,7 @@ const KPI_INFO: Record<string, { title: string; formula: string; why: string; be
   },
   netProfit: {
     title: 'Net Profit',
-    formula: 'Total Revenue − Platform Fees − All Expenses',
+    formula: 'Total Revenue − Platform Fees − Cleaning and other included costs − All Expenses',
     why: 'The actual money that stays in your pocket after paying Airbnb/Booking commissions and all operating costs.',
     benchmark: 'A healthy short-term rental targets 40–60% net profit margin.',
   },
@@ -59,7 +60,7 @@ const KPI_INFO: Record<string, { title: string; formula: string; why: string; be
   totalExpenses: {
     title: 'Total Expenses',
     formula: 'Sum of all expense entries in the selected period',
-    why: 'All operating costs: cleaning, utilities, maintenance, linen, insurance, taxes, etc. Understanding expense breakdown is key to improving margin.',
+    why: 'All costs you enter here: utilities, maintenance, linen, insurance, taxes, etc. The cleaning fee set in the apartment prices is already subtracted per booking, so do not enter it again.',
   },
   profitMargin: {
     title: 'Profit Margin',
@@ -216,9 +217,22 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
     date: new Date().toISOString().slice(0, 10), notes: '',
   });
 
-  const bookings: any[] = data.bookings || [];
   const expenses: any[] = data.expenses || [];
   const apartments = data.apartments || [];
+  // Reservations added in the Reservations tab use other field names than bookings added here
+  const bookings: any[] = useMemo(() => (data.bookings || [])
+    .filter((b: any) => !b.status || b.status === 'confirmed')
+    .map((b: any) => {
+      const aptId = b.aptId || b.apartment;
+      const fees = (data.apartments || []).find((a: any) => a.id === aptId)?.pricing?.fees;
+      return {
+        ...b, aptId,
+        totalRevenue: Number(b.totalRevenue ?? b.totalPrice ?? 0),
+        // Typed in for this booking, otherwise the costs included in the apartment's price
+        _included: Number(b.cleaningFee) > 0
+          ? Number(b.cleaningFee) : includedCosts(fees, nights(b.checkIn, b.checkOut), Number(b.guests) || 2),
+      };
+    }), [data.bookings, data.apartments]);
 
   const filteredBookings = useMemo(() => bookings.filter(b => {
     const aptMatch = filterApt === 'all' || b.aptId === filterApt;
@@ -232,7 +246,11 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
     return aptMatch && yearMatch;
   }), [expenses, filterApt, filterYear]);
 
-  const platformRates = data.property?.platformFeeRates || { airbnb: 0.03, booking: 0.15, governmentTax: 0 };
+  // The admin stores percentages: 15 means 15 %
+  const platformRates = useMemo(() => ({
+    airbnb: Number(data.property?.platformFeeRates?.airbnb ?? 3) / 100,
+    booking: Number(data.property?.platformFeeRates?.booking ?? 15) / 100,
+  }), [data.property?.platformFeeRates]);
 
   const kpi = useMemo(() => {
     // Auto-calculate platform fees from rates when not explicitly set
@@ -241,7 +259,8 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
       const rate = src === 'airbnb' ? platformRates.airbnb : src === 'booking' ? platformRates.booking : 0;
       const fee = Number(b.platformFee || 0);
       const revenue = Number(b.totalRevenue || 0);
-      const computedFee = fee > 0 ? fee : revenue * rate;
+      // A fee above the revenue was saved by an old calculation error
+      const computedFee = fee > 0 && fee <= revenue ? fee : revenue * rate;
       return { ...b, _computedPlatformFee: computedFee, _src: src };
     });
 
@@ -251,7 +270,8 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
     const bookingFees = bookingsWithFees.filter(b => b._src === 'booking').reduce((s, b) => s + Number(b._computedPlatformFee || 0), 0);
     const totalExpenses = filteredExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
     const netRevenue = totalRevenue - totalPlatformFees;
-    const netProfit = netRevenue - totalExpenses;
+    const includedTotal = filteredBookings.reduce((s, b) => s + b._included, 0);
+    const netProfit = netRevenue - includedTotal - totalExpenses;
     const totalNights = bookingsWithFees.reduce((s, b) => s + nights(b.checkIn, b.checkOut), 0);
     const adr = totalNights > 0 ? totalRevenue / totalNights : 0;
     const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
@@ -292,7 +312,7 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
     EXPENSE_CATEGORIES.forEach(c => { expByCategory[c] = 0; });
     filteredExpenses.forEach(e => { expByCategory[e.category] = (expByCategory[e.category] || 0) + Number(e.amount); });
 
-    return { totalRevenue, totalPlatformFees, airbnbFees, bookingFees, totalExpenses, netRevenue, netProfit, totalNights,
+    return { totalRevenue, includedTotal, totalPlatformFees, airbnbFees, bookingFees, totalExpenses, netRevenue, netProfit, totalNights,
              adr, profitMargin, occupancyRate, revPAR, monthlyRevenue, monthlyNights, aptRevenue, expByCategory, byPlatform };
   }, [filteredBookings, filteredExpenses, apartments, filterApt, filterYear, platformRates]);
 
@@ -390,7 +410,7 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
             <MetricCard id="totalRevenue" label="Total Revenue" value={fmt(kpi.totalRevenue)}
               sub="Gross before fees" valueColor="text-emerald-600" accent="border-l-emerald-400" />
             <MetricCard id="netProfit" label="Net Profit" value={fmt(kpi.netProfit)}
-              sub="After all deductions" valueColor={kpi.netProfit >= 0 ? 'text-emerald-600' : 'text-red-500'}
+              sub={`After ${fmt(kpi.includedTotal)} cleaning and included costs`} valueColor={kpi.netProfit >= 0 ? 'text-emerald-600' : 'text-red-500'}
               accent={kpi.netProfit >= 0 ? 'border-l-emerald-400' : 'border-l-red-400'} />
             <MetricCard id="adr" label="Avg. Daily Rate" value={fmtDec(kpi.adr)}
               sub={`${kpi.totalNights} nights`} accent="border-l-blue-300" />
@@ -560,7 +580,7 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
           )}
 
           {/* Empty state */}
-          {kpi.totalExpenses === 0 && (
+          {kpi.totalExpenses === 0 && filteredBookings.length === 0 && (
             <div className="bg-white rounded-2xl border border-stone-100 p-12 text-center"
               style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
               <div className="w-14 h-14 bg-stone-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -618,8 +638,8 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
                 <div className="grid grid-cols-2 gap-2">
                   <div><Label>Platform fee (€)</Label>
                     <Input type="number" value={newBooking.platformFee} onChange={(v:string) => setNewBooking(s => ({...s, platformFee: v}))} placeholder="0" /></div>
-                  <div><Label>Cleaning fee (€)</Label>
-                    <Input type="number" value={newBooking.cleaningFee} onChange={(v:string) => setNewBooking(s => ({...s, cleaningFee: v}))} placeholder="0" /></div>
+                  <div><Label>Cleaning cost (€)</Label>
+                    <Input type="number" value={newBooking.cleaningFee} onChange={(v:string) => setNewBooking(s => ({...s, cleaningFee: v}))} placeholder="From prices" /></div>
                 </div>
                 <div className="col-span-2"><Label>Notes</Label>
                   <Input value={newBooking.notes} onChange={(v:string) => setNewBooking(s => ({...s, notes: v}))} placeholder="Optional notes…" /></div>
@@ -671,7 +691,7 @@ export default function KPITab({ data, setData }: { data: any; setData: any }) {
                           <td className="py-3 px-4 text-stone-500 text-xs whitespace-nowrap">{b.checkIn} → {b.checkOut}</td>
                           <td className="py-3 px-4 text-right tabular-nums text-stone-700 text-sm font-medium">{n}</td>
                           <td className="py-3 px-4 text-right tabular-nums font-bold text-emerald-600 text-sm">{fmt(b.totalRevenue)}</td>
-                          <td className="py-3 px-4 text-right tabular-nums text-orange-500 text-sm">{b.platformFee > 0 ? fmt(b.platformFee) : <span className="text-stone-300">—</span>}</td>
+                          <td className="py-3 px-4 text-right tabular-nums text-orange-500 text-sm">{b.platformFee > 0 && b.platformFee <= b.totalRevenue ? fmt(b.platformFee) : <span className="text-stone-300">—</span>}</td>
                           <td className="py-3 px-4 text-right tabular-nums text-stone-500 text-xs">{fmtDec(adrVal)}</td>
                           <td className="py-3 px-4">
                             <span className={`px-2 py-1 rounded-lg text-[10px] font-bold ${

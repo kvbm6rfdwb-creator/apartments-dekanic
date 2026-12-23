@@ -1,5 +1,7 @@
 "use client";
 import React, { useState, useMemo, useEffect, useCallback, Component } from 'react';
+import { parseISO } from 'date-fns';
+import { calcPrice as quote } from '@/lib/pricing';
 import { ChevronLeft, ChevronRight, X, Download, Plus, Check } from 'lucide-react';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -32,29 +34,10 @@ function nights(ci: string, co: string) {
 function fmt(n: number) {
   return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
 }
-function calcPrice(apt: any, checkIn: string, checkOut: string): number {
-  if (!checkIn || !checkOut) return 0;
-  const n = nights(checkIn, checkOut);
-  if (n <= 0) return 0;
-  const pricing = apt?.pricing || {};
-  const defaultNightly = pricing.defaultNightly || 80;
-  const seasons = pricing.seasons || [];
-  function seasonForDate(ds: string) {
-    const md = ds.slice(5, 10);
-    for (const s of seasons) {
-      if (s.from <= s.to) { if (md >= s.from && md <= s.to) return s; }
-      else { if (md >= s.from || md <= s.to) return s; }
-    }
-    return null;
-  }
-  let total = 0;
-  const start = new Date(checkIn);
-  for (let i = 0; i < n; i++) {
-    const d = new Date(start); d.setDate(d.getDate() + i);
-    const s = seasonForDate(toISO(d));
-    total += s ? s.nightly : defaultNightly;
-  }
-  return total;
+function calcPrice(apt: any, checkIn: string, checkOut: string, guests: number): number {
+  if (!apt?.pricing || !checkIn || !checkOut || checkOut <= checkIn) return 0;
+  const { defaultNightly = 80, seasons = [], specials = [], guestRates, fees = [] } = apt.pricing;
+  return quote(parseISO(checkIn), parseISO(checkOut), { defaultNightly, seasons, specials, guestRates, fees }, guests).subtotal;
 }
 
 function exportCSV(bookings: Booking[]) {
@@ -138,7 +121,7 @@ function AddReservationDrawer({
   }, [open, initialCheckIn, initialApartmentId]);
 
   const apt = apartments.find(a => a.id === form.apartment);
-  const autoPrice = apt && form.checkIn && form.checkOut ? calcPrice(apt, form.checkIn, form.checkOut) : 0;
+  const autoPrice = apt && form.checkIn && form.checkOut ? calcPrice(apt, form.checkIn, form.checkOut, form.guests || 2) : 0;
   const n = form.checkIn && form.checkOut ? nights(form.checkIn, form.checkOut) : 0;
 
   const set = (k: keyof Booking, v: any) => setForm(f => ({ ...f, [k]: v }));

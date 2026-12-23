@@ -113,7 +113,7 @@ export default function BookingRequest({ apt, whatsapp, email }: Props) {
       setRange({ from: day, to: undefined });
       return;
     }
-    const min = minStayForDate(from, apt.pricing?.seasons, apt.minStay);
+    const min = minStayForDate(from, apt.minStayRules, apt.pricing?.specials, apt.minStay);
     if (differenceInCalendarDays(day, from) < min) {
       setNotice(t('minStayWarning', { n: min }));
       return;
@@ -323,6 +323,7 @@ export default function BookingRequest({ apt, whatsapp, email }: Props) {
         <div className="mt-6 space-y-5">
           {rows([...summary, ...contactRows])}
           {price && <PriceSummary price={price} />}
+          <p><a href={`/${siteLocale}/privacy`} target="_blank" className="link">{t('privacyLink')}</a></p>
           <p className="bg-karst-100 px-4 py-3">{t('noPaymentNow')}</p>
           <div role="alert">
             {failure && (

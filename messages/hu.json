@@ -46,14 +46,16 @@
   },
   "location": {
     "title": "Tökéletes helyszín",
-    "subtitle": "Baška szívében, a híres strand közvetlen közelében, lenyűgöző adriai környezetben.",
+    "subtitle": "Baškában, Krk szigetének déli részén, gyalog elérhető híres stranddal, adriai tájban.",
     "directions": "Útvonaltervezés",
     "beach": "Baškai strand",
     "supermarket": "Szupermarket",
-    "ferry": "Komp Loparba",
+    "ferry": "Autókomp Rab szigetére (Valbiska)",
     "airport": "Rijekai repülőtér",
     "map": "Térkép",
-    "openMap": "Megnyitás a Google Térképen"
+    "openMap": "Megnyitás a Google Térképen",
+    "walk": "{n} perc gyalog",
+    "drive": "{n} perc autóval"
   },
   "contact": {
     "title": "Lépjen kapcsolatba",
@@ -70,7 +72,8 @@
     "countOnGoogle": "{count, plural, other {# Google-vélemény}}"
   },
   "footer": {
-    "rights": "Minden jog fenntartva."
+    "rights": "Minden jog fenntartva.",
+    "privacy": "Adatvédelem"
   },
   "booking": {
     "back": "Vissza",
@@ -106,7 +109,7 @@
       "Adatok",
       "Megerősítés"
     ],
-    "requestTitle": "Kérjen szállást",
+    "requestTitle": "Foglalási kérelem",
     "fromPrice": "{price}-tól éjszakánként",
     "nightsCount": "{count, plural, one {# éjszaka} other {# éjszaka}}",
     "guestsCount": "{count, plural, one {# vendég} other {# vendég}}",
@@ -118,12 +121,13 @@
     "errName": "Adja meg a teljes nevét.",
     "errEmail": "Adjon meg érvényes e-mail-címet, például nev@example.com.",
     "errPhone": "Adjon meg érvényes telefonszámot, vagy hagyja üresen.",
-    "errDelivery": "A kérését nem sikerült elküldeni. Kérjük, küldje el WhatsAppon vagy e-mailben.",
+    "errDelivery": "A kérelmét nem sikerült elküldeni. Kérjük, küldje el WhatsAppon vagy e-mailben.",
     "errTaken": "Ezek a dátumok már nem elérhetők. Kérjük, válasszon másikat.",
     "errTooMany": "Túl sok kérés. Várjon egy percet, és próbálja újra.",
     "sendByEmail": "Küldés e-mailben",
     "sendByWhatsapp": "Küldés WhatsAppon",
-    "greeting": "Üdvözlöm! Érdekelne: {name}."
+    "greeting": "Üdvözlöm! Érdekelne: {name}.",
+    "privacyLink": "Hogyan használjuk az adatait"
   },
   "calendar": {
     "loading": "Elérhetőség betöltése…",
@@ -215,7 +219,7 @@
     "bbq": "Grillsütő",
     "outdoorFurniture": "Kerti bútor",
     "pool": "Medence",
-    "beachAccess": "Strandkijárat",
+    "beachAccess": "Strandhozzáférés",
     "beachTowels": "Strandtörölközők",
     "beachChairs": "Napozóágyak",
     "beachUmbrella": "Napernyő",

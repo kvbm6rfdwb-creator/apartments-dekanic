@@ -14,6 +14,8 @@ import SectionManager from '@/components/admin/SectionManager';
 import KPITab from '@/components/admin/KPITab';
 import BookingsTab from '@/components/admin/BookingsTab';
 import CRMTab from '@/components/admin/CRMTab';
+import PricingEditor, { MonthDay } from '@/components/admin/PricingEditor';
+import NearbyEditor from '@/components/admin/NearbyEditor';
 
 // ─── Types ────────────────────────────────────────────────────
 interface Site {
@@ -33,7 +35,7 @@ interface Apartment {
   amenities: string[];
   images: string[];
   ical: Record<string, string>;
-  pricing?: Record<string, number>;
+  pricing?: Record<string, any>;
   priceFrom?: number;
   [key: string]: any;
 }
@@ -314,24 +316,6 @@ export default function AdminPage() {
     setData(d => d ? { ...d, site: { ...d.site, [key]: value } } : d);
 
   
-  const updatePricing = (aptIdx: number, key: string, value: any) =>
-    setData(d => {
-      if (!d) return d;
-      const apts = [...d.apartments];
-      apts[aptIdx] = { ...apts[aptIdx], pricing: { ...(apts[aptIdx] as any).pricing, [key]: value } };
-      return { ...d, apartments: apts };
-    });
-
-  const updateSeason = (aptIdx: number, sIdx: number, key: string, value: any) =>
-    setData(d => {
-      if (!d) return d;
-      const apts = [...d.apartments];
-      const seasons = [...((apts[aptIdx] as any).pricing?.seasons || [])];
-      seasons[sIdx] = { ...seasons[sIdx], [key]: value };
-      apts[aptIdx] = { ...apts[aptIdx], pricing: { ...(apts[aptIdx] as any).pricing, seasons } };
-      return { ...d, apartments: apts };
-    });
-
   // ── Bookings helpers ──
   const removeBooking = (bIdx: number) => {
     setData((d: any) => ({ ...d, bookings: (d.bookings || []).filter((_: any, i: number) => i !== bIdx) }));
@@ -343,17 +327,6 @@ export default function AdminPage() {
       return { ...d, bookings: bk };
     });
   };
-
-  const addSeason = (aptIdx: number) =>
-    setData(d => {
-      if (!d) return d;
-      const apts = [...d.apartments];
-      const seasons = [...((apts[aptIdx] as any).pricing?.seasons || [])];
-      seasons.push({ name: 'New Season', from: '06-01', to: '08-31', nightly: 100, minStay: 3 });
-      apts[aptIdx] = { ...apts[aptIdx], pricing: { ...(apts[aptIdx] as any).pricing, seasons } };
-      return { ...d, apartments: apts };
-    });
-
 
   const updateFee = (aptIdx: number, fIdx: number, key: string, value: any) =>
     setData(d => {
@@ -403,15 +376,6 @@ export default function AdminPage() {
       const apts = [...d.apartments];
       const fees = ((apts[aptIdx] as any).pricing?.fees || []).filter((_: any, i: number) => i !== fIdx);
       apts[aptIdx] = { ...apts[aptIdx], pricing: { ...(apts[aptIdx] as any).pricing, fees } };
-      return { ...d, apartments: apts };
-    });
-
-  const removeSeason = (aptIdx: number, sIdx: number) =>
-    setData(d => {
-      if (!d) return d;
-      const apts = [...d.apartments];
-      const seasons = ((apts[aptIdx] as any).pricing?.seasons || []).filter((_: any, i: number) => i !== sIdx);
-      apts[aptIdx] = { ...apts[aptIdx], pricing: { ...(apts[aptIdx] as any).pricing, seasons } };
       return { ...d, apartments: apts };
     });
 
@@ -590,6 +554,10 @@ export default function AdminPage() {
                   <div><Label>Latitude</Label><Input type="text" value={String(data.property.mapLat ?? 44.9695)} onChange={v => updateProperty('mapLat', parseFloat(v))} placeholder="44.9695" /></div>
                   <div><Label>Longitude</Label><Input type="text" value={String(data.property.mapLng ?? 14.7452)} onChange={v => updateProperty('mapLng', parseFloat(v))} placeholder="14.7452" /></div>
                 </div>
+              </Section>
+
+              <Section title="Travel Times">
+                <NearbyEditor value={data.property.nearby} onChange={v => updateProperty('nearby', v)} />
               </Section>
 
               <Section title="Booking Rules">
@@ -1107,7 +1075,7 @@ export default function AdminPage() {
 
               <Section title="Minimum Stay Rules" defaultOpen={true}>
                 <p className="text-xs text-stone-400 -mt-1 mb-4">
-                  Set minimum night requirements per season. Guests will be blocked from booking shorter stays. Dates use MM-DD format.
+                  Set the minimum number of nights by arrival date. Guests cannot request shorter stays.
                 </p>
                 <div className="flex items-center justify-between mb-3">
                   <p className="text-xs font-bold text-stone-600 uppercase tracking-widest">Seasonal Minimum Stays</p>
@@ -1119,18 +1087,16 @@ export default function AdminPage() {
                 <div className="space-y-3">
                   {((apt as any).minStaySeasons || []).map((season: any, sIdx: number) => (
                     <div key={sIdx} className="bg-stone-50 rounded-2xl p-4 border border-stone-100">
-                      <div className="grid grid-cols-[1fr_72px_72px_72px_32px] gap-2 items-end">
+                      <div className="grid grid-cols-2 lg:grid-cols-[1fr_1.4fr_1.4fr_5rem_2rem] gap-2 items-end">
                         <div>
                           <Label>Season name</Label>
                           <Input value={season.name} onChange={v => updateMinStaySeason(idx, sIdx, 'name', v)} placeholder="High Season" />
                         </div>
                         <div>
-                          <Label>From (MM-DD)</Label>
-                          <Input value={season.from} onChange={v => updateMinStaySeason(idx, sIdx, 'from', v)} placeholder="07-01" />
+                          <MonthDay label="First arrival day" value={season.from} onChange={v => updateMinStaySeason(idx, sIdx, 'from', v)} />
                         </div>
                         <div>
-                          <Label>To (MM-DD)</Label>
-                          <Input value={season.to} onChange={v => updateMinStaySeason(idx, sIdx, 'to', v)} placeholder="08-31" />
+                          <MonthDay label="Last arrival day" value={season.to} onChange={v => updateMinStaySeason(idx, sIdx, 'to', v)} />
                         </div>
                         <div>
                           <Label>Min nights</Label>
@@ -1141,10 +1107,6 @@ export default function AdminPage() {
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
                         </button>
                       </div>
-                      <p className="text-[10px] text-stone-400 mt-2">
-                        {season.name}: {season.from} → {season.to} · min {season.minStay} nights
-                        {season.from > season.to ? ' · ⚠ Wraps year end' : ''}
-                      </p>
                     </div>
                   ))}
                   {!((apt as any).minStaySeasons?.length) && (
@@ -1179,71 +1141,18 @@ export default function AdminPage() {
               </Section>
 
               <Section title="Pricing" defaultOpen={true}>
-                <p className="text-xs text-stone-400 -mt-1 mb-4">
-                  Set your nightly rates. Add seasons to override the base price for specific periods.
-                  Dates use MM-DD format (e.g. 07-01 = July 1st). First matching season wins.
-                </p>
-                <div className="grid grid-cols-2 gap-4 mb-5">
-                  <div>
-                    <Label>Base nightly rate (€)</Label>
-                    <Input type="number" value={(apt as any).pricing?.defaultNightly ?? 80}
-                      onChange={v => updatePricing(idx, 'defaultNightly', Number(v))}
-                      placeholder="80" />
-                    <p className="text-xs text-stone-400 mt-1">Used when no season matches</p>
-                  </div>
+                <PricingEditor
+                  apt={apt} apartments={data.apartments}
+                  onChange={pricing => updateApt(idx, 'pricing', pricing)}
+                  onCopy={toId => updateApt(data.apartments.findIndex(x => x.id === toId), 'pricing', structuredClone(apt.pricing || {}))}
+                />
 
-                </div>
-
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-xs font-bold text-stone-600 uppercase tracking-widest">Seasonal Prices</p>
-                  <button type="button" onClick={() => addSeason(idx)}
-                    className="text-xs font-semibold text-sand-700 hover:text-sand-900 bg-sand-50 hover:bg-sand-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
-                    + Add season
-                  </button>
-                </div>
-
-                <div className="space-y-3">
-                  {((apt as any).pricing?.seasons || []).map((season: any, sIdx: number) => (
-                    <div key={sIdx} className="bg-stone-50 rounded-2xl p-4 border border-stone-100">
-                      <div className="grid grid-cols-[1fr_72px_72px_72px_32px] gap-2 items-end">
-                        <div>
-                          <Label>Season name</Label>
-                          <Input value={season.name} onChange={v => updateSeason(idx, sIdx, 'name', v)} placeholder="High Season" />
-                        </div>
-                        <div>
-                          <Label>From (MM-DD)</Label>
-                          <Input value={season.from} onChange={v => updateSeason(idx, sIdx, 'from', v)} placeholder="07-01" />
-                        </div>
-                        <div>
-                          <Label>To (MM-DD)</Label>
-                          <Input value={season.to} onChange={v => updateSeason(idx, sIdx, 'to', v)} placeholder="08-31" />
-                        </div>
-                        <div>
-                          <Label>€/night</Label>
-                          <Input type="number" value={season.nightly} onChange={v => updateSeason(idx, sIdx, 'nightly', Number(v))} placeholder="120" />
-                        </div>
-                        <button type="button" onClick={() => removeSeason(idx, sIdx)}
-                          className="mb-0.5 self-end text-stone-300 hover:text-red-500 transition-colors p-1.5 rounded-lg hover:bg-red-50">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                        </button>
-                      </div>
-                      <p className="text-[10px] text-stone-400 mt-2">
-                        {season.name}: {season.from} → {season.to} · €{season.nightly}/night
-                        {season.from > season.to ? ' · ⚠ Wraps year end (Oct→May style)' : ''}
-                      </p>
-                    </div>
-                  ))}
-                  {!((apt as any).pricing?.seasons?.length) && (
-                    <p className="text-xs text-stone-400 text-center py-4">No seasons yet — all dates use the base rate.</p>
-                  )}
-                </div>
-              
                 {/* ── Costs & Fees ── */}
                 <div className="mt-6 pt-5 border-t border-stone-100">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <p className="text-xs font-bold text-stone-700 uppercase tracking-widest">Costs & Fees</p>
-                      <p className="text-xs text-stone-400 mt-0.5">Add all your costs. Toggle the eye icon to control what guests see in the price breakdown.</p>
+                      <p className="text-xs text-stone-400 mt-0.5">Eye on: added to the guest's total, such as tourist tax. Eye off: already included in the nightly price, such as cleaning. Only you see it, and the KPI tab subtracts it from your earnings.</p>
                     </div>
                     <button type="button" onClick={() => addFee(idx)}
                       className="flex items-center gap-1.5 text-xs font-semibold text-sand-700 hover:text-sand-900 bg-sand-50 hover:bg-sand-100 border border-sand-200 px-3 py-2 rounded-xl transition-colors whitespace-nowrap">
@@ -1285,12 +1194,12 @@ export default function AdminPage() {
                           className="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-sand-200">
                           <option value="per_stay">Per stay (flat)</option>
                           <option value="per_night">Per night</option>
-                          <option value="per_person">Per person</option>
+                          <option value="per_person">Per person, per stay</option>
                         </select>
                         {/* Show guest toggle */}
                         <button
                           type="button"
-                          title={fee.showGuest ? 'Shown to guest — click to hide' : 'Hidden from guest — click to show'}
+                          title={fee.showGuest ? 'Added to the guest total. Click to include it in the price' : 'Included in the price. Click to add it to the guest total'}
                           onClick={() => updateFee(idx, fIdx, 'showGuest', !fee.showGuest)}
                           className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 border
                             ${fee.showGuest
@@ -1323,11 +1232,11 @@ export default function AdminPage() {
                     <div className="flex gap-4 mt-3 text-xs text-stone-400">
                       <span className="flex items-center gap-1.5">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#b97a3a" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        Shown in guest price breakdown
+                        Added to the guest's total
                       </span>
                       <span className="flex items-center gap-1.5">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a89885" strokeWidth="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-                        Hidden (host view only — for profit tracking)
+                        Included in the price (only you see it)
                       </span>
                     </div>
                   )}

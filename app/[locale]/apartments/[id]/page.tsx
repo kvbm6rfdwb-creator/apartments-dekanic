@@ -8,7 +8,7 @@ import { AMENITY_CATEGORIES } from '@/lib/amenities';
 import { translateContent } from '@/lib/translateContent';
 import { localeAlternates, ogLocale } from '@/lib/seo';
 import { SITE_URL } from '@/lib/siteUrl';
-import { fmtEur } from '@/lib/pricing';
+import { fmtEur, lowestRate } from '@/lib/pricing';
 import ApartmentFacts from '@/components/ApartmentFacts';
 import ApartmentGallery from '@/components/ApartmentGallery';
 import { ApartmentRow } from '@/components/ApartmentsSection';
@@ -61,8 +61,8 @@ export default async function ApartmentPage({ params }: Params) {
   ].filter(Boolean) as string[];
   const others = data.apartments.filter(a => a.id !== apt.id);
 
-  const rates = apt.pricing ? [apt.pricing.defaultNightly, ...apt.pricing.seasons.map(s => s.nightly)].filter(n => n > 0) : [];
-  const fromPrice = apt.complete && rates.length ? t('booking.fromPrice', { price: fmtEur(Math.min(...rates), locale) }) : '';
+  const lowest = apt.pricing ? lowestRate(apt.pricing) : 0;
+  const fromPrice = apt.complete && lowest ? t('booking.fromPrice', { price: fmtEur(lowest, locale) }) : '';
 
   const jsonLd = {
     '@context': 'https://schema.org',

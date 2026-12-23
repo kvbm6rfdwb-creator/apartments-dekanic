@@ -46,14 +46,16 @@
   },
   "location": {
     "title": "Perfekte Lage",
-    "subtitle": "Mitten im Herzen von Baška, wenige Schritte vom berühmten Strand und umgeben von atemberaubender Adrialandschaft.",
+    "subtitle": "In Baška im Süden der Insel Krk, der bekannte Strand ist zu Fuß erreichbar, umgeben von der Landschaft der Adria.",
     "directions": "Route berechnen",
     "beach": "Strand von Baška",
     "supermarket": "Supermarkt",
-    "ferry": "Fähre nach Lopar",
+    "ferry": "Autofähre nach Rab (Valbiska)",
     "airport": "Flughafen Rijeka",
     "map": "Karte",
-    "openMap": "In Google Maps öffnen"
+    "openMap": "In Google Maps öffnen",
+    "walk": "{n} Min. zu Fuß",
+    "drive": "{n} Min. mit dem Auto"
   },
   "contact": {
     "title": "Kontakt aufnehmen",
@@ -70,7 +72,8 @@
     "countOnGoogle": "{count, plural, one {# Google-Bewertung} other {# Google-Bewertungen}}"
   },
   "footer": {
-    "rights": "Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "privacy": "Datenschutz"
   },
   "booking": {
     "back": "Zurück",
@@ -123,7 +126,8 @@
     "errTooMany": "Zu viele Anfragen. Bitte warten Sie eine Minute und versuchen Sie es erneut.",
     "sendByEmail": "Per E-Mail senden",
     "sendByWhatsapp": "Per WhatsApp senden",
-    "greeting": "Hallo! Ich interessiere mich für {name}."
+    "greeting": "Hallo! Ich interessiere mich für {name}.",
+    "privacyLink": "Wie Ihre Daten verwendet werden"
   },
   "calendar": {
     "loading": "Verfügbarkeit wird geladen…",

@@ -46,14 +46,16 @@
   },
   "location": {
     "title": "Posizione perfetta",
-    "subtitle": "Nel cuore di Baška, a pochi passi dalla famosa spiaggia e immersi in uno splendido paesaggio adriatico.",
+    "subtitle": "A Baška, nel sud dell'isola di Krk, con la famosa spiaggia raggiungibile a piedi e circondati dal paesaggio adriatico.",
     "directions": "Ottieni indicazioni",
     "beach": "Spiaggia di Baška",
     "supermarket": "Supermercato",
-    "ferry": "Traghetto per Lopar",
+    "ferry": "Traghetto per Rab (Valbiska)",
     "airport": "Aeroporto di Fiume (Rijeka)",
     "map": "Mappa",
-    "openMap": "Apri in Google Maps"
+    "openMap": "Apri in Google Maps",
+    "walk": "{n} min a piedi",
+    "drive": "{n} min in auto"
   },
   "contact": {
     "title": "Contattaci",
@@ -70,7 +72,8 @@
     "countOnGoogle": "{count, plural, one {# recensione su Google} other {# recensioni su Google}}"
   },
   "footer": {
-    "rights": "Tutti i diritti riservati."
+    "rights": "Tutti i diritti riservati.",
+    "privacy": "Privacy"
   },
   "booking": {
     "back": "Indietro",
@@ -123,7 +126,8 @@
     "errTooMany": "Troppe richieste. Attendi un minuto e riprova.",
     "sendByEmail": "Invia per email",
     "sendByWhatsapp": "Invia su WhatsApp",
-    "greeting": "Salve! Sono interessato/a a {name}."
+    "greeting": "Salve! Sono interessato/a a {name}.",
+    "privacyLink": "Come vengono usati i tuoi dati"
   },
   "calendar": {
     "loading": "Caricamento disponibilità…",
