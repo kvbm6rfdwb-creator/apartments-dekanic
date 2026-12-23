@@ -18,3 +18,7 @@ build/
 .vercel
 
 .env*.local
+
+# local build info and the admin password written by the setup wizard
+*.tsbuildinfo
+data/setup.json

@@ -1,8 +1,11 @@
+import { addDays, differenceInCalendarDays, format } from 'date-fns';
+
 export interface Season {
-  name: string;
+  name?: string;
   from: string;   // "MM-DD"
   to:   string;   // "MM-DD"
   nightly: number;
+  minStay?: number;
 }
 export interface Fee {
   name:      string;
@@ -17,76 +20,69 @@ export interface Pricing {
   seasons:        Season[];
 }
 
-export function nightlyRateForDate(date: Date, pricing: Pricing): number {
-  const mm = String(date.getMonth() + 1).padStart(2, '0');
-  const dd = String(date.getDate()).padStart(2, '0');
-  const md = `${mm}-${dd}`;
-  for (const s of pricing.seasons) {
-    const wraps = s.from > s.to;
-    const inRange = wraps ? (md >= s.from || md <= s.to) : (md >= s.from && md <= s.to);
-    if (inRange) return s.nightly;
-  }
-  return pricing.defaultNightly;
+/** Seasons may wrap over New Year, such as 10-01 to 05-31. */
+export function seasonForDate(date: Date, seasons: Season[] = []): Season | undefined {
+  const md = format(date, 'MM-dd');
+  return seasons.find(s =>
+    s.from > s.to ? md >= s.from || md <= s.to : md >= s.from && md <= s.to);
 }
 
-export interface FeeBreakdown {
-  name:      string;
-  amount:    number;
-  showGuest: boolean;
+export function nightlyRateForDate(date: Date, pricing: Pricing): number {
+  return seasonForDate(date, pricing.seasons)?.nightly ?? pricing.defaultNightly;
 }
+
+export function minStayForDate(date: Date, seasons: Season[] | undefined, fallback = 1): number {
+  return Math.max(1, seasonForDate(date, seasons)?.minStay ?? fallback);
+}
+
+export interface FeeBreakdown { name: string; amount: number; showGuest: boolean }
 export interface PriceBreakdown {
-  nights:        number;
-  subtotal:      number;     // nightly total
-  feesGuest:     FeeBreakdown[];   // fees visible to guest
-  feesHost:      FeeBreakdown[];   // all fees (host view)
-  totalGuest:    number;     // what guest sees
-  totalHost:     number;     // full cost incl hidden fees
-  perNight:      number;
-  nightGroups:   { label: string; nights: number; rate: number; subtotal: number
-}[];
+  nights:      number;
+  subtotal:    number;
+  feesGuest:   FeeBreakdown[];   // fees visible to guest
+  feesHost:    FeeBreakdown[];   // all fees (host view)
+  totalGuest:  number;           // what guest sees
+  totalHost:   number;           // full cost incl hidden fees
+  perNight:    number;
+  nightGroups: { label: string; nights: number; rate: number; subtotal: number }[];
 }
 
 export function calcPrice(from: Date, to: Date, pricing: Pricing, guests = 1): PriceBreakdown {
-  const nights = Math.round((to.getTime() - from.getTime()) / 86_400_000);
-  const groups: Record<string, { label: string; nights: number; rate: number }> = {};
+  const nights = differenceInCalendarDays(to, from);
+  const groups = new Map<number, { label: string; nights: number; rate: number }>();
 
   for (let i = 0; i < nights; i++) {
-    const d    = new Date(from.getTime() + i * 86_400_000);
-    const rate = nightlyRateForDate(d, pricing);
-    const key  = String(rate);
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    const md = `${mm}-${dd}`;
-    let label = 'Base rate';
-    for (const s of pricing.seasons) {
-      const wraps = s.from > s.to;
-      const inRange = wraps ? (md >= s.from || md <= s.to) : (md >= s.from && md <= s.to);
-      if (inRange && s.nightly === rate) { label = s.name; break; }
-    }
-    if (!groups[key]) groups[key] = { label, nights: 0, rate };
-    groups[key].nights++;
+    const day = addDays(from, i);   // calendar days, so clock changes cannot repeat a night
+    const season = seasonForDate(day, pricing.seasons);
+    const rate = season?.nightly ?? pricing.defaultNightly;
+    const group = groups.get(rate) || { label: season?.name || 'Base rate', nights: 0, rate };
+    group.nights++;
+    groups.set(rate, group);
   }
 
-  const nightGroups = Object.values(groups).map(g => ({ ...g, subtotal: g.nights * g.rate }));
+  const nightGroups = [...groups.values()].map(g => ({ ...g, subtotal: g.nights * g.rate }));
   const subtotal = nightGroups.reduce((s, g) => s + g.subtotal, 0);
-  const perNight = nights > 0 ? subtotal / nights : pricing.defaultNightly;
 
-  // Build fee breakdowns
-  const fees: FeeBreakdown[] = (pricing.fees || []).map(f => {
-    let amount = f.amount;
-    if (f.type === 'per_night')  amount = f.amount * nights;
-    if (f.type === 'per_person') amount = f.amount * guests;
-    return { name: f.name, amount, showGuest: f.showGuest };
-  });
+  const feesHost: FeeBreakdown[] = (pricing.fees || []).map(f => ({
+    name: f.name,
+    showGuest: f.showGuest,
+    amount: f.type === 'per_night' ? f.amount * nights : f.type === 'per_person' ? f.amount * guests : f.amount,
+  }));
+  const feesGuest = feesHost.filter(f => f.showGuest);
+  const sum = (fees: FeeBreakdown[]) => fees.reduce((s, f) => s + f.amount, 0);
 
-  const feesGuest = fees.filter(f => f.showGuest);
-  const feesHost  = fees;
-  const totalGuest = subtotal + feesGuest.reduce((s, f) => s + f.amount, 0);
-  const totalHost  = subtotal + feesHost.reduce((s, f) => s + f.amount, 0);
-
-  return { nights, subtotal, feesGuest, feesHost, totalGuest, totalHost, perNight, nightGroups };
+  return {
+    nights, subtotal, feesGuest, feesHost, nightGroups,
+    totalGuest: subtotal + sum(feesGuest),
+    totalHost:  subtotal + sum(feesHost),
+    perNight:   nights > 0 ? subtotal / nights : pricing.defaultNightly,
+  };
 }
 
-export function fmtEur(n: number): string {
-  return `€${Math.round(n).toLocaleString('de-DE')}`;
+/** Whole euros stay short; cents are shown when there are any, so a sum always adds up. */
+export function fmtEur(n: number, locale = 'de-DE'): string {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency', currency: 'EUR',
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2,
+  }).format(n);
 }

@@ -1,23 +1,9 @@
 import { NextResponse } from 'next/server';
-import { loadSiteData } from '@/lib/loadData';
-import { put } from '@vercel/blob';
-import { readFile, writeFile } from 'fs/promises';
-import path from 'path';
+import { isAuthenticated } from '@/lib/auth';
+import { loadSiteData, loadSiteDataForUpdate, saveSiteData } from '@/lib/loadData';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-
-async function isAuthenticated(req: Request): Promise<boolean> {
-  const cookieHeader = req.headers.get('cookie') || '';
-  try {
-    const setup = JSON.parse(await readFile(path.join(process.cwd(), 'data', 'setup.json'), 'utf-8'));
-    const secret = process.env.ADMIN_SESSION_SECRET || 'dekanic_admin_2024';
-    return cookieHeader.includes(`admin_session=${setup.password}_${secret}`);
-  } catch {}
-  const secret = process.env.ADMIN_SESSION_SECRET || 'dekanic_admin_2024';
-  const pw = process.env.ADMIN_PASSWORD || '';
-  return cookieHeader.includes(`admin_session=${pw}_${secret}`);
-}
 
 export async function GET(req: Request) {
   if (!(await isAuthenticated(req))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -48,7 +34,7 @@ export async function POST(req: Request) {
   
   try {
     const inquiryData = await req.json();
-    const data = await loadSiteData();
+    const data = await loadSiteDataForUpdate();
     const inquiries = data.inquiries || [];
     
     // Check if updating existing inquiry
@@ -84,19 +70,7 @@ export async function POST(req: Request) {
     
     // Save updated data
     const updatedData = { ...data, inquiries };
-    const json = JSON.stringify(updatedData, null, 2);
-    
-    if (process.env.BLOB_READ_WRITE_TOKEN) {
-      const blob = await put('dekanic/apartments.json', json, {
-        access: 'public',
-        contentType: 'application/json',
-        addRandomSuffix: false,
-        token: process.env.BLOB_READ_WRITE_TOKEN,
-      });
-      console.log('[INQUIRIES SAVE] Blob stored at:', blob.url);
-    } else {
-      await writeFile(path.join(process.cwd(), 'data', 'apartments.json'), json, 'utf-8');
-    }
+    await saveSiteData(updatedData);
     
     return NextResponse.json({ success: true });
   } catch (error) {

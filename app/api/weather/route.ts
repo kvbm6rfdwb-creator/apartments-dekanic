@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
-export const revalidate = 1800;
+export const dynamic = 'force-dynamic'; // the upstream calls below are cached for 30 minutes
 
 const LAT = 44.9695;
 const LNG = 14.7452;

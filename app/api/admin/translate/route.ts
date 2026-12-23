@@ -35,27 +35,13 @@
  */
 
 import { NextResponse } from 'next/server';
+import { isAuthenticated } from '@/lib/auth';
 import { readFile } from 'fs/promises';
 import path from 'path';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-
-// ─── Auth (same pattern as /api/admin/save) ───────────────────────────────────
-async function isAuthenticated(req: Request): Promise<boolean> {
-  const cookieHeader = req.headers.get('cookie') || '';
-  try {
-    const setup = JSON.parse(
-      await readFile(path.join(process.cwd(), 'data', 'setup.json'), 'utf-8')
-    );
-    const secret = process.env.ADMIN_SESSION_SECRET || 'dekanic_admin_2024';
-    return cookieHeader.includes(`admin_session=${setup.password}_${secret}`);
-  } catch {}
-  const secret = process.env.ADMIN_SESSION_SECRET || 'dekanic_admin_2024';
-  const pw = process.env.ADMIN_PASSWORD || '';
-  return cookieHeader.includes(`admin_session=${pw}_${secret}`);
-}
 
 // ─── Locale → Google language code map ───────────────────────────────────────
 const ALL_LOCALES = ['hr', 'de', 'it', 'fr', 'es', 'hu', 'cs', 'pl', 'sl'] as const;
@@ -279,7 +265,12 @@ export async function POST(req: Request) {
       }
 
       const flatTranslated: Record<string, string> = {};
-      keys.forEach((k, i) => { flatTranslated[k] = translated[i]; });
+      // Machine translation breaks plural rules, so those keep their existing wording
+      const existing = flattenObject(
+        JSON.parse(await readFile(path.join(process.cwd(), 'messages', `${locale}.json`), 'utf-8')));
+      keys.forEach((k, i) => {
+        flatTranslated[k] = /,\s*plural\s*,/.test(values[i]) && existing[k] ? existing[k] : translated[i];
+      });
 
       const nested = unflattenObject(flatTranslated);
       const json = JSON.stringify(nested, null, 2) + '\n';

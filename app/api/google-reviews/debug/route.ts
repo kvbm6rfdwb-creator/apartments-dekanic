@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isAuthenticated } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -6,11 +7,13 @@ export const dynamic = 'force-dynamic';
 const PLACE_ID = process.env.GOOGLE_PLACE_ID || '';
 const API_KEY  = process.env.GOOGLE_PLACES_API_KEY || '';
 
-export async function GET() {
+/** Admin only: a diagnostic that calls Google and reveals configuration. */
+export async function GET(req: Request) {
+  if (!(await isAuthenticated(req))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   const results: Record<string, any> = {
     env: {
       GOOGLE_PLACE_ID: PLACE_ID ? `${PLACE_ID.slice(0, 8)}...` : 'MISSING',
-      GOOGLE_PLACES_API_KEY: API_KEY ? `${API_KEY.slice(0, 8)}...` : 'MISSING',
+      GOOGLE_PLACES_API_KEY: API_KEY ? `set` : 'MISSING',
     },
     newAPI: null,
     legacyAPI: null,

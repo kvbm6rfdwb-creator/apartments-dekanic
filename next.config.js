@@ -1,8 +1,16 @@
 /** @type {import('next').NextConfig} */
 const createNextIntlPlugin = require('next-intl/plugin');
 const withNextIntl = createNextIntlPlugin('./i18n.ts');
+
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+];
+
 module.exports = withNextIntl({
-  // Prevent Node.js built-ins and large packages from being bundled into serverless functions
+  poweredByHeader: false,
   serverExternalPackages: ['sharp'],
   outputFileTracingExcludes: {
     '*': [
@@ -14,22 +22,27 @@ module.exports = withNextIntl({
   },
   // Disable router cache so admin changes show immediately
   experimental: {
-    staleTimes: {
-      dynamic: 0,
-      static: 0,
-    },
+    staleTimes: { dynamic: 0, static: 0 },
   },
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: '**' }],
+    formats: ['image/webp'],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    remotePatterns: [
+      { protocol: 'https', hostname: 'res.cloudinary.com' },
+      { protocol: 'https', hostname: '*.googleusercontent.com' },
+    ],
   },
-  // Serve uploaded images without aggressive caching
   async headers() {
     return [
+      { source: '/:path*', headers: securityHeaders },
       {
+        // Uploaded files get a new name every time, so they can be kept
         source: '/images/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'no-store, must-revalidate' },
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+      {
+        source: '/fonts/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },
