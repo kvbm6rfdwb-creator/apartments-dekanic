@@ -1,85 +1,76 @@
-import React from 'react';
-import { loadSiteData } from '@/lib/loadData';
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getPublicSite, type PublicSite } from '@/lib/publicData';
+import { getGoogleReviews } from '@/lib/googleReviews';
+import { translateContent } from '@/lib/translateContent';
+import { localeAlternates } from '@/lib/seo';
+import { SITE_URL } from '@/lib/siteUrl';
 import Hero from '@/components/Hero';
+import WhyBook from '@/components/WhyBook';
 import ApartmentsSection from '@/components/ApartmentsSection';
 import Reviews from '@/components/Reviews';
 import Location from '@/components/Location';
 import Contact from '@/components/Contact';
-import WhyBookDirectly from '@/components/WhyBookDirectly';
-import Weather from '@/components/WeatherSimple';
-import { setRequestLocale } from 'next-intl/server';
-import { routing } from '@/routing';
-import { headers } from 'next/headers';
-import { translateContent } from '@/lib/translateContent';
 
-export function generateStaticParams() {
-  return routing.locales.map(locale => ({ locale }));
+export const revalidate = 300;
+type Params = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: localeAlternates(locale) };
 }
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+/**
+ * Hero text typed by the owner is translated when that is configured. If it is still
+ * the original English text, the site's own translation is used instead.
+ */
+async function heroText(site: PublicSite['site'], locale: string) {
+  const t = await getTranslations({ locale, namespace: 'hero' });
+  const fields = [
+    { typed: site.heroTitle, original: 'Your paradise on Island Krk', own: t('title') },
+    { typed: site.heroSubtitle, original: 'Directly on the Adriatic coast · Baška · Croatia', own: t('subtitle') },
+    { typed: site.heroButtonText, original: 'Explore apartments', own: t('cta') },
+  ].map(f => ({ ...f, custom: !!f.typed && f.typed !== f.original }));
+  const translated = await translateContent(fields.map(f => (f.custom ? f.typed : '')), locale);
+  return fields.map((f, i) => (f.custom ? translated[i] : f.own));
+}
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function HomePage({ params }: Params) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const { site, property, apartments, sections, reviews } = await getPublicSite();
+  const [[title, subtitle, buttonText], google] = await Promise.all([
+    heroText(site, locale),
+    sections.includes('reviews') ? getGoogleReviews(locale) : { reviews: [], rating: null, count: null },
+  ]);
 
-  let site: any = {};
-  let data: any = null;
-  let sections: Array<{ id: string; enabled: boolean }> = [
-    { id: 'hero',       enabled: true },
-    { id: 'whyBook',    enabled: true },
-    { id: 'reviews',    enabled: true },
-    { id: 'apartments', enabled: true },
-    { id: 'location',   enabled: true },
-    { id: 'contact',    enabled: true },
-  ];
-  try {
-    data     = await loadSiteData();
-    site     = data.site || {};
-    sections = data.site?.sections || sections;
-  } catch {}
+  const blocks: Record<string, React.ReactNode> = {
+    hero:       <Hero key="hero" image={site.heroImage} title={title} subtitle={subtitle} buttonText={buttonText} />,
+    whyBook:    <WhyBook key="whyBook" />,
+    apartments: <ApartmentsSection key="apartments" apartments={apartments} />,
+    reviews:    <Reviews key="reviews" google={google} own={reviews} />,
+    location:   <Location key="location" property={property} />,
+    contact:    <Contact key="contact" property={property} />,
+    // The forecast is always part of the hero, so 'weather' needs no block of its own
+  };
 
-  // Translate dynamic hero content from whatever language the owner typed it in
-  const headersList = await headers();
-  const host   = headersList.get('host') || 'localhost:3000';
-  const proto  = process.env.NODE_ENV === 'production' ? 'https' : 'http';
-  const baseUrl = `${proto}://${host}`;
-
-  const rawTexts = [
-    site.heroTitle    || '',
-    site.heroSubtitle || '',
-    site.heroButtonText || '',
-  ];
-
-  const [translatedTitle, translatedSubtitle, translatedButton] =
-    locale !== 'en'
-      ? await translateContent(rawTexts, locale, baseUrl)
-      : rawTexts;
-
-  const enabled = sections.filter((s: any) => s.enabled).map((s: any) => s.id);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LodgingBusiness',
+    '@id': `${SITE_URL}/#business`,
+    name: property.name,
+    url: `${SITE_URL}/${locale}`,
+    image: site.heroImage.startsWith('/') ? `${SITE_URL}${site.heroImage}` : site.heroImage,
+    telephone: property.phone,
+    email: property.email,
+    address: { '@type': 'PostalAddress', streetAddress: property.address.split(',')[0], addressLocality: 'Baška', addressCountry: 'HR' },
+    geo: { '@type': 'GeoCoordinates', latitude: property.lat, longitude: property.lng },
+  };
 
   return (
     <>
-      {enabled.map(id => {
-        if (id === 'hero') {
-          return (
-            <Hero
-              key="hero"
-              heroImage={site.heroImage}
-              heroTitle={translatedTitle || site.heroTitle}
-              heroSubtitle={translatedSubtitle || site.heroSubtitle}
-              heroButtonText={translatedButton || site.heroButtonText}
-            />
-          );
-        }
-        if (id === 'whyBook')    return <WhyBookDirectly key="whyBook" />;
-        if (id === 'reviews')    return <Reviews key="reviews" />;
-        if (id === 'apartments') return <ApartmentsSection key="apartments" locale={locale} apartments={data?.apartments || []} />;
-        if (id === 'weather')    return <Weather key="weather" />;
-        if (id === 'location')   return <Location key="location" />;
-        if (id === 'contact')    return <Contact key="contact" />;
-        return null;
-      })}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      {sections.map(id => blocks[id])}
     </>
   );
 }

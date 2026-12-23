@@ -1,145 +1,152 @@
 import type { Metadata } from 'next';
-import { loadSiteData } from '@/lib/loadData';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import ApartmentGallery from '@/components/ApartmentGallery';
-import ApartmentBookingSidebar from '@/components/ApartmentBookingSidebar';
-import { ALL_AMENITIES } from '@/lib/amenities';
-import { Users, BedDouble, Bath, Eye, ParkingCircle, Wind, Maximize2, ChevronLeft } from 'lucide-react';
-import Link from 'next/link';
-import { headers } from 'next/headers';
+import { ChevronLeft } from 'lucide-react';
+import { getApartment, getPublicSite } from '@/lib/publicData';
+import { AMENITY_CATEGORIES } from '@/lib/amenities';
 import { translateContent } from '@/lib/translateContent';
+import { localeAlternates, ogLocale } from '@/lib/seo';
+import { SITE_URL } from '@/lib/siteUrl';
+import { fmtEur } from '@/lib/pricing';
+import ApartmentFacts from '@/components/ApartmentFacts';
+import ApartmentGallery from '@/components/ApartmentGallery';
+import { ApartmentRow } from '@/components/ApartmentsSection';
+import BookingRequest from '@/components/BookingRequest';
+import MobileBookingBar from '@/components/MobileBookingBar';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
+type Params = { params: Promise<{ locale: string; id: string }> };
 
-async function loadData() {
-  return loadSiteData();
+export async function generateStaticParams() {
+  return (await getPublicSite()).apartments.map(a => ({ id: a.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
-  const { id } = await params;
-  try {
-    const data = await loadData();
-    const apt = data.apartments.find((a: any) => a.id === id || a.slug === id);
-    if (!apt) return {};
-    return {
-      title: apt.name,
-      description: apt.description?.slice(0, 160) || `Book ${apt.name} directly in Baška, Island Krk.`,
-      openGraph: {
-        title: `${apt.name} | Apartments Dekanić`,
-        description: apt.description?.slice(0, 160) || '',
-        images: apt.images?.[0] ? [{ url: apt.images[0], width: 1200, height: 800, alt: apt.name }] : [],
-      },
-    };
-  } catch { return {}; }
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { locale, id } = await params;
+  const { apt } = await getApartment(id);
+  if (!apt) return {};
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const [own] = await translateContent([apt.description.slice(0, 300)], locale);
+  const title = t('apartmentTitle', { name: apt.name });
+  const description = own ? (own.length > 158 ? `${own.slice(0, 155).replace(/\s+\S*$/, '')}…` : own) : t('description');
+  return {
+    title, description,
+    alternates: localeAlternates(locale, `/apartments/${apt.slug}`),
+    robots: apt.complete ? undefined : { index: false, follow: true },
+    openGraph: {
+      type: 'website', siteName: 'Apartments Dekanić', locale: ogLocale(locale), title, description,
+      images: [apt.images[0] || '/og-image.jpg'],
+    },
+  };
 }
 
-const AMENITY_MAP = Object.fromEntries(ALL_AMENITIES.map(a => [a.key, { label: a.label, icon: a.icon }]));
-
-function Stat({ icon, label, highlight }: { icon: React.ReactNode; label: string; highlight?: boolean }) {
-  return (
-    <span className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border ${highlight ? 'bg-ocean-500/10 border-ocean-400/30 text-ocean-600' : 'bg-white border-sand-200 text-stone-700'}`}>
-      {icon} {label}
-    </span>
-  );
-}
-
-export default async function ApartmentPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
+export default async function ApartmentPage({ params }: Params) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-
-  const data = await loadData();
-  const apt  = data.apartments.find((a: any) => a.id === id || a.slug === id);
+  const { data, apt } = await getApartment(id);
   if (!apt) notFound();
 
-  const t  = await getTranslations({ locale, namespace: 'apartments' });
-  const tc = await getTranslations({ locale, namespace: 'calendar' });
+  const t = await getTranslations({ locale });
+  const [tagline, description, extraNote] = await translateContent([apt.tagline, apt.description, apt.extraGuestNote], locale);
 
-  // Translate apartment dynamic content (tagline + description)
-  // Google auto-detects whatever language the owner typed them in
-  const headersList = await headers();
-  const host    = headersList.get('host') || 'localhost:3000';
-  const proto   = process.env.NODE_ENV === 'production' ? 'https' : 'http';
-  const baseUrl = `${proto}://${host}`;
+  const groups = AMENITY_CATEGORIES
+    .map(c => ({ id: c.id, items: c.items.filter(i => apt.amenities.includes(i.key)) }))
+    .filter(g => g.items.length > 0);
+  // Stated in the apartment's settings but not ticked in its amenity list
+  const features = [
+    apt.seaView && !apt.amenities.includes('seaView') && t('apartments.seaView'),
+    apt.balcony && !apt.amenities.includes('terrace') && t('apartments.balcony'),
+    apt.parking && !apt.amenities.includes('parking') && t('apartments.parking'),
+  ].filter(Boolean) as string[];
+  const others = data.apartments.filter(a => a.id !== apt.id);
 
-  const rawTexts = [apt.tagline || '', apt.description || ''];
-  const [translatedTagline, translatedDescription] =
-    locale !== 'en'
-      ? await translateContent(rawTexts, locale, baseUrl)
-      : rawTexts;
+  const rates = apt.pricing ? [apt.pricing.defaultNightly, ...apt.pricing.seasons.map(s => s.nightly)].filter(n => n > 0) : [];
+  const fromPrice = apt.complete && rates.length ? t('booking.fromPrice', { price: fmtEur(Math.min(...rates), locale) }) : '';
 
-  const rawWa = String(data.property?.whatsapp || '');
-  const whatsapp = rawWa.replace(/[^0-9]/g, '') || '385984841330';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Apartment',
+    name: apt.name,
+    url: `${SITE_URL}/${locale}/apartments/${apt.slug}`,
+    ...(description && { description }),
+    ...(apt.images.length && { image: apt.images.slice(0, 5).map(s => (s.startsWith('/') ? SITE_URL + s : s)) }),
+    ...(apt.bedrooms && { numberOfBedrooms: apt.bedrooms }),
+    ...(apt.bathrooms && { numberOfBathroomsTotal: apt.bathrooms }),
+    ...(apt.sizeSqm && { floorSize: { '@type': 'QuantitativeValue', value: apt.sizeSqm, unitCode: 'MTK' } }),
+    ...(apt.maxGuests && { occupancy: { '@type': 'QuantitativeValue', maxValue: apt.maxGuests + apt.extraGuests } }),
+    containedInPlace: { '@id': `${SITE_URL}/#business` },
+  };
 
   return (
-    <div className="min-h-screen bg-sand-50 pt-20">
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <Link href={`/${locale}#apartments`} className="inline-flex items-center gap-1.5 text-sm text-stone-500 hover:text-sand-600 transition-colors">
-          <ChevronLeft size={16} /> {t('allApartments')}
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <div className="wrap pb-6 pt-[5.25rem] lg:pb-8">
+        <Link href={`/${locale}#apartments`} className="-ml-1 inline-flex items-center gap-1 py-3 text-ink-soft hover:text-ink">
+          <ChevronLeft size={18} aria-hidden="true" /> {t('apartments.allApartments')}
         </Link>
+        <h1 className="heading mt-1 lg:text-6xl">{apt.name}</h1>
+        <p className="mt-3 text-lg text-ink-soft">{tagline || data.property.address}</p>
       </div>
 
-      <ApartmentGallery images={apt.images || []} name={apt.name} />
+      {apt.images.length > 0 && <ApartmentGallery images={apt.images} name={apt.name} />}
 
-      <div className="max-w-7xl mx-auto px-6 pb-16 space-y-8">
-        <div className="space-y-10">
-          <div>
-            <p className="text-sand-600 text-xs tracking-widest uppercase font-semibold mb-1">Baška, Island Krk · Croatia</p>
-            <h1 className="font-serif text-4xl md:text-5xl text-stone-900 font-light">{apt.name}</h1>
-            <p className="text-stone-400 italic mt-2">{translatedTagline || apt.tagline}</p>
-          </div>
+      <div className="wrap grid gap-x-16 gap-y-14 pb-20 pt-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:pt-14">
+        <div className="min-w-0 space-y-14">
+          <ApartmentFacts apt={apt} className="grid grid-cols-2 gap-x-8 gap-y-6 sm:flex sm:flex-wrap sm:gap-x-14" />
+          {extraNote && <p className="!mt-6 text-ink-soft">{extraNote}</p>}
 
-          <div className="flex flex-wrap gap-2">
-            {apt.maxGuests > 0 && (
-              <Stat icon={<Users size={15} />} label={
-                apt.extraGuests > 0
-                  ? `${apt.maxGuests}+${apt.extraGuests} ${t('guests')}`
-                  : `${apt.maxGuests} ${t('guests')}`
-              } />
-            )}
-            {apt.extraGuests > 0 && apt.extraGuestNote && (
-              <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border bg-amber-50 border-amber-200 text-amber-700">
-                🛋️ {apt.extraGuestNote}
-              </span>
-            )}
-            {apt.bedrooms  > 0 && <Stat icon={<BedDouble size={15} />}    label={`${apt.bedrooms} ${t('bedrooms')}`} />}
-            {apt.bathrooms > 0 && <Stat icon={<Bath size={15} />}         label={`${apt.bathrooms} ${t('bathrooms')}`} />}
-            {apt.sizeSqm   > 0 && <Stat icon={<Maximize2 size={15} />}    label={`${apt.sizeSqm} m²`} />}
-            {apt.features?.seaView  && <Stat icon={<Eye size={15} />}           label={t('seaView')} highlight />}
-            {apt.features?.balcony  && <Stat icon={<Wind size={15} />}          label={t('balcony')} />}
-            {apt.features?.parking  && <Stat icon={<ParkingCircle size={15} />} label={t('parking')} />}
-          </div>
+          {description && (
+            <section>
+              <h2 className="text-3xl lg:text-4xl">{t('apartments.aboutApartment')}</h2>
+              <p className="mt-5 max-w-[68ch] whitespace-pre-line text-lg leading-relaxed">{description}</p>
+            </section>
+          )}
 
-          <div>
-            <h2 className="font-serif text-3xl text-stone-900 mb-4">{t('aboutApartment')}</h2>
-            <p className="text-stone-600 leading-relaxed">{translatedDescription || apt.description || 'No description yet.'}</p>
-          </div>
-
-          {apt.amenities?.length > 0 && (
-            <div>
-              <h2 className="font-serif text-3xl text-stone-900 mb-5">{t('amenities')}</h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {apt.amenities.map((key: string) => {
-                  const am = AMENITY_MAP[key];
-                  return (
-                    <div key={key} className="flex items-center gap-3 bg-white rounded-2xl px-4 py-3 text-sm text-stone-700 border border-sand-100">
-                      <span className="text-lg">{am?.icon || '✓'}</span>
-                      <span>{am?.label || key}</span>
-                    </div>
-                  );
-                })}
+          {(groups.length > 0 || features.length > 0) && (
+            <section>
+              <h2 className="text-3xl lg:text-4xl">{t('apartments.amenities')}</h2>
+              {features.length > 0 && <p className="mt-5 text-lg">{features.join(', ')}</p>}
+              <div className="mt-7 columns-2 gap-x-6 sm:gap-x-12 xl:columns-3">
+                {groups.map(g => (
+                  <div key={g.id} className="mb-9 break-inside-avoid border-t border-karst-300 pt-4">
+                    <h3 className="!font-sans !font-semibold">{t(`amenityGroups.${g.id}`)}</h3>
+                    <ul className="mt-2.5 space-y-1.5 text-ink-soft">
+                      {g.items.map(i => <li key={i.key}>{t(`amenityNames.${i.key}`)}</li>)}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            </div>
+            </section>
+          )}
+
+          {!apt.complete && (
+            <section className="border-l-4 border-apricot-400 bg-white p-6 sm:p-8">
+              <h2 className="text-2xl sm:text-3xl">{t('apartments.detailsOnRequest')}</h2>
+              <p className="mt-3 text-lg text-ink-soft">{t('apartments.askHost')}</p>
+              <p className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-lg">
+                <a className="link py-1" href={`tel:${data.property.phone.replace(/[^+\d]/g, '')}`}>{data.property.phone}</a>
+                <a className="link py-1 [overflow-wrap:anywhere]" href={`mailto:${data.property.email}`}>{data.property.email}</a>
+              </p>
+            </section>
           )}
         </div>
 
-        <ApartmentBookingSidebar
-          apt={apt}
-          locale={locale}
-          calendarTitle={tc('title')}
-          whatsapp={whatsapp}
-        />
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          {fromPrice && <p className="mb-4 hidden font-serif text-2xl lg:block">{fromPrice}</p>}
+          <BookingRequest apt={apt} whatsapp={data.property.whatsapp} email={data.property.email} />
+        </div>
       </div>
-    </div>
+
+      {others.length > 0 && (
+        <section className="section border-t border-karst-200 bg-white">
+          <div className="wrap">
+            <h2 className="heading">{t('apartments.otherApartments')}</h2>
+            <ul className="mt-10 border-b border-karst-200">{others.map(a => <ApartmentRow key={a.id} apt={a} />)}</ul>
+          </div>
+        </section>
+      )}
+      <MobileBookingBar text={fromPrice || apt.name} label={t('nav.checkAvailability')} />
+    </>
   );
 }

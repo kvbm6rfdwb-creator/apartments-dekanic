@@ -1,7 +1,7 @@
 # Apartments Dekanić — Website
 
 A luxury vacation rental website for Apartments Dekanić, Baška, Island Krk, Croatia.
-Built with Next.js 14, Tailwind CSS, and deployed free on Vercel.
+Built with Next.js 15, Tailwind CSS, and deployed free on Vercel.
 
 ---
 
@@ -80,84 +80,48 @@ Fields you'll fill in:
 Available amenity keys: wifi, ac, kitchen, tv, washer, dishwasher, coffee, bbq, pool, parking, petFriendly, beachTowels, beachAccess, terrace, seaView
 
 ### Add your photos
-Put your photos in these folders (create them if missing):
-- `public/images/hero.jpg` — main hero photo (wide landscape)
-- `public/images/apt1/01.jpg`, `02.jpg`, `03.jpg`, `04.jpg`, `05.jpg`
-- `public/images/apt2/01.jpg` ... (same structure)
-- `public/images/apt3/01.jpg` ... (same structure)
+Use the admin panel: Apartments → Photos, and Site → Hero. Photos are uploaded to Cloudinary
+and resized for each screen automatically. The first photo of an apartment is its cover.
 
-Recommended photo sizes:
-- Hero: 1920×1080px minimum, landscape
-- Apartment photos: 1200×900px minimum
+An apartment appears in full on the homepage once it has at least one photo and a number of
+guests or bedrooms. Until then it is listed with "Photos and details on request".
+Setup texts such as "Your tagline here" and the stock photos are never shown to visitors.
 
-### Change minimum stay
-In `data/apartments.json`, change `"minimumStay": 3` to any number of nights.
-
-### Add real guest reviews
-Edit `components/Reviews.tsx` — replace the placeholder text in the REVIEWS array.
+### Guest reviews
+Google reviews load automatically when `GOOGLE_PLACES_API_KEY` is set. Reviews from Airbnb,
+Booking.com and direct guests are added in the admin panel. Only add real ones.
 
 ---
 
 ## 🗂 Project Structure
 
 ```
-dekanic-site/
-├── app/
-│   ├── api/
-│   │   ├── calendar/route.ts   ← iCal sync (Airbnb + Booking.com)
-│   │   └── booking/route.ts    ← Email booking requests to you
-│   ├── [locale]/
-│   │   ├── layout.tsx          ← Language wrapper
-│   │   ├── page.tsx            ← Homepage
-│   │   └── apartments/[id]/    ← Individual apartment pages
-│   ├── globals.css             ← All styling + animations
-│   └── layout.tsx              ← Root HTML wrapper
-├── components/
-│   ├── Navbar.tsx              ← Navigation + language switcher
-│   ├── Hero.tsx                ← Fullscreen hero with parallax
-│   ├── WhyBook.tsx             ← "Why book direct" section
-│   ├── ApartmentsSection.tsx   ← Apartment cards overview
-│   ├── AvailabilityCalendar.tsx← Live calendar (reads your iCal feeds)
-│   ├── BookingForm.tsx         ← Guest booking request form
-│   ├── Reviews.tsx             ← Guest review cards
-│   ├── Location.tsx            ← Map + directions
-│   ├── Contact.tsx             ← Phone, email, WhatsApp
-│   ├── Footer.tsx              ← Footer
-│   └── ScrollReveal.tsx        ← Apple-style scroll animations
-├── data/
-│   └── apartments.json         ← ⭐ Edit this to update all content
-├── messages/
-│   ├── en.json                 ← English translations
-│   ├── hr.json                 ← Croatian
-│   ├── de.json                 ← German
-│   ├── it.json                 ← Italian
-│   ├── hu.json                 ← Hungarian
-│   ├── cs.json                 ← Czech
-│   ├── pl.json                 ← Polish
-│   ├── sl.json                 ← Slovenian
-│   ├── es.json                 ← Spanish
-│   └── fr.json                 ← French
-├── public/
-│   └── images/                 ← ⭐ Put your photos here
-├── .env.example                ← Copy to .env.local and fill in
-├── .gitignore
-├── next.config.js
-├── tailwind.config.ts
-└── package.json
+app/[locale]/            Public pages, one version per language
+app/admin/               Admin panel
+app/api/                 Booking requests, calendar, weather, reviews, admin
+components/              Page sections, gallery and booking request form
+lib/loadData.ts          Reads and saves the content (Vercel Blob, or data/ locally)
+lib/publicData.ts        The ONLY fields visitors may receive. Guests stay private.
+lib/auth.ts              Signed admin session
+lib/booking.ts           Booking validation shared by form and server
+messages/                Interface text in 10 languages
+data/apartments.json     Starting content for local development
 ```
+
+Check a change with `npm run typecheck` and `npm run build`.
 
 ---
 
-## 🔄 How Calendar Sync Works
+## 📨 How a Booking Request Works
 
-Every time a guest opens an apartment detail page:
-1. The browser calls `/api/calendar?apt=apt1`
-2. Vercel fetches your Airbnb iCal + Booking.com iCal simultaneously
-3. Blocked dates from both are merged and returned
-4. The calendar shows them in red — unselectable by guests
-5. Result is cached for 30 minutes (fast + doesn't overload iCal servers)
+1. The guest picks dates. Booked nights come from the Airbnb and Booking.com calendar links
+   saved in the admin panel, refreshed about every 30 minutes.
+2. The server checks the dates again, then emails the request and records it in the CRM tab.
+3. The guest sees a confirmation only if the email was accepted. Otherwise the form offers to
+   send the same request by WhatsApp or email.
 
-Your iCal URLs are already configured in `data/apartments.json` — no extra setup needed.
+It is a request, not an instant booking. If a calendar cannot be read, the guest and the email
+both say that the dates still need checking.
 
 ---
 
@@ -166,6 +130,7 @@ Your iCal URLs are already configured in `data/apartments.json` — no extra set
 1. Buy a domain at Namecheap, Cloudflare, or GoDaddy
 2. In Vercel: Settings → Domains → Add domain
 3. Follow Vercel's DNS instructions (takes ~5 minutes)
+4. When the domain works, set `NEXT_PUBLIC_SITE_URL` to it in Vercel and redeploy
 
 ---
 
@@ -185,11 +150,12 @@ Access your admin panel at: `http://localhost:3000/admin`
 When deployed: `https://your-site.vercel.app/admin`
 
 ### Setup
-Add these to your `.env.local` file:
+Add these to `.env.local`, and to the Environment Variables in Vercel:
 ```
-ADMIN_PASSWORD=choose_a_strong_password
-ADMIN_SESSION_SECRET=any_random_string_here
+ADMIN_PASSWORD=choose_a_long_password
+ADMIN_SESSION_SECRET=any_long_random_string
 ```
+Changing either one signs everyone out. Never commit real keys: this repository is public.
 
 ### What you can manage in the admin panel
 - **Property info** — name, address, phone, email, WhatsApp

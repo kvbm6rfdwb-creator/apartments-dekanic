@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
-// With localePrefix:'always', root / has no locale handler.
-// Redirect visitors to the default English locale.
+import { routing } from '@/routing';
+
+// The middleware normally answers "/" with the visitor's own language
 export default function RootPage() {
-  redirect('/en');
+  redirect(`/${routing.defaultLocale}`);
 }

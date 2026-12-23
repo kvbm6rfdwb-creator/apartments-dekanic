@@ -1,151 +1,162 @@
 "use client";
-import { useState, useEffect, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { locales } from '@/routing';
-import { Menu, X, Globe } from 'lucide-react';
+import { LogoMark, WhatsAppIcon } from './Logo';
 
-const FLAG: Record<string,string> = { hr:'🇭🇷',en:'🇬🇧',de:'🇩🇪',it:'🇮🇹',hu:'🇭🇺',cs:'🇨🇿',pl:'🇵🇱',sl:'🇸🇮',es:'🇪🇸',fr:'🇫🇷' };
+const LANGUAGES: Record<string, string> = {
+  hr: 'Hrvatski', en: 'English', de: 'Deutsch', it: 'Italiano', fr: 'Français',
+  es: 'Español', hu: 'Magyar', cs: 'Čeština', pl: 'Polski', sl: 'Slovenščina',
+};
 
-export default function Navbar({ locale }: { locale: string }) {
+interface Props { logoText: string; phone: string; whatsapp: string; sections: string[] }
+
+export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
   const t = useTranslations('nav');
+  const locale = useLocale();
   const pathname = usePathname();
+  const home = `/${locale}`;
+  const isHome = pathname === home || pathname === '/';
+  const isApartment = pathname.startsWith(`${home}/apartments/`);
 
-  const isHome = pathname === '/' || pathname === `/${locale}` || pathname === `/${locale}/`;
-
-  const [scrolled, setScrolled] = useState(!isHome);
-  const [mobileOpen, setMobile] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!isHome) {
-      setScrolled(true);
-      return;
-    }
-    const fn = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', fn, { passive: true });
-    fn();
-    return () => window.removeEventListener('scroll', fn);
-  }, [isHome]);
-
-  useEffect(() => {
-    const fn = (e: MouseEvent) => {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) setLangOpen(false);
-    };
-    document.addEventListener('mousedown', fn);
-    return () => document.removeEventListener('mousedown', fn);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const homeUrl = locale === 'en' ? '/' : `/${locale}`;
-  const sectionHref = (hash: string) => isHome ? hash : `${homeUrl}${hash}`;
+  useEffect(() => {
+    if (!langOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!langRef.current?.contains(e.target as Node)) setLangOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setLangOpen(false);
+      langRef.current?.querySelector('button')?.focus();
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [langOpen]);
 
-  const links = [
-    { hash: '#apartments', label: t('apartments') },
-    { hash: '#location',   label: t('location') },
-    { hash: '#contact',    label: t('contact') },
-  ];
+  // Close the full-screen menu if the window grows to the desktop layout
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1280px)');
+    const onChange = () => { if (mq.matches) menuRef.current?.close(); };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
-  const navText = scrolled ? 'text-stone-700' : 'text-white/90';
-  const navHover = 'hover:text-sand-500';
+  const overPhoto = isHome && !scrolled;
+  const section = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
+  const links = ['apartments', 'reviews', 'location', 'contact'].filter(id => sections.includes(id));
+  const bookHref = isApartment ? '#booking' : section('apartments');
+  // Keep the visitor on the same page when the language changes
+  const inLanguage = (loc: string) => pathname.replace(/^\/[a-z]{2}(?=\/|$)/, `/${loc}`);
+  const closeMenu = () => menuRef.current?.close();
+
+  const brand = (
+    <>
+      <LogoMark />
+      <span className="whitespace-nowrap font-serif text-[1.15rem] leading-tight sm:text-xl">{logoText}</span>
+    </>
+  );
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? 'nav-glass py-3 shadow-sm' : 'bg-transparent py-5'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        overPhoto ? 'on-dark text-white' : 'border-b border-karst-200 bg-karst-50 text-ink'}`}
+    >
+      <a href="#main" className="btn-dark absolute left-4 top-2 z-10 -translate-y-24 focus:translate-y-0">{t('skip')}</a>
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+        <a href={home} className="flex items-center gap-3">{brand}</a>
 
-        <a
-          href={homeUrl}
-          onClick={e => {
-            if (isHome) {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          }}
-          className="flex items-center gap-3 group">
-          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" className="flex-shrink-0">
-            <circle cx="19" cy="19" r="18" stroke="#b97a3a" strokeWidth="1.2"/>
-            <path d="M11 26 L19 10 L27 26" stroke="#b97a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            <line x1="13.5" y1="21.5" x2="24.5" y2="21.5" stroke="#b97a3a" strokeWidth="1.1" strokeLinecap="round"/>
-            <circle cx="19" cy="28" r="1.5" fill="#b97a3a"/>
-          </svg>
-          <div className={`transition-colors duration-300 ${scrolled ? 'text-stone-800' : 'text-white'}`}>
-            <div className="font-serif text-lg leading-tight">Apartments Dekanić</div>
-            <div className={`text-[10px] tracking-widest uppercase ${scrolled ? 'text-sand-600' : 'text-sand-300'}`}>Baška · Krk</div>
-          </div>
-        </a>
-
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {links.map(l => (
-            <a key={l.hash} href={sectionHref(l.hash)}
-              className={`text-sm font-medium tracking-wide transition-colors ${navText} ${navHover}`}>
-              {l.label}
-            </a>
+        <nav className="hidden items-center gap-7 whitespace-nowrap xl:flex 2xl:gap-9">
+          {links.map(id => (
+            <a key={id} href={section(id)} className="py-3 font-medium underline-offset-8 hover:underline">{t(id)}</a>
           ))}
-
-          {/* Language switcher */}
           <div className="relative" ref={langRef}>
-            <button onClick={() => setLangOpen(v => !v)}
-              className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${navText} ${navHover}`}>
-              <Globe size={14}/>
-              <span suppressHydrationWarning>{FLAG[locale]} {locale.toUpperCase()}</span>
-              <svg className={`w-3 h-3 transition-transform ${langOpen ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
-              </svg>
+            <button
+              type="button" onClick={() => setLangOpen(v => !v)} aria-expanded={langOpen} aria-controls="language-list"
+              aria-label={`${t('language')}: ${LANGUAGES[locale]}`}
+              className="flex items-center gap-1.5 py-3 font-medium"
+            >
+              {LANGUAGES[locale]}
+              <ChevronDown size={16} aria-hidden="true" className={`transition-transform ${langOpen ? 'rotate-180' : ''}`} />
             </button>
             {langOpen && (
-              <div className="absolute right-0 mt-3 w-36 bg-white rounded-2xl shadow-2xl border border-sand-100 overflow-hidden py-1">
+              <ul id="language-list" className="absolute right-0 top-full w-44 border border-karst-200 bg-white py-2 text-ink shadow-xl">
                 {locales.map(loc => (
-                  <a key={loc} href={`/${loc}`}
-                    onClick={() => setLangOpen(false)}
-                    className={`flex items-center gap-2 px-4 py-2 text-sm transition-colors hover:bg-sand-50 ${loc === locale ? 'text-sand-700 font-semibold bg-sand-50' : 'text-stone-700'}`}>
-                    <span suppressHydrationWarning>{FLAG[loc]}</span>
-                    <span className="uppercase">{loc}</span>
-                  </a>
+                  <li key={loc}>
+                    <a href={inLanguage(loc)} hrefLang={loc} lang={loc} aria-current={loc === locale ? 'true' : undefined}
+                      className="block px-4 py-2 hover:bg-karst-100 aria-[current]:font-bold">
+                      {LANGUAGES[loc]}
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </div>
-
-          <a href={sectionHref('#apartments')}
-            className="px-5 py-2.5 bg-sand-600 hover:bg-sand-700 text-white text-sm font-semibold rounded-full transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
-            {t('bookNow')}
-          </a>
+          <a href={bookHref} className={overPhoto ? 'btn-apricot' : 'btn-dark'}>{t('checkAvailability')}</a>
         </nav>
 
-        {/* Mobile hamburger */}
-        <button className={`md:hidden p-1 ${scrolled ? 'text-stone-800' : 'text-white'}`}
-          onClick={() => setMobile(v => !v)} aria-label="Menu">
-          {mobileOpen ? <X size={24}/> : <Menu size={24}/>}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      <div className={`md:hidden overflow-hidden transition-all duration-500 ${mobileOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'}`}>
-        <div className="nav-glass border-t border-sand-100 px-6 py-6 space-y-4">
-          {links.map(l => (
-            <a key={l.hash} href={sectionHref(l.hash)}
-              onClick={() => setMobile(false)}
-              className="block text-base font-medium text-stone-800 py-1">
-              {l.label}
-            </a>
-          ))}
-          <div className="flex flex-wrap gap-2 pt-2">
-            {locales.map(loc => (
-              <a key={loc} href={`/${loc}`}
-                onClick={() => setMobile(false)}
-                className={`px-3 py-1.5 rounded-full text-xs uppercase font-semibold border transition-all ${loc === locale ? 'bg-sand-600 text-white border-sand-600' : 'border-sand-300 text-stone-600'}`}>
-                <span suppressHydrationWarning>{FLAG[loc]}</span> {loc}
-              </a>
-            ))}
-          </div>
-          <a href={sectionHref('#apartments')}
-            onClick={() => setMobile(false)}
-            className="block text-center px-5 py-3 bg-sand-600 text-white font-semibold rounded-full">
-            {t('bookNow')}
-          </a>
+        <div className="flex items-center gap-3 xl:hidden">
+          <a href={bookHref} className={`${overPhoto ? 'btn-apricot' : 'btn-dark'} !hidden sm:!inline-flex`}>{t('checkAvailability')}</a>
+          <button
+            type="button" onClick={() => menuRef.current?.showModal()} aria-label={t('openMenu')} aria-haspopup="dialog"
+            className="-mr-2.5 grid h-12 w-12 place-items-center"
+          >
+            <Menu size={26} aria-hidden="true" />
+          </button>
         </div>
       </div>
+
+      <dialog
+        ref={menuRef} aria-label={t('openMenu')}
+        className="on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-adria-900 text-white backdrop:bg-adria-900"
+      >
+        <div className="flex min-h-full flex-col px-5 pb-8 sm:px-8">
+          <div className="flex h-[4.5rem] shrink-0 items-center justify-between">
+            <a href={home} onClick={closeMenu} className="flex items-center gap-3">{brand}</a>
+            <button type="button" onClick={closeMenu} aria-label={t('closeMenu')} className="-mr-2.5 grid h-12 w-12 place-items-center">
+              <X size={26} aria-hidden="true" />
+            </button>
+          </div>
+          <nav className="mt-4 flex flex-col">
+            {links.map(id => (
+              <a key={id} href={section(id)} onClick={closeMenu} className="border-b border-white/15 py-4 font-serif text-3xl">{t(id)}</a>
+            ))}
+          </nav>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <a href={bookHref} onClick={closeMenu} className="btn-apricot">{t('checkAvailability')}</a>
+            <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              <WhatsAppIcon /> {phone}
+            </a>
+          </div>
+          <div className="mt-auto pt-8">
+            <p className="mb-2 text-white/75" id="menu-language">{t('language')}</p>
+            <ul aria-labelledby="menu-language" className="grid grid-cols-2 gap-x-6 sm:grid-cols-5">
+              {locales.map(loc => (
+                <li key={loc}>
+                  <a href={inLanguage(loc)} hrefLang={loc} lang={loc} aria-current={loc === locale ? 'true' : undefined}
+                    className="block py-2.5 aria-[current]:font-bold aria-[current]:text-apricot-300">
+                    {LANGUAGES[loc]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </dialog>
     </header>
   );
 }

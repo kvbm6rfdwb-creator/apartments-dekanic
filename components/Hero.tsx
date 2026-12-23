@@ -1,104 +1,27 @@
-"use client";
-import { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import Weather from '@/components/WeatherSimple';
 import { useTranslations } from 'next-intl';
+import Photo from './Photo';
+import WeatherStrip from './WeatherStrip';
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80';
+interface Props { image: string; title: string; subtitle: string; buttonText: string }
 
-interface HeroProps {
-  heroImage?:      string;
-  heroTitle?:      string;
-  heroSubtitle?:   string;
-  heroButtonText?: string;
-  [key: string]:   any;
-}
-
-export default function Hero({
-  heroImage      = '/images/hero.jpg',
-  heroTitle,
-  heroSubtitle,
-  heroButtonText,
-}: HeroProps) {
-  const t      = useTranslations('hero');
-  const bgRef  = useRef<HTMLDivElement>(null);
-  const [imgSrc,    setImgSrc]    = useState(heroImage || FALLBACK_IMAGE);
-  const [imgLoaded, setImgLoaded] = useState(false);
-
-  useEffect(() => {
-    const fn = () => {
-      if (bgRef.current && window.innerWidth >= 1024) {
-        bgRef.current.style.transform = `translateY(${window.scrollY * 0.22}px)`;
-      }
-    };
-    window.addEventListener('scroll', fn, { passive: true });
-    return () => window.removeEventListener('scroll', fn);
-  }, []);
-
-  const subtitle   = heroSubtitle   ?? t('subtitle');
-  const buttonText = heroButtonText ?? t('cta');
-
+export default function Hero({ image, title, subtitle, buttonText }: Props) {
+  const t = useTranslations('contact');
   return (
-    <section className="relative min-h-[100svh] overflow-hidden">
-      {/* Background */}
-      <div ref={bgRef} className="absolute inset-0 will-change-transform bg-stone-900">
-        <div className="absolute inset-0 bg-gradient-to-br from-stone-800 via-stone-700 to-stone-900" />
-        <img
-          key={imgSrc}
-          src={imgSrc}
-          alt=""
-          aria-hidden="true"
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-            imgLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          onLoad={() => setImgLoaded(true)}
-          onError={() => { if (imgSrc !== FALLBACK_IMAGE) setImgSrc(FALLBACK_IMAGE); }}
-        />
-      </div>
-
-      <div className="absolute inset-0 hero-overlay" />
-
-      {/* Decorative blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 h-[600px] w-[600px] rounded-full bg-sand-600/10 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-terra-600/10 blur-3xl" />
-      </div>
-
-      {/* Content — centered column, weather directly below CTA */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-6 pt-28 pb-16 sm:pt-32 lg:pt-40">
-
-        {/* Hero text + CTA */}
-        <div className="w-full max-w-4xl text-center">
-          <p className="mb-5 text-xs font-medium uppercase tracking-[.35em] text-sand-300 opacity-0 animate-[fadeIn_1s_.2s_ease_forwards]">
-            {subtitle}
-          </p>
-          <h1 className="font-serif text-5xl font-light leading-[1.02] text-white sm:text-6xl md:text-7xl lg:text-8xl opacity-0 animate-[fadeUp_.9s_.4s_cubic-bezier(.16,1,.3,1)_forwards]">
-            {heroTitle || 'Apartments Dekanić'}
-          </h1>
-          <div className="mt-6 sm:mt-8">
-            <a
-              href="#apartments"
-              className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-8 py-4 text-sm font-semibold tracking-wide text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white/20 hover:shadow-2xl opacity-0 animate-[fadeIn_1s_.8s_ease_forwards]"
-            >
-              {buttonText}
-            </a>
+    <section className="on-dark flex min-h-[100svh] flex-col bg-adria-900 text-white">
+      <div className="relative flex min-h-[26rem] flex-1 flex-col justify-end overflow-hidden">
+        <Photo src={image} alt="" fill priority sizes="100vw" className="hero-photo object-cover" />
+        {/* Shade only where text sits: under the header and behind the headline */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(8,40,47,.78)_0,rgba(8,40,47,.65)_4.5rem,rgba(8,40,47,0)_12rem),linear-gradient(to_top,rgba(8,40,47,.6)_0,rgba(8,40,47,.3)_45%,rgba(8,40,47,0)_80%),linear-gradient(to_right,rgba(8,40,47,.55)_0,rgba(8,40,47,.35)_45%,rgba(8,40,47,0)_75%)]" />
+        <div className="wrap relative pb-10 pt-28 sm:pb-14 lg:pb-16">
+          <h1 className="max-w-[13ch] text-[2.9rem] leading-[1.03] sm:text-7xl sm:leading-[1.02] lg:text-[6.25rem]">{title}</h1>
+          <p className="mt-5 max-w-xl text-lg text-white/90 lg:text-xl">{subtitle.replace(/ · /g, '\u00a0· ')}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#apartments" className="btn-apricot">{buttonText}</a>
+            <a href="#contact" className="btn-ghost">{t('title')}</a>
           </div>
         </div>
-
-        {/* Weather widget — tight gap below CTA */}
-        <div className="mt-8 w-full">
-          <Weather />
-        </div>
       </div>
-
-      {/* Scroll cue */}
-      <button
-        onClick={() => window.scrollBy({ top: window.innerHeight, behavior: 'smooth' })}
-        className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 text-white/60 transition-colors hover:text-white animate-bounce"
-        aria-label="Scroll down"
-      >
-        <ChevronDown size={28} />
-      </button>
+      <WeatherStrip />
     </section>
   );
 }

@@ -1,29 +1,23 @@
-"use client";
-import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import type { PublicApartment } from '@/lib/publicData';
+import { LogoMark } from './Logo';
 
-export default function Footer() {
+export default function Footer({ name, apartments }: { name: string; apartments: PublicApartment[] }) {
   const t = useTranslations('footer');
-  const year = new Date().getFullYear();
-
+  const locale = useLocale();
   return (
-    <footer className="bg-stone-900 text-stone-400 py-10 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <svg width="28" height="28" viewBox="0 0 38 38" fill="none">
-            <circle cx="19" cy="19" r="18" stroke="#b97a3a" strokeWidth="1.2"/>
-            <path d="M11 26 L19 10 L27 26" stroke="#b97a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            <line x1="13.5" y1="21.5" x2="24.5" y2="21.5" stroke="#b97a3a" strokeWidth="1.1" strokeLinecap="round"/>
-            <circle cx="19" cy="28" r="1.5" fill="#b97a3a"/>
-          </svg>
-          <span className="text-stone-300 font-medium text-sm">Apartments Dekanić</span>
-        </div>
-        <p className="text-xs text-stone-500">
-          © {year} Apartments Dekanić. {t('rights')}
-        </p>
-        <div className="flex gap-6 text-xs">
-          <a href="#" className="hover:text-sand-400 transition-colors">{t('privacy')}</a>
-          <a href="#" className="hover:text-sand-400 transition-colors">{t('terms')}</a>
-        </div>
+    <footer id="site-footer" className="on-dark bg-adria-900 py-10 text-white">
+      <div className="wrap flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <Link href={`/${locale}`} className="flex items-center gap-3 self-start font-serif text-lg"><LogoMark size={32} />{name}</Link>
+        <ul className="flex flex-wrap gap-x-7">
+          {apartments.map(a => (
+            <li key={a.id}>
+              <Link href={`/${locale}/apartments/${a.slug}`} className="inline-block py-2.5 underline-offset-4 hover:underline">{a.name}</Link>
+            </li>
+          ))}
+        </ul>
+        <p className="text-white/75">© {new Date().getFullYear()} {name}. {t('rights')}</p>
       </div>
     </footer>
   );
