@@ -3,11 +3,17 @@
     "apartments": "Apartmány",
     "location": "Poloha",
     "contact": "Kontakt",
-    "bookNow": "Rezervovat"
+    "reviews": "Recenze",
+    "checkAvailability": "Ověřit dostupnost",
+    "openMenu": "Otevřít menu",
+    "closeMenu": "Zavřít menu",
+    "language": "Jazyk",
+    "skip": "Přejít k obsahu"
   },
   "hero": {
     "subtitle": "Přímo na pobřeží Jadranu · Baška · Chorvatsko",
-    "cta": "Prozkoumat apartmány"
+    "cta": "Prozkoumat apartmány",
+    "title": "Váš ráj na ostrově Krk"
   },
   "apartments": {
     "title": "Naše apartmány",
@@ -17,40 +23,37 @@
     "bedrooms": "ložnice",
     "bathrooms": "koupelny",
     "sqm": "m²",
-    "viewApartment": "Zobrazit apartmán"
-  },
-  "features": {
-    "wifi": "WiFi",
-    "parking": "Parkování",
-    "airConditioning": "Klimatizace",
-    "seaView": "Výhled na moře",
+    "viewApartment": "Zobrazit apartmán",
+    "allApartments": "Všechny apartmány",
+    "otherApartments": "Další apartmány",
+    "aboutApartment": "O apartmánu",
+    "amenities": "Vybavení",
     "balcony": "Balkon",
-    "pool": "Bazén",
-    "kitchen": "Kuchyně",
-    "dishwasher": "Myčka nádobí",
-    "washingMachine": "Pračka",
-    "tv": "TV",
-    "petsAllowed": "Domácí mazlíčci povoleni",
-    "bbq": "Gril"
+    "parking": "Parkování",
+    "size": "Plocha",
+    "detailsOnRequest": "Fotografie a podrobnosti na vyžádání",
+    "askHost": "Zeptejte se hostitele na tento apartmán"
   },
   "whyBook": {
     "title": "Proč rezervovat přímo?",
     "subtitle": "Lepší ceny, osobní servis a naprostý klid.",
     "price": "Garance nejlepší ceny",
     "priceDesc": "Ušetřete až 10 % při přímé rezervaci — žádné poplatky platformy, žádní zprostředkovatelé.",
-    "direct": "Přímá rezervace",
-    "directDesc": "Ověřený hostitel pro přímé rezervace",
     "available": "Vždy dostupný",
     "availableDesc": "Přímý kontakt s hostitelem pro jakékoli dotazy nebo zvláštní požadavky.",
     "registered": "Licencovaný hostitel",
-    "registeredDesc": "Oficiálně registrován u Chorvatské turistické rady jako certifikovaný místní hostitel.",
-    "verified": "Bezpečná rezervace",
-    "verifiedDesc": "Oficiální chorvatská turistická registrace"
+    "registeredDesc": "Oficiálně registrován u Chorvatské turistické rady jako certifikovaný místní hostitel."
   },
   "location": {
     "title": "Perfektní poloha",
     "subtitle": "V srdci Bašky, pár kroků od slavné pláže a obklopeni úchvatnou jadranskou scenérií.",
-    "directions": "Navigovat"
+    "directions": "Navigovat",
+    "beach": "Pláž v Bašce",
+    "supermarket": "Supermarket",
+    "ferry": "Trajekt do Loparu",
+    "airport": "Letiště Rijeka",
+    "map": "Mapa",
+    "openMap": "Otevřít v Mapách Google"
   },
   "contact": {
     "title": "Kontaktujte nás",
@@ -62,16 +65,14 @@
   "reviews": {
     "title": "Recenze hostů",
     "subtitle": "Co říkají naši hosté o svém pobytu",
-    "viewAll": "Zobrazit všechny recenze na Google"
+    "viewAll": "Zobrazit všechny recenze na Google",
+    "rating": "{rating} z {max}",
+    "countOnGoogle": "{count, plural, one {# recenze na Googlu} few {# recenze na Googlu} other {# recenzí na Googlu}}"
   },
   "footer": {
-    "rights": "Všechna práva vyhrazena.",
-    "privacy": "Zásady ochrany osobních údajů",
-    "terms": "Podmínky použití"
+    "rights": "Všechna práva vyhrazena."
   },
   "booking": {
-    "directBooking": "Přímá rezervace",
-    "noFeesBestPrice": "Bez poplatků · Nejlepší cena garantována",
     "back": "Zpět",
     "continue": "Pokračovat",
     "review": "Zkontrolovat rezervaci",
@@ -83,14 +84,10 @@
     "emailRequired": "E-mail *",
     "phoneShort": "Telefon",
     "guestsRequired": "Počet hostů *",
-    "guestOne": "host",
-    "guestMany": "{count} hostů",
     "maxGuests": "max. {count}",
     "specialRequests": "Zvláštní požadavky",
     "apartmentLabel": "Apartmán",
     "duration": "Délka pobytu",
-    "nightsLabel": "nocí",
-    "night": "noc",
     "guests": "Hosté",
     "name": "Jméno",
     "email": "E-mail",
@@ -98,20 +95,46 @@
     "noPaymentNow": "Platba nyní není vyžadována — vaši rezervaci potvrdíme do 24 hodin.",
     "estimatedTotal": "Odhadovaná celková cena",
     "requestSent": "Žádost odeslána!",
-    "confirmReply": "Odpovíme na <email>{email}</email> do 24 hodin.",
+    "confirmReply": "Odpovíme na <strong>{email}</strong> do 24 hodin.",
     "followUpWhatsapp": "Sledovat na WhatsApp",
     "orContactDirectly": "nebo kontaktujte přímo",
     "chatOnWhatsapp": "Napsat na WhatsApp",
     "error": "Něco se pokazilo. Zkuste to prosím znovu.",
     "minStayWarning": "Minimální pobyt pro toto období je {n} nocí.",
-    "steps": ["Termín", "Údaje", "Potvrzení"]
+    "steps": [
+      "Termín",
+      "Údaje",
+      "Potvrzení"
+    ],
+    "requestTitle": "Poptejte svůj pobyt",
+    "fromPrice": "Od {price} za noc",
+    "nightsCount": "{count, plural, one {# noc} few {# noci} other {# nocí}}",
+    "guestsCount": "{count, plural, one {# host} few {# hosté} other {# hostů}}",
+    "touristTax": "Turistický poplatek",
+    "cleaningFee": "Poplatek za úklid",
+    "clearDates": "Vymazat termín",
+    "fewerGuests": "Méně hostů",
+    "moreGuests": "Více hostů",
+    "errName": "Zadejte celé jméno.",
+    "errEmail": "Zadejte platnou e-mailovou adresu, například jmeno@example.com.",
+    "errPhone": "Zadejte platné telefonní číslo, nebo pole nechte prázdné.",
+    "errDelivery": "Vaši žádost se nepodařilo doručit. Pošlete ji prosím přes WhatsApp nebo e-mailem.",
+    "errTaken": "Tento termín už není volný. Vyberte prosím jiný.",
+    "errTooMany": "Příliš mnoho požadavků. Počkejte minutu a zkuste to znovu.",
+    "sendByEmail": "Poslat e-mailem",
+    "sendByWhatsapp": "Poslat přes WhatsApp",
+    "greeting": "Dobrý den, mám zájem o {name}."
   },
   "calendar": {
     "loading": "Načítání dostupnosti…",
     "available": "Volné",
     "booked": "Obsazeno",
     "checkIn": "Příjezd",
-    "checkOut": "Odjezd"
+    "checkOut": "Odjezd",
+    "previousMonth": "Předchozí měsíc",
+    "nextMonth": "Další měsíc",
+    "selected": "Váš termín",
+    "incomplete": "Kalendář teď nemusí být úplný. Hostitel potvrdí, zda je váš termín volný."
   },
   "weather": {
     "currentConditions": "Aktuální podmínky",
@@ -128,5 +151,92 @@
       "veryUnhealthy": "Velmi nezdravá",
       "hazardous": "Nebezpečná"
     }
+  },
+  "gallery": {
+    "viewAll": "Zobrazit všechny fotografie ({count})",
+    "photo": "{name}, fotografie {n}",
+    "close": "Zavřít fotografie",
+    "previous": "Předchozí fotografie",
+    "next": "Další fotografie"
+  },
+  "notFound": {
+    "title": "Stránka nenalezena",
+    "text": "Tato stránka neexistuje nebo byla přesunuta.",
+    "home": "Přejít na úvodní stránku"
+  },
+  "meta": {
+    "title": "Apartmány Dekanić v Bašce, ostrov Krk",
+    "description": "Prázdninové apartmány v Bašce na ostrově Krk v Chorvatsku. Prohlédněte si fotografie, ověřte dostupnost a napište přímo hostiteli.",
+    "apartmentTitle": "{name}, Baška, Krk"
+  },
+  "amenityGroups": {
+    "internet": "Internet a média",
+    "climate": "Topení a chlazení",
+    "kitchen": "Kuchyně",
+    "bathroom": "Koupelna",
+    "laundry": "Praní a ložní prádlo",
+    "outdoor": "Venku",
+    "views": "Výhled",
+    "access": "Parkování a přístup",
+    "safety": "Bezpečnost",
+    "family": "Pro rodiny",
+    "extras": "Další služby"
+  },
+  "amenityNames": {
+    "wifi": "Wi-Fi",
+    "highSpeedWifi": "Vysokorychlostní Wi-Fi",
+    "tv": "Chytrá televize",
+    "netflix": "Streamovací služby",
+    "workspace": "Pracovní stůl",
+    "ac": "Klimatizace",
+    "heating": "Topení",
+    "fan": "Ventilátor",
+    "kitchen": "Plně vybavená kuchyně",
+    "dishwasher": "Myčka nádobí",
+    "coffee": "Kávovar",
+    "microwave": "Mikrovlnná trouba",
+    "oven": "Trouba",
+    "toaster": "Toustovač",
+    "fridge": "Lednice",
+    "freezer": "Mraznička",
+    "kettle": "Rychlovarná konvice",
+    "cookware": "Hrnce, pánve a kuchyňské náčiní",
+    "hairdryer": "Fén",
+    "toiletries": "Toaletní potřeby",
+    "bathtub": "Vana",
+    "hotTub": "Vířivka",
+    "washer": "Pračka",
+    "dryer": "Sušička",
+    "iron": "Žehlička a žehlicí prkno",
+    "linens": "Ložní prádlo v ceně",
+    "towels": "Ručníky v ceně",
+    "terrace": "Terasa nebo balkon",
+    "garden": "Zahrada",
+    "bbq": "Gril",
+    "outdoorFurniture": "Venkovní nábytek",
+    "pool": "Bazén",
+    "beachAccess": "Přístup na pláž",
+    "beachTowels": "Plážové osušky",
+    "beachChairs": "Lehátka",
+    "beachUmbrella": "Slunečník",
+    "bikes": "Jízdní kola",
+    "seaView": "Výhled na moře",
+    "mountainView": "Výhled na hory",
+    "gardenView": "Výhled do zahrady",
+    "parking": "Parkování zdarma",
+    "garage": "Garáž",
+    "selfCheckIn": "Samoobslužný příjezd",
+    "elevator": "Výtah",
+    "groundFloor": "Přízemí, bez schodů",
+    "smokeAlarm": "Detektor kouře",
+    "firstAid": "Lékárnička",
+    "fireExtinguisher": "Hasicí přístroj",
+    "safeBox": "Trezor",
+    "crib": "Dětská postýlka",
+    "highChair": "Dětská židlička",
+    "childrenGames": "Stolní hry a hračky",
+    "petFriendly": "Domácí mazlíčci vítáni",
+    "breakfast": "Snídaně v ceně",
+    "welcomeBasket": "Uvítací košík"
   }
 }

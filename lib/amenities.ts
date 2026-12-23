@@ -1,6 +1,7 @@
 // Shared amenity definitions — used in setup wizard and admin panel
 export const AMENITY_CATEGORIES = [
   {
+    id: "internet",
     category: "Internet & Tech",
     items: [
       { key: "wifi",             label: "Wi-Fi",                icon: "📶" },
@@ -11,6 +12,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "climate",
     category: "Climate",
     items: [
       { key: "ac",               label: "Air conditioning",     icon: "❄️" },
@@ -19,6 +21,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "kitchen",
     category: "Kitchen",
     items: [
       { key: "kitchen",          label: "Full kitchen",         icon: "🍳" },
@@ -34,6 +37,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "bathroom",
     category: "Bathroom",
     items: [
       { key: "hairdryer",        label: "Hair dryer",           icon: "💨" },
@@ -43,6 +47,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "laundry",
     category: "Laundry",
     items: [
       { key: "washer",           label: "Washing machine",      icon: "🫧" },
@@ -53,6 +58,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "outdoor",
     category: "Outdoor & Beach",
     items: [
       { key: "terrace",          label: "Terrace / balcony",    icon: "🌅" },
@@ -68,6 +74,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "views",
     category: "Views",
     items: [
       { key: "seaView",          label: "Sea view",             icon: "👁️" },
@@ -76,6 +83,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "access",
     category: "Parking & Access",
     items: [
       { key: "parking",          label: "Free parking",         icon: "🅿️" },
@@ -86,6 +94,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "safety",
     category: "Safety",
     items: [
       { key: "smokeAlarm",       label: "Smoke alarm",          icon: "🚨" },
@@ -95,6 +104,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "family",
     category: "Family & Kids",
     items: [
       { key: "crib",             label: "Baby crib / cot",      icon: "👶" },
@@ -103,6 +113,7 @@ export const AMENITY_CATEGORIES = [
     ],
   },
   {
+    id: "extras",
     category: "Extras",
     items: [
       { key: "petFriendly",      label: "Pet friendly",         icon: "🐾" },
@@ -113,5 +124,5 @@ export const AMENITY_CATEGORIES = [
 ];
 
 export type AmenityItem = { key: string; label: string; icon: string };
-export type AmenityCategory = { category: string; items: AmenityItem[] };
+export type AmenityCategory = { id: string; category: string; items: AmenityItem[] };
 export const ALL_AMENITIES: AmenityItem[] = AMENITY_CATEGORIES.flatMap(c => c.items);

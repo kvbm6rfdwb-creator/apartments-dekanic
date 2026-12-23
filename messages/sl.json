@@ -3,11 +3,17 @@
     "apartments": "Apartmaji",
     "location": "Lokacija",
     "contact": "Kontakt",
-    "bookNow": "Rezerviraj"
+    "reviews": "Mnenja",
+    "checkAvailability": "Preveri razpoložljivost",
+    "openMenu": "Odpri meni",
+    "closeMenu": "Zapri meni",
+    "language": "Jezik",
+    "skip": "Preskoči na vsebino"
   },
   "hero": {
     "subtitle": "Neposredno ob jadranski obali · Baška · Hrvaška",
-    "cta": "Razišči apartmaje"
+    "cta": "Razišči apartmaje",
+    "title": "Vaš raj na otoku Krk"
   },
   "apartments": {
     "title": "Naši apartmaji",
@@ -17,40 +23,37 @@
     "bedrooms": "spalnice",
     "bathrooms": "kopalnice",
     "sqm": "m²",
-    "viewApartment": "Oglej si apartma"
-  },
-  "features": {
-    "wifi": "WiFi",
-    "parking": "Parkirišče",
-    "airConditioning": "Klimatska naprava",
-    "seaView": "Pogled na morje",
+    "viewApartment": "Oglej si apartma",
+    "allApartments": "Vsi apartmaji",
+    "otherApartments": "Drugi apartmaji",
+    "aboutApartment": "O apartmaju",
+    "amenities": "Oprema",
     "balcony": "Balkon",
-    "pool": "Bazen",
-    "kitchen": "Kuhinja",
-    "dishwasher": "Pomivalni stroj",
-    "washingMachine": "Pralni stroj",
-    "tv": "TV",
-    "petsAllowed": "Hišni ljubljenčki dovoljeni",
-    "bbq": "Žar"
+    "parking": "Parkirišče",
+    "size": "Površina",
+    "detailsOnRequest": "Fotografije in podrobnosti na zahtevo",
+    "askHost": "Vprašajte gostitelja o tem apartmaju"
   },
   "whyBook": {
     "title": "Zakaj rezervirati neposredno?",
     "subtitle": "Boljše cene, osebna storitev in popoln mir.",
     "price": "Garancija najboljše cene",
     "priceDesc": "Prihranite do 10 % z neposredno rezervacijo — brez provizij platforme, brez posrednikov.",
-    "direct": "Neposredna rezervacija",
-    "directDesc": "Preverjen gostitelj za neposredne rezervacije",
     "available": "Vedno dosegljivi",
     "availableDesc": "Neposreden stik z gostiteljem za vsa vprašanja ali posebne zahteve.",
     "registered": "Licencirani gostitelj",
-    "registeredDesc": "Uradno registriran pri Hrvaški turistični skupnosti kot certificirani lokalni gostitelj.",
-    "verified": "Varna rezervacija",
-    "verifiedDesc": "Uradna hrvaška turistična registracija"
+    "registeredDesc": "Uradno registriran pri Hrvaški turistični skupnosti kot certificirani lokalni gostitelj."
   },
   "location": {
     "title": "Popolna lokacija",
     "subtitle": "V srcu Baške, le nekaj korakov od znane plaže in obkroženi z osupljivim jadranskim pokrajino.",
-    "directions": "Pridobi navodila"
+    "directions": "Pridobi navodila",
+    "beach": "Plaža v Baški",
+    "supermarket": "Supermarket",
+    "ferry": "Trajekt za Lopar",
+    "airport": "Letališče Reka",
+    "map": "Zemljevid",
+    "openMap": "Odpri v Google Zemljevidih"
   },
   "contact": {
     "title": "Stopite v stik",
@@ -62,16 +65,14 @@
   "reviews": {
     "title": "Mnenja gostov",
     "subtitle": "Kaj pravijo naši gosti o svojem bivanju",
-    "viewAll": "Oglej si vsa mnenja na Google"
+    "viewAll": "Oglej si vsa mnenja na Google",
+    "rating": "{rating} od {max}",
+    "countOnGoogle": "{count, plural, one {# mnenje na Googlu} two {# mnenji na Googlu} few {# mnenja na Googlu} other {# mnenj na Googlu}}"
   },
   "footer": {
-    "rights": "Vse pravice pridržane.",
-    "privacy": "Politika zasebnosti",
-    "terms": "Pogoji uporabe"
+    "rights": "Vse pravice pridržane."
   },
   "booking": {
-    "directBooking": "Neposredna rezervacija",
-    "noFeesBestPrice": "Brez provizij · Najboljša cena zagotovljena",
     "back": "Nazaj",
     "continue": "Nadaljuj",
     "review": "Preglej rezervacijo",
@@ -83,14 +84,10 @@
     "emailRequired": "E-pošta *",
     "phoneShort": "Telefon",
     "guestsRequired": "Število gostov *",
-    "guestOne": "gost",
-    "guestMany": "{count} gostov",
     "maxGuests": "maks. {count}",
     "specialRequests": "Posebne zahteve",
     "apartmentLabel": "Apartma",
     "duration": "Trajanje",
-    "nightsLabel": "noči",
-    "night": "noč",
     "guests": "Gostje",
     "name": "Ime",
     "email": "E-pošta",
@@ -98,20 +95,46 @@
     "noPaymentNow": "Plačilo ni potrebno zdaj — vašo rezervacijo bomo potrdili v 24 urah.",
     "estimatedTotal": "Ocenjena skupna cena",
     "requestSent": "Zahteva poslana!",
-    "confirmReply": "Odgovorili bomo na <email>{email}</email> v 24 urah.",
+    "confirmReply": "Odgovorili bomo na <strong>{email}</strong> v 24 urah.",
     "followUpWhatsapp": "Sledite na WhatsApp",
     "orContactDirectly": "ali stopite v neposreden stik",
     "chatOnWhatsapp": "Klepet na WhatsApp",
     "error": "Prišlo je do napake. Prosimo, poskusite znova.",
     "minStayWarning": "Minimalno bivanje za to obdobje je {n} noči.",
-    "steps": ["Datumi", "Podatki", "Potrditev"]
+    "steps": [
+      "Datumi",
+      "Podatki",
+      "Potrditev"
+    ],
+    "requestTitle": "Pošljite povpraševanje",
+    "fromPrice": "Od {price} na noč",
+    "nightsCount": "{count, plural, one {# noč} two {# noči} few {# noči} other {# noči}}",
+    "guestsCount": "{count, plural, one {# gost} two {# gosta} few {# gostje} other {# gostov}}",
+    "touristTax": "Turistična taksa",
+    "cleaningFee": "Strošek čiščenja",
+    "clearDates": "Počisti datume",
+    "fewerGuests": "Manj gostov",
+    "moreGuests": "Več gostov",
+    "errName": "Vnesite ime in priimek.",
+    "errEmail": "Vnesite veljaven e-poštni naslov, na primer ime@example.com.",
+    "errPhone": "Vnesite veljavno telefonsko številko ali pustite prazno.",
+    "errDelivery": "Vaše zahteve ni bilo mogoče dostaviti. Pošljite jo prek WhatsAppa ali e-pošte.",
+    "errTaken": "Ti datumi niso več na voljo. Izberite druge datume.",
+    "errTooMany": "Preveč zahtev. Počakajte minuto in poskusite znova.",
+    "sendByEmail": "Pošlji po e-pošti",
+    "sendByWhatsapp": "Pošlji prek WhatsAppa",
+    "greeting": "Pozdravljeni! Zanima me {name}."
   },
   "calendar": {
     "loading": "Nalaganje razpoložljivosti…",
     "available": "Prosto",
     "booked": "Zasedeno",
     "checkIn": "Prihod",
-    "checkOut": "Odhod"
+    "checkOut": "Odhod",
+    "previousMonth": "Prejšnji mesec",
+    "nextMonth": "Naslednji mesec",
+    "selected": "Vaši datumi",
+    "incomplete": "Koledar trenutno morda ni popoln. Gostitelj bo potrdil, ali so vaši datumi prosti."
   },
   "weather": {
     "currentConditions": "Trenutne razmere",
@@ -128,5 +151,92 @@
       "veryUnhealthy": "Zelo nezdrava",
       "hazardous": "Nevarna"
     }
+  },
+  "gallery": {
+    "viewAll": "Oglej si vse fotografije ({count})",
+    "photo": "{name}, fotografija {n}",
+    "close": "Zapri fotografije",
+    "previous": "Prejšnja fotografija",
+    "next": "Naslednja fotografija"
+  },
+  "notFound": {
+    "title": "Strani ni bilo mogoče najti",
+    "text": "Ta stran ne obstaja ali je bila premaknjena.",
+    "home": "Pojdi na domačo stran"
+  },
+  "meta": {
+    "title": "Apartmaji Dekanić v Baški, otok Krk",
+    "description": "Počitniški apartmaji v Baški na otoku Krk na Hrvaškem. Oglejte si fotografije, preverite razpoložljivost in pošljite povpraševanje neposredno gostitelju.",
+    "apartmentTitle": "{name}, Baška, Krk"
+  },
+  "amenityGroups": {
+    "internet": "Internet in mediji",
+    "climate": "Ogrevanje in hlajenje",
+    "kitchen": "Kuhinja",
+    "bathroom": "Kopalnica",
+    "laundry": "Pranje in posteljnina",
+    "outdoor": "Na prostem",
+    "views": "Razgled",
+    "access": "Parkiranje in dostop",
+    "safety": "Varnost",
+    "family": "Družine",
+    "extras": "Dodatno"
+  },
+  "amenityNames": {
+    "wifi": "Wi-Fi",
+    "highSpeedWifi": "Hiter Wi-Fi",
+    "tv": "Pametni televizor",
+    "netflix": "Pretočne storitve",
+    "workspace": "Pisalna miza",
+    "ac": "Klimatska naprava",
+    "heating": "Ogrevanje",
+    "fan": "Ventilator",
+    "kitchen": "Popolnoma opremljena kuhinja",
+    "dishwasher": "Pomivalni stroj",
+    "coffee": "Kavni aparat",
+    "microwave": "Mikrovalovna pečica",
+    "oven": "Pečica",
+    "toaster": "Opekač kruha",
+    "fridge": "Hladilnik",
+    "freezer": "Zamrzovalnik",
+    "kettle": "Grelnik vode",
+    "cookware": "Lonci, ponve in kuhinjski pripomočki",
+    "hairdryer": "Sušilnik za lase",
+    "toiletries": "Toaletni pripomočki",
+    "bathtub": "Kopalna kad",
+    "hotTub": "Masažna kad",
+    "washer": "Pralni stroj",
+    "dryer": "Sušilni stroj",
+    "iron": "Likalnik in likalna deska",
+    "linens": "Posteljnina vključena",
+    "towels": "Brisače vključene",
+    "terrace": "Terasa ali balkon",
+    "garden": "Vrt",
+    "bbq": "Žar",
+    "outdoorFurniture": "Zunanje pohištvo",
+    "pool": "Bazen",
+    "beachAccess": "Dostop do plaže",
+    "beachTowels": "Brisače za plažo",
+    "beachChairs": "Ležalniki",
+    "beachUmbrella": "Senčnik",
+    "bikes": "Kolesa",
+    "seaView": "Pogled na morje",
+    "mountainView": "Pogled na gore",
+    "gardenView": "Pogled na vrt",
+    "parking": "Brezplačno parkiranje",
+    "garage": "Garaža",
+    "selfCheckIn": "Samostojna prijava",
+    "elevator": "Dvigalo",
+    "groundFloor": "Pritličje, brez stopnic",
+    "smokeAlarm": "Detektor dima",
+    "firstAid": "Komplet prve pomoči",
+    "fireExtinguisher": "Gasilni aparat",
+    "safeBox": "Sef",
+    "crib": "Otroška posteljica",
+    "highChair": "Otroški stolček",
+    "childrenGames": "Družabne igre in igrače",
+    "petFriendly": "Hišni ljubljenčki dobrodošli",
+    "breakfast": "Zajtrk vključen",
+    "welcomeBasket": "Košarica dobrodošlice"
   }
 }

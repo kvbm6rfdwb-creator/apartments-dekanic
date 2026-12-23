@@ -3,11 +3,17 @@
     "apartments": "Appartamenti",
     "location": "Posizione",
     "contact": "Contatto",
-    "bookNow": "Prenota ora"
+    "reviews": "Recensioni",
+    "checkAvailability": "Verifica disponibilità",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "language": "Lingua",
+    "skip": "Vai al contenuto"
   },
   "hero": {
     "subtitle": "Direttamente sulla costa adriatica · Baška · Croazia",
-    "cta": "Esplora gli appartamenti"
+    "cta": "Esplora gli appartamenti",
+    "title": "Il tuo paradiso sull'isola di Krk"
   },
   "apartments": {
     "title": "I nostri appartamenti",
@@ -17,40 +23,37 @@
     "bedrooms": "camere",
     "bathrooms": "bagni",
     "sqm": "m²",
-    "viewApartment": "Vedi appartamento"
-  },
-  "features": {
-    "wifi": "WiFi",
-    "parking": "Parcheggio",
-    "airConditioning": "Aria condizionata",
-    "seaView": "Vista mare",
+    "viewApartment": "Vedi appartamento",
+    "allApartments": "Tutti gli appartamenti",
+    "otherApartments": "Altri appartamenti",
+    "aboutApartment": "L'appartamento",
+    "amenities": "Servizi",
     "balcony": "Balcone",
-    "pool": "Piscina",
-    "kitchen": "Cucina",
-    "dishwasher": "Lavastoviglie",
-    "washingMachine": "Lavatrice",
-    "tv": "TV",
-    "petsAllowed": "Animali ammessi",
-    "bbq": "BBQ"
+    "parking": "Parcheggio",
+    "size": "Superficie",
+    "detailsOnRequest": "Foto e dettagli su richiesta",
+    "askHost": "Chiedi all'host informazioni su questo appartamento"
   },
   "whyBook": {
     "title": "Perché prenotare direttamente?",
     "subtitle": "Prezzi migliori, servizio personale e totale tranquillità.",
     "price": "Garanzia miglior prezzo",
     "priceDesc": "Risparmia fino al 10% prenotando direttamente — nessuna commissione di piattaforma, nessun intermediario.",
-    "direct": "Prenota diretto",
-    "directDesc": "Host verificato per prenotazioni dirette",
     "available": "Sempre disponibile",
     "availableDesc": "Contatto diretto con l'host per qualsiasi domanda o richiesta speciale.",
     "registered": "Host autorizzato",
-    "registeredDesc": "Ufficialmente registrato presso l'Ente del Turismo Croato come Local Host certificato.",
-    "verified": "Prenotazione sicura",
-    "verifiedDesc": "Registrazione ufficiale del turismo croato"
+    "registeredDesc": "Ufficialmente registrato presso l'Ente del Turismo Croato come Local Host certificato."
   },
   "location": {
     "title": "Posizione perfetta",
     "subtitle": "Nel cuore di Baška, a pochi passi dalla famosa spiaggia e immersi in uno splendido paesaggio adriatico.",
-    "directions": "Ottieni indicazioni"
+    "directions": "Ottieni indicazioni",
+    "beach": "Spiaggia di Baška",
+    "supermarket": "Supermercato",
+    "ferry": "Traghetto per Lopar",
+    "airport": "Aeroporto di Fiume (Rijeka)",
+    "map": "Mappa",
+    "openMap": "Apri in Google Maps"
   },
   "contact": {
     "title": "Contattaci",
@@ -62,16 +65,14 @@
   "reviews": {
     "title": "Recensioni degli ospiti",
     "subtitle": "Cosa dicono i nostri ospiti del loro soggiorno",
-    "viewAll": "Vedi tutte le recensioni su Google"
+    "viewAll": "Vedi tutte le recensioni su Google",
+    "rating": "{rating} su {max}",
+    "countOnGoogle": "{count, plural, one {# recensione su Google} other {# recensioni su Google}}"
   },
   "footer": {
-    "rights": "Tutti i diritti riservati.",
-    "privacy": "Informativa sulla privacy",
-    "terms": "Termini di utilizzo"
+    "rights": "Tutti i diritti riservati."
   },
   "booking": {
-    "directBooking": "Prenotazione diretta",
-    "noFeesBestPrice": "Nessuna commissione · Miglior prezzo garantito",
     "back": "Indietro",
     "continue": "Continua",
     "review": "Controlla prenotazione",
@@ -83,14 +84,10 @@
     "emailRequired": "E-mail *",
     "phoneShort": "Telefono",
     "guestsRequired": "Numero di ospiti *",
-    "guestOne": "ospite",
-    "guestMany": "{count} ospiti",
     "maxGuests": "max {count}",
     "specialRequests": "Richieste speciali",
     "apartmentLabel": "Appartamento",
     "duration": "Durata",
-    "nightsLabel": "notti",
-    "night": "notte",
     "guests": "Ospiti",
     "name": "Nome",
     "email": "E-mail",
@@ -98,20 +95,46 @@
     "noPaymentNow": "Nessun pagamento richiesto ora — confermeremo la prenotazione entro 24 ore.",
     "estimatedTotal": "Totale stimato",
     "requestSent": "Richiesta inviata!",
-    "confirmReply": "Risponderemo a <email>{email}</email> entro 24 ore.",
+    "confirmReply": "Risponderemo a <strong>{email}</strong> entro 24 ore.",
     "followUpWhatsapp": "Contatta su WhatsApp",
     "orContactDirectly": "o contatta direttamente",
     "chatOnWhatsapp": "Chatta su WhatsApp",
     "error": "Qualcosa è andato storto. Riprova.",
     "minStayWarning": "Il soggiorno minimo per questo periodo è di {n} notti.",
-    "steps": ["Date", "Dettagli", "Conferma"]
+    "steps": [
+      "Date",
+      "Dettagli",
+      "Conferma"
+    ],
+    "requestTitle": "Richiedi il tuo soggiorno",
+    "fromPrice": "Da {price} a notte",
+    "nightsCount": "{count, plural, one {# notte} other {# notti}}",
+    "guestsCount": "{count, plural, one {# ospite} other {# ospiti}}",
+    "touristTax": "Tassa di soggiorno",
+    "cleaningFee": "Spese di pulizia",
+    "clearDates": "Cancella date",
+    "fewerGuests": "Meno ospiti",
+    "moreGuests": "Più ospiti",
+    "errName": "Inserisci nome e cognome.",
+    "errEmail": "Inserisci un indirizzo email valido, ad esempio nome@example.com.",
+    "errPhone": "Inserisci un numero di telefono valido o lascia vuoto.",
+    "errDelivery": "Non è stato possibile inviare la richiesta. Inviala tramite WhatsApp o email.",
+    "errTaken": "Queste date non sono più disponibili. Scegli altre date.",
+    "errTooMany": "Troppe richieste. Attendi un minuto e riprova.",
+    "sendByEmail": "Invia per email",
+    "sendByWhatsapp": "Invia su WhatsApp",
+    "greeting": "Salve! Sono interessato/a a {name}."
   },
   "calendar": {
     "loading": "Caricamento disponibilità…",
     "available": "Disponibile",
     "booked": "Prenotato",
     "checkIn": "Check-in",
-    "checkOut": "Check-out"
+    "checkOut": "Check-out",
+    "previousMonth": "Mese precedente",
+    "nextMonth": "Mese successivo",
+    "selected": "Le tue date",
+    "incomplete": "Il calendario potrebbe essere incompleto al momento. L'host confermerà se le tue date sono libere."
   },
   "weather": {
     "currentConditions": "Condizioni attuali",
@@ -128,5 +151,92 @@
       "veryUnhealthy": "Molto malsana",
       "hazardous": "Pericolosa"
     }
+  },
+  "gallery": {
+    "viewAll": "Vedi tutte le {count} foto",
+    "photo": "{name}, foto {n}",
+    "close": "Chiudi le foto",
+    "previous": "Foto precedente",
+    "next": "Foto successiva"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "text": "Questa pagina non esiste o è stata spostata.",
+    "home": "Vai alla home page"
+  },
+  "meta": {
+    "title": "Appartamenti Dekanić a Baška, isola di Krk",
+    "description": "Appartamenti per vacanze a Baška sull'isola di Krk, Croazia. Guarda le foto, verifica la disponibilità e invia la richiesta direttamente all'host.",
+    "apartmentTitle": "{name} a Baška, Krk"
+  },
+  "amenityGroups": {
+    "internet": "Internet e media",
+    "climate": "Riscaldamento e climatizzazione",
+    "kitchen": "Cucina",
+    "bathroom": "Bagno",
+    "laundry": "Lavanderia e biancheria",
+    "outdoor": "All'aperto",
+    "views": "Vista",
+    "access": "Parcheggio e accesso",
+    "safety": "Sicurezza",
+    "family": "Famiglie",
+    "extras": "Extra"
+  },
+  "amenityNames": {
+    "wifi": "Wi-Fi",
+    "highSpeedWifi": "Wi-Fi ad alta velocità",
+    "tv": "Smart TV",
+    "netflix": "Servizi di streaming",
+    "workspace": "Scrivania",
+    "ac": "Aria condizionata",
+    "heating": "Riscaldamento",
+    "fan": "Ventilatore",
+    "kitchen": "Cucina completa",
+    "dishwasher": "Lavastoviglie",
+    "coffee": "Macchina da caffè",
+    "microwave": "Microonde",
+    "oven": "Forno",
+    "toaster": "Tostapane",
+    "fridge": "Frigorifero",
+    "freezer": "Congelatore",
+    "kettle": "Bollitore elettrico",
+    "cookware": "Pentole e utensili da cucina",
+    "hairdryer": "Asciugacapelli",
+    "toiletries": "Prodotti da bagno",
+    "bathtub": "Vasca da bagno",
+    "hotTub": "Vasca idromassaggio",
+    "washer": "Lavatrice",
+    "dryer": "Asciugatrice",
+    "iron": "Ferro e asse da stiro",
+    "linens": "Biancheria da letto inclusa",
+    "towels": "Asciugamani inclusi",
+    "terrace": "Terrazza o balcone",
+    "garden": "Giardino",
+    "bbq": "Barbecue",
+    "outdoorFurniture": "Mobili da esterno",
+    "pool": "Piscina",
+    "beachAccess": "Accesso alla spiaggia",
+    "beachTowels": "Teli da spiaggia",
+    "beachChairs": "Lettini",
+    "beachUmbrella": "Ombrellone",
+    "bikes": "Biciclette",
+    "seaView": "Vista mare",
+    "mountainView": "Vista sulle montagne",
+    "gardenView": "Vista sul giardino",
+    "parking": "Parcheggio gratuito",
+    "garage": "Garage",
+    "selfCheckIn": "Self check-in",
+    "elevator": "Ascensore",
+    "groundFloor": "Piano terra, senza scale",
+    "smokeAlarm": "Rilevatore di fumo",
+    "firstAid": "Kit di pronto soccorso",
+    "fireExtinguisher": "Estintore",
+    "safeBox": "Cassaforte",
+    "crib": "Culla",
+    "highChair": "Seggiolone",
+    "childrenGames": "Giochi da tavolo e giocattoli",
+    "petFriendly": "Animali ammessi",
+    "breakfast": "Colazione inclusa",
+    "welcomeBasket": "Cesto di benvenuto"
   }
 }

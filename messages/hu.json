@@ -3,11 +3,17 @@
     "apartments": "Apartmanok",
     "location": "Helyszín",
     "contact": "Kapcsolat",
-    "bookNow": "Foglalás"
+    "reviews": "Vélemények",
+    "checkAvailability": "Szabad időpontok",
+    "openMenu": "Menü megnyitása",
+    "closeMenu": "Menü bezárása",
+    "language": "Nyelv",
+    "skip": "Ugrás a tartalomhoz"
   },
   "hero": {
     "subtitle": "Közvetlenül az Adriai-tenger partján · Baška · Horvátország",
-    "cta": "Fedezze fel az apartmanokat"
+    "cta": "Fedezze fel az apartmanokat",
+    "title": "Az Ön paradicsoma Krk szigetén"
   },
   "apartments": {
     "title": "Apartmanjaink",
@@ -17,40 +23,37 @@
     "bedrooms": "hálószoba",
     "bathrooms": "fürdőszoba",
     "sqm": "m²",
-    "viewApartment": "Apartman megtekintése"
-  },
-  "features": {
-    "wifi": "WiFi",
-    "parking": "Parkoló",
-    "airConditioning": "Légkondicionáló",
-    "seaView": "Tengerre néző",
+    "viewApartment": "Apartman megtekintése",
+    "allApartments": "Összes apartman",
+    "otherApartments": "További apartmanok",
+    "aboutApartment": "Az apartmanról",
+    "amenities": "Felszereltség",
     "balcony": "Erkély",
-    "pool": "Medence",
-    "kitchen": "Konyha",
-    "dishwasher": "Mosogatógép",
-    "washingMachine": "Mosógép",
-    "tv": "TV",
-    "petsAllowed": "Háziállatok engedélyezve",
-    "bbq": "Grillsütő"
+    "parking": "Parkoló",
+    "size": "Alapterület",
+    "detailsOnRequest": "Fotók és részletek kérésre",
+    "askHost": "Kérdezze a házigazdát erről az apartmanról"
   },
   "whyBook": {
     "title": "Miért foglaljon közvetlenül?",
     "subtitle": "Jobb árak, személyes szolgáltatás és teljes nyugalom.",
     "price": "Legjobb ár garancia",
     "priceDesc": "Takarítson meg akár 10%-ot közvetlen foglalásnál — nincsenek platformdíjak, nincsenek közvetítők.",
-    "direct": "Közvetlen foglalás",
-    "directDesc": "Ellenőrzött közvetlen foglalási szállásadó",
     "available": "Mindig elérhető",
     "availableDesc": "Közvetlen kapcsolat a szállásadóval minden kérdés vagy különleges igény esetén.",
     "registered": "Engedéllyel rendelkező szállásadó",
-    "registeredDesc": "Hivatalosan bejegyezve a Horvát Idegenforgalmi Hivatal által minősített helyi szállásadóként.",
-    "verified": "Biztonságos foglalás",
-    "verifiedDesc": "Hivatalos horvát turisztikai regisztráció"
+    "registeredDesc": "Hivatalosan bejegyezve a Horvát Idegenforgalmi Hivatal által minősített helyi szállásadóként."
   },
   "location": {
     "title": "Tökéletes helyszín",
     "subtitle": "Baška szívében, a híres strand közvetlen közelében, lenyűgöző adriai környezetben.",
-    "directions": "Útvonaltervezés"
+    "directions": "Útvonaltervezés",
+    "beach": "Baškai strand",
+    "supermarket": "Szupermarket",
+    "ferry": "Komp Loparba",
+    "airport": "Rijekai repülőtér",
+    "map": "Térkép",
+    "openMap": "Megnyitás a Google Térképen"
   },
   "contact": {
     "title": "Lépjen kapcsolatba",
@@ -62,16 +65,14 @@
   "reviews": {
     "title": "Vendégek véleményei",
     "subtitle": "Mit mondanak vendégeink tartózkodásukról",
-    "viewAll": "Az összes vélemény megtekintése Google-on"
+    "viewAll": "Az összes vélemény megtekintése Google-on",
+    "rating": "{rating}/{max}",
+    "countOnGoogle": "{count, plural, other {# Google-vélemény}}"
   },
   "footer": {
-    "rights": "Minden jog fenntartva.",
-    "privacy": "Adatvédelmi szabályzat",
-    "terms": "Használati feltételek"
+    "rights": "Minden jog fenntartva."
   },
   "booking": {
-    "directBooking": "Közvetlen foglalás",
-    "noFeesBestPrice": "Díjmentes · Legjobb ár garantálva",
     "back": "Vissza",
     "continue": "Folytatás",
     "review": "Foglalás ellenőrzése",
@@ -83,14 +84,10 @@
     "emailRequired": "E-mail *",
     "phoneShort": "Telefon",
     "guestsRequired": "Vendégek száma *",
-    "guestOne": "vendég",
-    "guestMany": "{count} vendég",
     "maxGuests": "max. {count}",
     "specialRequests": "Különleges kérések",
     "apartmentLabel": "Apartman",
     "duration": "Időtartam",
-    "nightsLabel": "éjszaka",
-    "night": "éjszaka",
     "guests": "Vendégek",
     "name": "Név",
     "email": "E-mail",
@@ -98,20 +95,46 @@
     "noPaymentNow": "Most nincs szükség fizetésre — 24 órán belül megerősítjük foglalását.",
     "estimatedTotal": "Becsült összeg",
     "requestSent": "Kérelem elküldve!",
-    "confirmReply": "24 órán belül válaszolunk a <email>{email}</email> címre.",
+    "confirmReply": "24 órán belül válaszolunk a <strong>{email}</strong> címre.",
     "followUpWhatsapp": "Követés WhatsApp-on",
     "orContactDirectly": "vagy lépjen kapcsolatba közvetlenül",
     "chatOnWhatsapp": "Csevegés WhatsApp-on",
     "error": "Valami hiba történt. Kérjük, próbálja újra.",
     "minStayWarning": "Erre az időszakra a minimális tartózkodás {n} éjszaka.",
-    "steps": ["Dátumok", "Adatok", "Megerősítés"]
+    "steps": [
+      "Dátumok",
+      "Adatok",
+      "Megerősítés"
+    ],
+    "requestTitle": "Kérjen szállást",
+    "fromPrice": "{price}-tól éjszakánként",
+    "nightsCount": "{count, plural, one {# éjszaka} other {# éjszaka}}",
+    "guestsCount": "{count, plural, one {# vendég} other {# vendég}}",
+    "touristTax": "Idegenforgalmi adó",
+    "cleaningFee": "Takarítási díj",
+    "clearDates": "Dátumok törlése",
+    "fewerGuests": "Kevesebb vendég",
+    "moreGuests": "Több vendég",
+    "errName": "Adja meg a teljes nevét.",
+    "errEmail": "Adjon meg érvényes e-mail-címet, például nev@example.com.",
+    "errPhone": "Adjon meg érvényes telefonszámot, vagy hagyja üresen.",
+    "errDelivery": "A kérését nem sikerült elküldeni. Kérjük, küldje el WhatsAppon vagy e-mailben.",
+    "errTaken": "Ezek a dátumok már nem elérhetők. Kérjük, válasszon másikat.",
+    "errTooMany": "Túl sok kérés. Várjon egy percet, és próbálja újra.",
+    "sendByEmail": "Küldés e-mailben",
+    "sendByWhatsapp": "Küldés WhatsAppon",
+    "greeting": "Üdvözlöm! Érdekelne: {name}."
   },
   "calendar": {
     "loading": "Elérhetőség betöltése…",
     "available": "Szabad",
     "booked": "Foglalt",
     "checkIn": "Érkezés",
-    "checkOut": "Távozás"
+    "checkOut": "Távozás",
+    "previousMonth": "Előző hónap",
+    "nextMonth": "Következő hónap",
+    "selected": "Az Ön dátumai",
+    "incomplete": "A naptár jelenleg hiányos lehet. A házigazda megerősíti, hogy szabadok-e a dátumai."
   },
   "weather": {
     "currentConditions": "Aktuális körülmények",
@@ -128,5 +151,92 @@
       "veryUnhealthy": "Nagyon egészségtelen",
       "hazardous": "Veszélyes"
     }
+  },
+  "gallery": {
+    "viewAll": "Mind a {count} fotó megtekintése",
+    "photo": "{name}, {n}. fotó",
+    "close": "Fotók bezárása",
+    "previous": "Előző fotó",
+    "next": "Következő fotó"
+  },
+  "notFound": {
+    "title": "Az oldal nem található",
+    "text": "Ez az oldal nem létezik, vagy áthelyezték.",
+    "home": "Ugrás a kezdőlapra"
+  },
+  "meta": {
+    "title": "Dekanić apartmanok Baškában, Krk szigetén",
+    "description": "Nyaralóapartmanok Baškában, Krk szigetén, Horvátországban. Nézze meg a fotókat és a szabad időpontokat, és írjon közvetlenül a házigazdának.",
+    "apartmentTitle": "{name}, Baška, Krk"
+  },
+  "amenityGroups": {
+    "internet": "Internet és média",
+    "climate": "Fűtés és hűtés",
+    "kitchen": "Konyha",
+    "bathroom": "Fürdőszoba",
+    "laundry": "Mosás és ágynemű",
+    "outdoor": "Kültér",
+    "views": "Kilátás",
+    "access": "Parkolás és bejutás",
+    "safety": "Biztonság",
+    "family": "Családoknak",
+    "extras": "Extrák"
+  },
+  "amenityNames": {
+    "wifi": "Wi-Fi",
+    "highSpeedWifi": "Nagy sebességű Wi-Fi",
+    "tv": "Okostévé",
+    "netflix": "Streamingszolgáltatások",
+    "workspace": "Íróasztal",
+    "ac": "Légkondicionáló",
+    "heating": "Fűtés",
+    "fan": "Ventilátor",
+    "kitchen": "Teljesen felszerelt konyha",
+    "dishwasher": "Mosogatógép",
+    "coffee": "Kávéfőző",
+    "microwave": "Mikrohullámú sütő",
+    "oven": "Sütő",
+    "toaster": "Kenyérpirító",
+    "fridge": "Hűtőszekrény",
+    "freezer": "Fagyasztó",
+    "kettle": "Vízforraló",
+    "cookware": "Edények és konyhai eszközök",
+    "hairdryer": "Hajszárító",
+    "toiletries": "Piperecikkek",
+    "bathtub": "Fürdőkád",
+    "hotTub": "Pezsgőfürdő",
+    "washer": "Mosógép",
+    "dryer": "Szárítógép",
+    "iron": "Vasaló és vasalódeszka",
+    "linens": "Ágyneművel",
+    "towels": "Törölközőkkel",
+    "terrace": "Terasz vagy erkély",
+    "garden": "Kert",
+    "bbq": "Grillsütő",
+    "outdoorFurniture": "Kerti bútor",
+    "pool": "Medence",
+    "beachAccess": "Strandkijárat",
+    "beachTowels": "Strandtörölközők",
+    "beachChairs": "Napozóágyak",
+    "beachUmbrella": "Napernyő",
+    "bikes": "Kerékpárok",
+    "seaView": "Kilátás a tengerre",
+    "mountainView": "Kilátás a hegyekre",
+    "gardenView": "Kilátás a kertre",
+    "parking": "Ingyenes parkolás",
+    "garage": "Garázs",
+    "selfCheckIn": "Önálló bejelentkezés",
+    "elevator": "Lift",
+    "groundFloor": "Földszint, lépcső nélkül",
+    "smokeAlarm": "Füstjelző",
+    "firstAid": "Elsősegélycsomag",
+    "fireExtinguisher": "Tűzoltó készülék",
+    "safeBox": "Széf",
+    "crib": "Babaágy",
+    "highChair": "Etetőszék",
+    "childrenGames": "Társasjátékok és játékok",
+    "petFriendly": "Háziállat hozható",
+    "breakfast": "Reggelivel",
+    "welcomeBasket": "Üdvözlőkosár"
   }
 }
