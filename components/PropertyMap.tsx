@@ -59,10 +59,18 @@ export default function PropertyMap({ lat, lng, name, address, label, mapsUrl, o
   return (
     <div className="relative h-80 bg-adria-100 sm:h-96 lg:h-full lg:min-h-[34rem]">
       {!ready && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-          <p className="font-serif text-2xl">{address}</p>
-          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-line bg-white">{openLabel}</a>
-        </div>
+        <>
+          <div className="absolute inset-0 flex items-center justify-center p-6 text-center font-serif text-2xl">{address}</div>
+          {/* A still map for browsers that cannot draw the interactive one */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-l+dfa044(${lng},${lat})/${lng},${lat},14.5/800x640@2x?access_token=${TOKEN}`}
+            alt={`${label}: ${address}`} loading="lazy" decoding="async"
+            onError={e => { e.currentTarget.style.display = 'none'; }}
+            className="absolute inset-0 h-full w-full object-cover text-transparent"
+          />
+          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-line absolute left-5 top-5 bg-white">{openLabel}</a>
+        </>
       )}
       <div ref={box} role="region" aria-label={label} aria-hidden={!ready}
         className={`!absolute inset-0 transition-opacity duration-500 ${ready ? '' : 'pointer-events-none opacity-0'}`} />

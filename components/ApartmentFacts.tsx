@@ -6,8 +6,9 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** Label and value pairs. Only facts the owner has filled in. */
 export default function ApartmentFacts({ apt, className = '' }: { apt: PublicApartment; className?: string }) {
   const t = useTranslations('apartments');
+  const tb = useTranslations('booking');
   const facts: [string, string][] = [];
-  if (apt.maxGuests) facts.push([t('guests'), apt.extraGuests ? `${apt.maxGuests} + ${apt.extraGuests}` : `${apt.maxGuests}`]);
+  if (apt.maxGuests) facts.push([tb('guests'), apt.extraGuests ? `${apt.maxGuests} + ${apt.extraGuests}` : `${apt.maxGuests}`]);
   if (apt.bedrooms) facts.push([t('bedrooms'), `${apt.bedrooms}`]);
   if (apt.bathrooms) facts.push([t('bathrooms'), `${apt.bathrooms}`]);
   if (apt.sizeSqm) facts.push([t('size'), `${apt.sizeSqm} m²`]);
