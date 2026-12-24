@@ -34,7 +34,7 @@ export async function GET() {
       `https://api.open-meteo.com/v1/forecast` +
       `?latitude=${LAT}&longitude=${LNG}` +
       `&timezone=auto&forecast_days=7` +
-      `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code` +
+      `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,is_day` +
       `&daily=weather_code,temperature_2m_max,temperature_2m_min`;
 
     const airUrl =
@@ -42,9 +42,14 @@ export async function GET() {
       `?latitude=${LAT}&longitude=${LNG}` +
       `&hourly=us_aqi&timezone=auto&forecast_days=1`;
 
-    const [weatherRes, airRes] = await Promise.all([
+    // Baška bay. Only shown when the marine model answers.
+    const seaUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=44.965&longitude=14.765&current=sea_surface_temperature&timezone=auto`;
+
+    const [weatherRes, airRes, seaTemp] = await Promise.all([
       fetch(weatherUrl, { next: { revalidate: 1800 } }),
       fetch(airUrl,     { next: { revalidate: 1800 } }),
+      fetch(seaUrl,     { next: { revalidate: 1800 } })
+        .then(r => (r.ok ? r.json() : null)).then(d => d?.current?.sea_surface_temperature ?? null).catch(() => null),
     ]);
 
     if (!weatherRes.ok) {
@@ -65,6 +70,8 @@ export async function GET() {
         windKmh:     weather?.current?.wind_speed_10m          ?? null,
         weatherCode: weather?.current?.weather_code            ?? null,
         kind:        wmoToKind(weather?.current?.weather_code),
+        isDay:       weather?.current?.is_day !== 0,
+        seaC:        Number.isFinite(seaTemp) ? seaTemp : null,
       },
       airQualityIndex: aqiIndex(air?.hourly?.us_aqi?.[0]),
       days: (weather?.daily?.time ?? []).slice(0, 7).map((date: string, i: number) => ({

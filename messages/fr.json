@@ -11,9 +11,9 @@
     "skip": "Aller au contenu"
   },
   "hero": {
-    "subtitle": "Directement sur la côte adriatique · Baška · Croatie",
+    "subtitle": "Appartements tenus en famille à Baška, sur l'île de Krk",
     "cta": "Explorer les appartements",
-    "title": "Votre paradis sur l'île de Krk"
+    "title": "Baška, sans se presser."
   },
   "apartments": {
     "title": "Nos appartements",
@@ -32,15 +32,17 @@
     "parking": "Parking",
     "size": "Superficie",
     "detailsOnRequest": "Photos et détails sur demande",
-    "askHost": "Demandez à l'hôte des informations sur cet appartement"
+    "askHost": "Demandez à l'hôte des informations sur cet appartement",
+    "saraText": "De la place pour toute la famille, à 14 minutes à pied de la plage.",
+    "registration": "Numéro d'enregistrement"
   },
   "whyBook": {
     "title": "Pourquoi réserver directement?",
-    "subtitle": "Meilleurs prix, service personnalisé et sérénité totale.",
-    "price": "Garantie meilleur prix",
-    "priceDesc": "Économisez jusqu'à 10% en réservant directement — aucune commission de plateforme, aucun intermédiaire.",
-    "available": "Toujours disponible",
-    "availableDesc": "Contact direct avec l'hôte pour toute question ou demande spéciale.",
+    "subtitle": "Vous échangez directement avec la famille qui vous accueille.",
+    "price": "Jusqu'à 10 % de moins",
+    "priceDesc": "Par rapport à une réservation sur une plateforme, car il n'y a pas de commission.",
+    "available": "Une réponse de l'hôte",
+    "availableDesc": "Posez vos questions par message ou par téléphone. Nous répondons sous 24 heures.",
     "registered": "Hôte agréé",
     "registeredDesc": "Officiellement enregistré auprès de l'Office du tourisme croate en tant que Local Host certifié."
   },
@@ -73,7 +75,8 @@
   },
   "footer": {
     "rights": "Tous droits réservés.",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "legal": "Informations légales"
   },
   "booking": {
     "back": "Retour",
@@ -127,7 +130,8 @@
     "sendByEmail": "Envoyer par e-mail",
     "sendByWhatsapp": "Envoyer par WhatsApp",
     "greeting": "Bonjour ! Je suis intéressé(e) par {name}.",
-    "privacyLink": "Comment vos données sont utilisées"
+    "privacyLink": "Comment vos données sont utilisées",
+    "taxIncluded": "La taxe de séjour est comprise dans le prix."
   },
   "calendar": {
     "loading": "Chargement des disponibilités…",
@@ -154,6 +158,17 @@
       "unhealthy": "Mauvaise",
       "veryUnhealthy": "Très mauvaise",
       "hazardous": "Dangereuse"
+    },
+    "now": "Baška en ce moment",
+    "sea": "Mer",
+    "kinds": {
+      "sun": "Dégagé",
+      "partly": "Partiellement nuageux",
+      "cloud": "Nuageux",
+      "fog": "Brouillard",
+      "rain": "Pluie",
+      "snow": "Neige",
+      "storm": "Orage"
     }
   },
   "gallery": {
@@ -161,7 +176,9 @@
     "photo": "{name}, photo {n}",
     "close": "Fermer les photos",
     "previous": "Photo précédente",
-    "next": "Photo suivante"
+    "next": "Photo suivante",
+    "previousItem": "Précédent",
+    "nextItem": "Suivant"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -169,9 +186,9 @@
     "home": "Aller à la page d'accueil"
   },
   "meta": {
-    "title": "Appartements Dekanić à Baška, île de Krk",
-    "description": "Appartements de vacances à Baška, sur l'île de Krk en Croatie. Voyez les photos, vérifiez les disponibilités et écrivez directement à l'hôte.",
-    "apartmentTitle": "{name} à Baška, Krk"
+    "title": "Appartements à Baška, île de Krk | Appartements Dekanić",
+    "description": "Appartements tenus en famille à Baška, sur l'île de Krk, à 14 minutes à pied de la plage. Photos, prix et demande directe à l'hôte.",
+    "apartmentTitle": "{name} : appartement à Baška, Krk"
   },
   "amenityGroups": {
     "internet": "Internet et médias",
@@ -242,5 +259,12 @@
     "petFriendly": "Animaux acceptés",
     "breakfast": "Petit-déjeuner inclus",
     "welcomeBasket": "Panier de bienvenue"
+  },
+  "guide": {
+    "title": "Découvrir Baška",
+    "beaches": "Plages",
+    "gettingHere": "Venir et se garer",
+    "thingsToDo": "Que faire",
+    "inEnglish": "en anglais"
   }
 }

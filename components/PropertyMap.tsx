@@ -45,7 +45,7 @@ export default function PropertyMap({ lat, lng, name, address, label, mapsUrl, o
         const title = document.createElement('strong');
         title.textContent = name;
         popup.append(title, document.createElement('br'), address);
-        new mapboxgl.Marker({ color: '#dfa044' }).setLngLat([lng, lat])
+        new mapboxgl.Marker({ color: '#ff9d47' }).setLngLat([lng, lat])
           .setPopup(new mapboxgl.Popup({ offset: 32 }).setDOMContent(popup)).addTo(map);
         map.on('load', () => setReady(true));
       } catch (e) {
@@ -57,21 +57,21 @@ export default function PropertyMap({ lat, lng, name, address, label, mapsUrl, o
   }, [lat, lng, name, address]);
 
   return (
-    <div className="relative h-80 bg-adria-100 sm:h-96 lg:h-full lg:min-h-[34rem]">
+    <div className="relative h-80 bg-adria-100 sm:h-[30rem] lg:h-[36rem]">
       {!ready && (
         <>
-          <div className="absolute inset-0 flex items-center justify-center p-6 text-center font-serif text-2xl">{address}</div>
+          <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-2xl font-semibold">{address}</div>
           {/* A still map for browsers that cannot draw the interactive one */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-l+dfa044(${lng},${lat})/${lng},${lat},14.5/800x640@2x?access_token=${TOKEN}`}
+            src={`https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/pin-l+ff9d47(${lng},${lat})/${lng},${lat},14.5/800x640@2x?access_token=${TOKEN}`}
             alt={`${label}: ${address}`} loading="lazy" decoding="async"
             onError={e => { e.currentTarget.style.display = 'none'; }}
             className="absolute inset-0 h-full w-full object-cover text-transparent"
           />
-          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-line absolute left-5 top-5 bg-white">{openLabel}</a>
         </>
       )}
+      <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-light absolute left-4 top-4 z-10 shadow-lg sm:left-6 sm:top-6">{openLabel}</a>
       <div ref={box} role="region" aria-label={label} aria-hidden={!ready}
         className={`!absolute inset-0 transition-opacity duration-500 ${ready ? '' : 'pointer-events-none opacity-0'}`} />
     </div>

@@ -1,7 +1,7 @@
 import 'server-only';
 import { unstable_cache } from 'next/cache';
 import { loadSiteData, SITE_DATA_TAG } from './loadData';
-import type { GuestRates, MinStayRule, Pricing, Season } from './pricing';
+import { withTaxIncluded, type GuestRates, type MinStayRule, type Pricing, type Season } from './pricing';
 import { toNearby, type NearbyPlace } from './nearby';
 
 /**
@@ -31,22 +31,38 @@ export interface PublicApartment {
   minStay: number;
   /** Has real photos and basic facts, so it can be presented in full */
   complete: boolean;
+  registrationNumber: string;
+  category: string;
 }
 
 export interface PublicReview {
   id: string; author: string; rating: number; outOf: number; date: string; text: string; platform: string; photoUri: string;
 }
 
+/** Shown on the legal page. Every field is optional until the owner fills it in. */
+export interface LegalInfo { ownerName: string; ownerAddress: string; oib: string; objectType: string; authority: string; complaintEmail: string }
+
+/** Photos of Baška around the site. The owner can replace each one in the admin panel. */
+export const DEFAULT_PHOTOS = {
+  hero: '/images/baska/bay-wide.jpg',
+  bay: '/images/baska/bay.jpg',
+  beaches: '/images/baska/beach.jpg',
+  gettingHere: '/images/hero/1777979010505.jpg',
+  thingsToDo: '/images/baska/moon-trail.jpg',
+  cove: '/images/baska/vela-luka.jpg',
+  evening: '/images/baska/evening.jpg',
+};
+export type PhotoSlot = keyof typeof DEFAULT_PHOTOS;
+
 export interface PublicSite {
   apartments: PublicApartment[];
-  property: { name: string; address: string; phone: string; email: string; whatsapp: string; lat: number; lng: number; nearby: NearbyPlace[] };
-  site: { heroImage: string; heroTitle: string; heroSubtitle: string; heroButtonText: string; logoText: string };
+  property: { name: string; address: string; phone: string; email: string; whatsapp: string; lat: number; lng: number; nearby: NearbyPlace[]; legal: LegalInfo };
+  site: { heroTitle: string; heroSubtitle: string; heroButtonText: string; logoText: string; photos: Record<PhotoSlot, string> };
   sections: string[];
   reviews: PublicReview[];
 }
 
 const DEFAULT_SECTIONS = ['hero', 'whyBook', 'reviews', 'apartments', 'location', 'contact'];
-export const FALLBACK_HERO = '/images/hero/1777919618051.jpg';
 
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Math.max(0, Number(v)) : 0);
 const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
@@ -106,13 +122,15 @@ export function toApartment(a: any, minimumStay: number): PublicApartment {
     pricing: defaultNightly > 0 || seasons.length > 0
       ? {
           defaultNightly, seasons, specials, guestRates: ratesOf(a.pricing?.guestRates),
-          fees: (a.pricing?.fees || [])
+          fees: withTaxIncluded(a.pricing?.fees)
             .filter((f: any) => f?.showGuest)
             .map((f: any) => ({ name: text(f.name), amount: num(f.amount), type: f.type, showGuest: true })),
         }
       : null,
     minStayRules: minStayRulesOf(a),
     minStay: num(minimumStay) || 1,
+    registrationNumber: text(a.registrationNumber),
+    category: text(a.category),
     complete: images.length > 0 && (num(a.maxGuests) > 0 || num(a.bedrooms) > 0),
   };
 }
@@ -121,8 +139,11 @@ export function toPublicSite(data: any): PublicSite {
   const p = data?.property || {};
   const s = data?.site || {};
   const phone = text(p.phone) || '+385 98 484 133';
+  const all: PublicApartment[] = (data?.apartments || []).filter((a: any) => !a?.hidden).map((a: any) => toApartment(a, p.minimumStay));
+  const ready = all.filter(a => a.complete);
   return {
-    apartments: (data?.apartments || []).map((a: any) => toApartment(a, p.minimumStay)),
+    // Apartments without photos and details stay hidden, unless there is nothing else to show
+    apartments: ready.length ? ready : all,
     property: {
       name: text(p.name) || 'Apartments Dekanić',
       address: text(p.address) || 'Skopalj 19, Baška, Otok Krk',
@@ -132,14 +153,17 @@ export function toPublicSite(data: any): PublicSite {
       lat: Number(p.mapLat ?? p.lat) || 44.9695,
       lng: Number(p.mapLng ?? p.lng) || 14.745222,
       nearby: toNearby(p.nearby),
+      legal: {
+        ownerName: text(p.legal?.ownerName), ownerAddress: text(p.legal?.ownerAddress), oib: text(p.legal?.oib),
+        objectType: text(p.legal?.objectType), authority: text(p.legal?.authority), complaintEmail: text(p.legal?.complaintEmail),
+      },
     },
     site: {
-      // '/images/hero.jpg' is the setup default and was never uploaded
-      heroImage: isRealPhoto(s.heroImage) && s.heroImage !== '/images/hero.jpg' ? s.heroImage : FALLBACK_HERO,
       heroTitle: text(s.heroTitle),
       heroSubtitle: text(s.heroSubtitle),
       heroButtonText: text(s.heroButtonText),
       logoText: text(s.logoText) || 'Apartments Dekanić',
+      photos: Object.fromEntries(Object.entries(DEFAULT_PHOTOS).map(([k, v]) => [k, isRealPhoto(s.photos?.[k]) ? s.photos[k] : v])) as Record<PhotoSlot, string>,
     },
     sections: Array.isArray(s.sections) && s.sections.length
       ? s.sections.filter((x: any) => x?.enabled).map((x: any) => String(x.id))
@@ -158,7 +182,7 @@ export function toPublicSite(data: any): PublicSite {
 /** Cached for five minutes and refreshed at once when the admin saves. */
 export const getPublicSite = unstable_cache(
   async () => toPublicSite(await loadSiteData()),
-  ['public-site-v2'],
+  ['public-site-v3'],
   { tags: [SITE_DATA_TAG], revalidate: 300 },
 );
 

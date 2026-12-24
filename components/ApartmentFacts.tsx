@@ -16,9 +16,9 @@ export default function ApartmentFacts({ apt, className = '' }: { apt: PublicApa
   return (
     <dl className={className}>
       {facts.map(([label, value]) => (
-        <div key={label} className="flex flex-col-reverse">
-          <dt className="text-ink-soft">{cap(label)}</dt>
-          <dd className="font-serif text-3xl tabular-nums">{value}</dd>
+        <div key={label} className="flex flex-col-reverse justify-end gap-2">
+          <dt className="text-lg text-ink-soft">{cap(label)}</dt>
+          <dd className="display whitespace-nowrap text-[2.6rem] tabular-nums sm:text-6xl">{value}</dd>
         </div>
       ))}
     </dl>

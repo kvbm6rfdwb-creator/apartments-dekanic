@@ -25,7 +25,7 @@ const translateCached = unstable_cache(
 
 /** Returns the originals if translation is not configured or fails. */
 export async function translateContent(texts: string[], locale: string): Promise<string[]> {
-  if (locale === 'en' || !process.env.GOOGLE_TRANSLATE_API_KEY || !texts.some(Boolean)) return texts;
+  if (!process.env.GOOGLE_TRANSLATE_API_KEY || !texts.some(Boolean)) return texts;
   try {
     const filled = texts.filter(Boolean);
     const translated = await translateCached(filled, locale);

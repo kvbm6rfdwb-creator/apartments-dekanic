@@ -26,6 +26,12 @@ export interface Pricing {
   specials?:      Season[];   // exact dates in one year. They win over seasons.
 }
 
+const TOURIST_TAX = /tourist\s*tax|turisti[cč]ka\s+pristojba|boravi[sš]na\s+pristojba/i;
+
+/** Croatian law: the price shown to a guest already includes the tourist tax. */
+export const withTaxIncluded = (fees: Fee[] | undefined): Fee[] =>
+  (fees || []).map(f => (TOURIST_TAX.test(f?.name || '') ? { ...f, showGuest: false } : f));
+
 /** Seasons may wrap over New Year, such as 10-01 to 05-31. */
 export function seasonForDate<T extends { from: string; to: string }>(date: Date, seasons: T[] = []): T | undefined {
   const md = format(date, 'MM-dd');
@@ -66,7 +72,7 @@ export function minStayForDate(date: Date, rules: MinStayRule[], specials: Seaso
 
 /** Costs already inside the nightly price, such as cleaning. For the host only. */
 export function includedCosts(fees: Fee[] | undefined, nights: number, guests: number): number {
-  return (fees || []).filter(f => !f.showGuest).reduce((s, f) => s + feeAmount(f, nights, guests), 0);
+  return withTaxIncluded(fees).filter(f => !f.showGuest).reduce((s, f) => s + feeAmount(f, nights, guests), 0);
 }
 const feeAmount = (f: Fee, nights: number, guests: number) =>
   Number(f.amount || 0) * (f.type === 'per_night' ? nights : f.type === 'per_person' ? guests : 1);
@@ -97,7 +103,7 @@ export function calcPrice(from: Date, to: Date, pricing: Pricing, guests = 1): P
   const nightGroups = [...groups.values()].map(g => ({ ...g, subtotal: g.nights * g.rate }));
   const subtotal = nightGroups.reduce((s, g) => s + g.subtotal, 0);
 
-  const feesHost: FeeBreakdown[] = (pricing.fees || []).map(f => ({
+  const feesHost: FeeBreakdown[] = withTaxIncluded(pricing.fees).map(f => ({
     name: f.name,
     showGuest: f.showGuest,
     amount: feeAmount(f, nights, guests),

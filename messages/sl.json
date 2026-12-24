@@ -11,9 +11,9 @@
     "skip": "Preskoči na vsebino"
   },
   "hero": {
-    "subtitle": "Neposredno ob jadranski obali · Baška · Hrvaška",
+    "subtitle": "Družinski apartmaji v Baški na otoku Krku",
     "cta": "Razišči apartmaje",
-    "title": "Vaš raj na otoku Krk"
+    "title": "Baška, brez naglice."
   },
   "apartments": {
     "title": "Naši apartmaji",
@@ -32,15 +32,17 @@
     "parking": "Parkirišče",
     "size": "Površina",
     "detailsOnRequest": "Fotografije in podrobnosti na zahtevo",
-    "askHost": "Vprašajte gostitelja o tem apartmaju"
+    "askHost": "Vprašajte gostitelja o tem apartmaju",
+    "saraText": "Prostor za vso družino, 14 minut hoje od plaže.",
+    "registration": "Registracijska številka"
   },
   "whyBook": {
     "title": "Zakaj rezervirati neposredno?",
-    "subtitle": "Boljše cene, osebna storitev in popoln mir.",
-    "price": "Garancija najboljše cene",
-    "priceDesc": "Prihranite do 10 % z neposredno rezervacijo — brez provizij platforme, brez posrednikov.",
-    "available": "Vedno dosegljivi",
-    "availableDesc": "Neposreden stik z gostiteljem za vsa vprašanja ali posebne zahteve.",
+    "subtitle": "Dogovarjate se neposredno z družino, ki vas sprejme.",
+    "price": "Do 10 % ceneje",
+    "priceDesc": "V primerjavi z rezervacijo prek platforme, ker ni njene provizije.",
+    "available": "Odgovori vam gostitelj",
+    "availableDesc": "Vprašajte po sporočilu ali telefonu. Odgovorimo v 24 urah.",
     "registered": "Licencirani gostitelj",
     "registeredDesc": "Uradno registriran pri Hrvaški turistični skupnosti kot certificirani lokalni gostitelj."
   },
@@ -73,7 +75,8 @@
   },
   "footer": {
     "rights": "Vse pravice pridržane.",
-    "privacy": "Zasebnost"
+    "privacy": "Zasebnost",
+    "legal": "Pravne informacije"
   },
   "booking": {
     "back": "Nazaj",
@@ -127,7 +130,8 @@
     "sendByEmail": "Pošlji po e-pošti",
     "sendByWhatsapp": "Pošlji prek WhatsAppa",
     "greeting": "Pozdravljeni! Zanima me {name}.",
-    "privacyLink": "Kako uporabljamo vaše podatke"
+    "privacyLink": "Kako uporabljamo vaše podatke",
+    "taxIncluded": "Turistična taksa je vključena v ceno."
   },
   "calendar": {
     "loading": "Nalaganje razpoložljivosti…",
@@ -154,6 +158,17 @@
       "unhealthy": "Nezdrava",
       "veryUnhealthy": "Zelo nezdrava",
       "hazardous": "Nevarna"
+    },
+    "now": "Baška zdaj",
+    "sea": "Morje",
+    "kinds": {
+      "sun": "Jasno",
+      "partly": "Delno oblačno",
+      "cloud": "Oblačno",
+      "fog": "Megla",
+      "rain": "Dež",
+      "snow": "Sneg",
+      "storm": "Nevihta"
     }
   },
   "gallery": {
@@ -161,7 +176,9 @@
     "photo": "{name}, fotografija {n}",
     "close": "Zapri fotografije",
     "previous": "Prejšnja fotografija",
-    "next": "Naslednja fotografija"
+    "next": "Naslednja fotografija",
+    "previousItem": "Prejšnje",
+    "nextItem": "Naslednje"
   },
   "notFound": {
     "title": "Strani ni bilo mogoče najti",
@@ -169,9 +186,9 @@
     "home": "Pojdi na domačo stran"
   },
   "meta": {
-    "title": "Apartmaji Dekanić v Baški, otok Krk",
-    "description": "Počitniški apartmaji v Baški na otoku Krk na Hrvaškem. Oglejte si fotografije, preverite razpoložljivost in pošljite povpraševanje neposredno gostitelju.",
-    "apartmentTitle": "{name}, Baška, Krk"
+    "title": "Apartmaji Baška, otok Krk | Apartmaji Dekanić",
+    "description": "Družinski apartmaji v Baški na otoku Krku, 14 minut hoje od plaže. Oglejte si fotografije in cene ter pišite neposredno gostitelju.",
+    "apartmentTitle": "{name}: apartma v Baški, Krk"
   },
   "amenityGroups": {
     "internet": "Internet in mediji",
@@ -242,5 +259,12 @@
     "petFriendly": "Hišni ljubljenčki dobrodošli",
     "breakfast": "Zajtrk vključen",
     "welcomeBasket": "Košarica dobrodošlice"
+  },
+  "guide": {
+    "title": "Spoznajte Baško",
+    "beaches": "Plaže",
+    "gettingHere": "Prihod in parkiranje",
+    "thingsToDo": "Kaj početi",
+    "inEnglish": "v angleščini"
   }
 }

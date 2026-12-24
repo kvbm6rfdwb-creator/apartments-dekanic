@@ -30,7 +30,11 @@ export function parseIcal(text: string): BlockedRange[] {
 }
 
 /** `complete` is false when a calendar could not be read, so the page can say so. */
-export async function getAvailability(apt: any, fresh = false): Promise<{ blocked: BlockedRange[]; complete: boolean }> {
+export async function getAvailability(apt: any, bookings: any[] = [], fresh = false): Promise<{ blocked: BlockedRange[]; complete: boolean }> {
+  // Reservations the family entered by hand, such as a phone booking
+  const own: BlockedRange[] = bookings
+    .filter(b => (b?.apartment || b?.aptId) === apt?.id && (!b.status || b.status === 'confirmed') && b.checkIn && b.checkOut > b.checkIn)
+    .map(b => ({ start: b.checkIn, end: b.checkOut }));
   const urls = Object.values((apt?.ical || {}) as Record<string, string>)
     .filter(u => typeof u === 'string' && /^https:\/\//.test(u));
   let complete = urls.length > 0;
@@ -50,5 +54,5 @@ export async function getAvailability(apt: any, fresh = false): Promise<{ blocke
       return [];
     }
   }));
-  return { blocked: lists.flat().sort((a, b) => a.start.localeCompare(b.start)), complete };
+  return { blocked: [...own, ...lists.flat()].sort((a, b) => a.start.localeCompare(b.start)), complete };
 }

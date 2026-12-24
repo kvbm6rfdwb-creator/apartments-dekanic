@@ -2,9 +2,9 @@ import { routing } from '@/routing';
 import { SITE_URL } from './siteUrl';
 
 /** Every language version points to itself and lists the others. `path` is '' or '/apartments/x'. */
-export function localeAlternates(locale: string, path = '') {
+export function localeAlternates(locale: string, path = '', locales: readonly string[] = routing.locales) {
   const languages: Record<string, string> = Object.fromEntries(
-    routing.locales.map(l => [l, `${SITE_URL}/${l}${path}`]));
+    locales.map(l => [l, `${SITE_URL}/${l}${path}`]));
   languages['x-default'] = `${SITE_URL}/en${path}`;
   return { canonical: `${SITE_URL}/${locale}${path}`, languages };
 }

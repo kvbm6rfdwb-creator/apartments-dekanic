@@ -54,9 +54,26 @@ export async function POST(req: Request) {
     const updatedData = { ...data, guests };
     await saveSiteData(updatedData);
     
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, guests });
   } catch (error) {
     console.error('[GUESTS POST ERROR]', error);
     return NextResponse.json({ error: 'Failed to save guest' }, { status: 500 });
+  }
+}
+
+/** Removes a guest and their requests, for example when they ask for it (GDPR). */
+export async function DELETE(req: Request) {
+  if (!(await isAuthenticated(req))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  try {
+    const id = new URL(req.url).searchParams.get('id');
+    if (!id) return NextResponse.json({ error: 'Missing id' }, { status: 400 });
+    const data = await loadSiteDataForUpdate();
+    const guests = (data.guests || []).filter((g: any) => g.id !== id);
+    const inquiries = (data.inquiries || []).filter((i: any) => i.guestId !== id);
+    await saveSiteData({ ...data, guests, inquiries });
+    return NextResponse.json({ success: true, guests, inquiries });
+  } catch (e: any) {
+    console.error('[GUEST DELETE ERROR]', e?.message);
+    return NextResponse.json({ error: 'Failed to delete' }, { status: 500 });
   }
 }

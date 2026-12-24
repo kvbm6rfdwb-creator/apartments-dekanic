@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, Eye, EyeOff, Loader2, ArrowRight } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -26,53 +26,32 @@ export default function AdminLogin() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),
-    });
-    if (res.ok) router.push('/admin');
-    else {
-      const d = await res.json();
-      setError(d.error || 'Incorrect password.');
-      setLoading(false);
-    }
+    }).catch(() => null);
+    if (res?.ok) { router.push('/admin'); return; }
+    setError(res?.status === 401 ? 'Lozinka nije točna.' : res?.status === 429 ? 'Previše pokušaja. Pričekajte 10 minuta pa pokušajte ponovno.' : 'Prijava nije uspjela. Provjerite internet i pokušajte ponovno.');
+    setLoading(false);
   };
 
   if (checking) return (
-    <div className="min-h-screen flex items-center justify-center">
-      <Loader2 size={32} className="animate-spin text-sand-600" />
-    </div>
+    <main className="grid min-h-dvh place-items-center"><Loader2 size={32} className="animate-spin text-adria-600" aria-label="Učitavam" /></main>
   );
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-stone-100">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-sand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <Lock size={28} className="text-white" />
-          </div>
-          <h1 className="font-serif text-3xl text-stone-900">Admin Panel</h1>
-          <p className="text-stone-400 text-sm mt-1">Apartments Dekanić</p>
-        </div>
-        <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-8 shadow-sm border border-stone-200 space-y-5">
+    <main className="grid min-h-dvh place-items-center px-5">
+      <div className="w-full max-w-md">
+        <h1 className="text-5xl">Prijava</h1>
+        <p className="mt-2 text-ink-soft">Uređivanje stranice Apartments Dekanić</p>
+        <form onSubmit={handleSubmit} className="mt-7 space-y-5 rounded-3xl bg-white p-6 sm:p-8">
           <div>
-            <label className="block text-xs font-semibold text-stone-500 uppercase tracking-widest mb-2">Password</label>
-            <div className="relative">
-              <input type={show ? 'text' : 'password'} value={password}
-                onChange={e => setPassword(e.target.value)} required autoFocus
-                className="w-full px-4 py-3 pr-11 rounded-xl border border-stone-200 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-sand-400 transition-all"
-                placeholder="Enter your admin password" />
-              <button type="button" onClick={() => setShow(v => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600">
-                {show ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
+            <label htmlFor="password" className="mb-1.5 block font-semibold">Lozinka</label>
+            <input id="password" type={show ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required autoFocus autoComplete="current-password"
+              aria-describedby={error ? 'login-error' : undefined} aria-invalid={!!error} className="field" />
+            <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="h-6 w-6 accent-[#0077a6]" checked={show} onChange={e => setShow(e.target.checked)} />Prikaži lozinku</label>
           </div>
-          {error && <p className="text-red-500 text-xs text-center font-medium bg-red-50 py-2 px-3 rounded-lg">{error}</p>}
-          <button type="submit" disabled={loading}
-            className="w-full py-3.5 bg-sand-600 hover:bg-sand-700 disabled:opacity-60 text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2">
-            {loading ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}
-            {loading ? 'Signing in…' : 'Sign In'}
-          </button>
+          {error && <p id="login-error" role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-red-900">{error}</p>}
+          <button type="submit" disabled={loading} className="btn-dark w-full">{loading ? 'Prijavljujem…' : 'Prijavi se'}</button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

@@ -11,9 +11,9 @@
     "skip": "Ugrás a tartalomhoz"
   },
   "hero": {
-    "subtitle": "Közvetlenül az Adriai-tenger partján · Baška · Horvátország",
+    "subtitle": "Családi apartmanok Baškában, Krk szigetén",
     "cta": "Fedezze fel az apartmanokat",
-    "title": "Az Ön paradicsoma Krk szigetén"
+    "title": "Baška, sietség nélkül."
   },
   "apartments": {
     "title": "Apartmanjaink",
@@ -32,15 +32,17 @@
     "parking": "Parkoló",
     "size": "Alapterület",
     "detailsOnRequest": "Fotók és részletek kérésre",
-    "askHost": "Kérdezze a házigazdát erről az apartmanról"
+    "askHost": "Kérdezze a házigazdát erről az apartmanról",
+    "saraText": "Hely az egész családnak, 14 perc sétára a strandtól.",
+    "registration": "Nyilvántartási szám"
   },
   "whyBook": {
     "title": "Miért foglaljon közvetlenül?",
-    "subtitle": "Jobb árak, személyes szolgáltatás és teljes nyugalom.",
-    "price": "Legjobb ár garancia",
-    "priceDesc": "Takarítson meg akár 10%-ot közvetlen foglalásnál — nincsenek platformdíjak, nincsenek közvetítők.",
-    "available": "Mindig elérhető",
-    "availableDesc": "Közvetlen kapcsolat a szállásadóval minden kérdés vagy különleges igény esetén.",
+    "subtitle": "Közvetlenül azzal a családdal egyeztet, amely fogadja Önt.",
+    "price": "Akár 10%-kal olcsóbb",
+    "priceDesc": "A platformon keresztüli foglaláshoz képest, mert nincs platformdíj.",
+    "available": "A szállásadó válaszol",
+    "availableDesc": "Kérdezzen üzenetben vagy telefonon. 24 órán belül válaszolunk.",
     "registered": "Engedéllyel rendelkező szállásadó",
     "registeredDesc": "Hivatalosan bejegyezve a Horvát Idegenforgalmi Hivatal által minősített helyi szállásadóként."
   },
@@ -73,7 +75,8 @@
   },
   "footer": {
     "rights": "Minden jog fenntartva.",
-    "privacy": "Adatvédelem"
+    "privacy": "Adatvédelem",
+    "legal": "Jogi információk"
   },
   "booking": {
     "back": "Vissza",
@@ -127,7 +130,8 @@
     "sendByEmail": "Küldés e-mailben",
     "sendByWhatsapp": "Küldés WhatsAppon",
     "greeting": "Üdvözlöm! Érdekelne: {name}.",
-    "privacyLink": "Hogyan használjuk az adatait"
+    "privacyLink": "Hogyan használjuk az adatait",
+    "taxIncluded": "Az idegenforgalmi adót az ár tartalmazza."
   },
   "calendar": {
     "loading": "Elérhetőség betöltése…",
@@ -154,6 +158,17 @@
       "unhealthy": "Egészségtelen",
       "veryUnhealthy": "Nagyon egészségtelen",
       "hazardous": "Veszélyes"
+    },
+    "now": "Baška most",
+    "sea": "Tenger",
+    "kinds": {
+      "sun": "Derült",
+      "partly": "Részben felhős",
+      "cloud": "Felhős",
+      "fog": "Köd",
+      "rain": "Eső",
+      "snow": "Havazás",
+      "storm": "Zivatar"
     }
   },
   "gallery": {
@@ -161,7 +176,9 @@
     "photo": "{name}, {n}. fotó",
     "close": "Fotók bezárása",
     "previous": "Előző fotó",
-    "next": "Következő fotó"
+    "next": "Következő fotó",
+    "previousItem": "Előző",
+    "nextItem": "Következő"
   },
   "notFound": {
     "title": "Az oldal nem található",
@@ -169,9 +186,9 @@
     "home": "Ugrás a kezdőlapra"
   },
   "meta": {
-    "title": "Dekanić apartmanok Baškában, Krk szigetén",
-    "description": "Nyaralóapartmanok Baškában, Krk szigetén, Horvátországban. Nézze meg a fotókat és a szabad időpontokat, és írjon közvetlenül a házigazdának.",
-    "apartmentTitle": "{name}, Baška, Krk"
+    "title": "Apartman Baška, Krk sziget | Dekanić apartmanok",
+    "description": "Családi apartmanok Baškában, Krk szigetén, 14 perc sétára a strandtól. Fotók, árak és közvetlen kapcsolat a szállásadóval.",
+    "apartmentTitle": "{name}: apartman Baškában, Krk"
   },
   "amenityGroups": {
     "internet": "Internet és média",
@@ -242,5 +259,12 @@
     "petFriendly": "Háziállat hozható",
     "breakfast": "Reggelivel",
     "welcomeBasket": "Üdvözlőkosár"
+  },
+  "guide": {
+    "title": "Fedezze fel Baškát",
+    "beaches": "Strandok",
+    "gettingHere": "Megközelítés és parkolás",
+    "thingsToDo": "Programok",
+    "inEnglish": "angolul"
   }
 }

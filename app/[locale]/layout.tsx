@@ -8,11 +8,12 @@ import { ogLocale } from '@/lib/seo';
 import { SITE_URL } from '@/lib/siteUrl';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import Reveal from '@/components/Reveal';
 
 type Params = { params: Promise<{ locale: string }> };
 const isLocale = (l: string) => (routing.locales as readonly string[]).includes(l);
 
-export const viewport: Viewport = { themeColor: '#08282f' };
+export const viewport: Viewport = { themeColor: '#04141f' };
 
 export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: t('title'), description: t('description'),
       images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Baška, Krk' }],
     },
+    ...(process.env.GOOGLE_SITE_VERIFICATION && { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }),
     twitter: { card: 'summary_large_image' },
   };
 }
@@ -48,13 +50,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale}>
       <head>
-        <link rel="preload" href="/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body className="site">
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <Navbar logoText={data.site.logoText} phone={data.property.phone} whatsapp={data.property.whatsapp} sections={data.sections} />
           <main id="main">{children}</main>
+          <Reveal />
           <Footer name={data.site.logoText} apartments={data.apartments} />
         </NextIntlClientProvider>
       </body>

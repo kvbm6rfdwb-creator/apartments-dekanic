@@ -36,8 +36,9 @@ function PriceSummary({ price }: { price: PriceBreakdown }) {
       ))}
       <div className="flex items-baseline justify-between gap-4 pt-1">
         <dt className="font-semibold">{t('estimatedTotal')}</dt>
-        <dd className="font-serif text-2xl tabular-nums">{fmtEur(price.totalGuest, locale)}</dd>
+        <dd className="text-[1.75rem] font-semibold tracking-[-.03em] tabular-nums">{fmtEur(price.totalGuest, locale)}</dd>
       </div>
+      <div className="text-ink-soft"><dt className="sr-only">{t('touristTax')}</dt><dd>{t('taxIncluded')}</dd></div>
     </dl>
   );
 }
@@ -98,6 +99,15 @@ export default function BookingRequest({ apt, whatsapp, email }: Props) {
   const nights = from && to ? differenceInCalendarDays(to, from) : 0;
   const price = from && to && apt.pricing ? calcPrice(from, to, apt.pricing, guests) : null;
   const today = startOfToday();
+
+  // Open the calendar where the first free night is, not on months that are already full
+  const firstFree = useMemo(() => {
+    for (let i = 0; i < 540; i++) {
+      const day = addDays(startOfToday(), i);
+      if (!isNightBlocked(toDay(day), calendar?.blocked || [])) return day;
+    }
+    return startOfToday();
+  }, [calendar]);
 
   // While check-out is still open, the day another guest arrives is a valid departure day
   const canCheckOut = (d: Date) => !!from && !to && d > from && !stayOverlaps(toDay(from), toDay(d), blocked);
@@ -199,12 +209,12 @@ export default function BookingRequest({ apt, whatsapp, email }: Props) {
     </div>
   );
 
-  const card = 'scroll-mt-24 border border-karst-200 bg-white p-5 sm:p-7';
+  const card = 'scroll-mt-20 rounded-tile bg-white p-5 shadow-[0_10px_60px_rgba(4,20,31,.13)] ring-1 ring-black/5 sm:p-8';
 
   if (done) return (
     <section id="booking" className={card}>
       <span className="grid h-12 w-12 place-items-center rounded-full bg-adria-800 text-white"><Check aria-hidden="true" /></span>
-      <h2 ref={heading} tabIndex={-1} className="mt-5 scroll-mt-28 text-3xl focus:outline-none">{t('requestSent')}</h2>
+      <h2 ref={heading} tabIndex={-1} className="mt-5 scroll-mt-28 text-4xl focus:outline-none">{t('requestSent')}</h2>
       <p className="mb-6 mt-2 text-ink-soft">
         {t.rich('confirmReply', { email: form.email, strong: c => <strong className="text-ink [overflow-wrap:anywhere]">{c}</strong> })}
       </p>
@@ -235,7 +245,7 @@ export default function BookingRequest({ apt, whatsapp, email }: Props) {
           ) : (
             <div className="cal min-h-[23.5rem]">
               <DayPicker
-                mode="range" selected={range} onSelect={(_, day) => pick(day)}
+                mode="range" defaultMonth={from || firstFree} selected={range} onSelect={(_, day) => pick(day)}
                 disabled={isDisabled} startMonth={today} endMonth={addDays(today, 550)} weekStartsOn={1} fixedWeeks={false}
                 modifiers={{ booked: d => d >= today && isBooked(d) }}
                 modifiersClassNames={{ booked: 'is-booked' }}
@@ -260,17 +270,17 @@ export default function BookingRequest({ apt, whatsapp, email }: Props) {
           )}
 
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[.95rem] text-ink-soft" aria-hidden="true">
-            <li className="flex items-center gap-2"><span className="h-4 w-4 border border-karst-300" />{tc('available')}</li>
-            <li className="flex items-center gap-2"><span className="h-4 w-4 border border-karst-300 bg-[repeating-linear-gradient(135deg,#ebeeeb_0_4px,#bcc5c2_4px_6px)]" />{tc('booked')}</li>
-            <li className="flex items-center gap-2"><span className="h-4 w-4 bg-adria-800" />{tc('selected')}</li>
+            <li className="flex items-center gap-2"><span className="h-4 w-4 rounded border border-karst-300" />{tc('available')}</li>
+            <li className="flex items-center gap-2"><span className="h-4 w-4 rounded border border-karst-300 bg-[repeating-linear-gradient(135deg,#f2f5f7_0_4px,#b7c3ca_4px_6px)]" />{tc('booked')}</li>
+            <li className="flex items-center gap-2"><span className="h-4 w-4 rounded bg-adria-600" />{tc('selected')}</li>
           </ul>
 
           <div aria-live="polite">
-            {calendar && !calendar.complete && <p className="mt-4 bg-apricot-100 px-4 py-3">{tc('incomplete')}</p>}
-            {notice && <p className="mt-4 bg-apricot-100 px-4 py-3">{notice}</p>}
+            {calendar && !calendar.complete && <p className="mt-4 rounded-2xl bg-apricot-100 px-4 py-3">{tc('incomplete')}</p>}
+            {notice && <p className="mt-4 rounded-2xl bg-apricot-100 px-4 py-3">{notice}</p>}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 border border-karst-300">
+          <div className="mt-5 grid grid-cols-2 rounded-2xl border border-karst-300">
             {([[tc('checkIn'), from], [tc('checkOut'), to]] as const).map(([label, date], i) => (
               <div key={label} className={`px-4 py-3 ${i ? 'border-l border-karst-300' : ''}`}>
                 <p className="text-[.95rem] text-ink-soft">{label}</p>
@@ -281,10 +291,10 @@ export default function BookingRequest({ apt, whatsapp, email }: Props) {
               <p><span className="text-ink-soft">{t('guests')}</span></p>
               <div className="flex items-center">
                 <button type="button" onClick={() => setGuests(g => g - 1)} disabled={guests <= 1} aria-label={t('fewerGuests')}
-                  className="grid h-11 w-11 place-items-center rounded-sm hover:bg-karst-100 disabled:opacity-30"><Minus size={18} aria-hidden="true" /></button>
+                  className="grid h-11 w-11 place-items-center rounded-full hover:bg-karst-100 disabled:opacity-30"><Minus size={18} aria-hidden="true" /></button>
                 <output aria-live="polite" className="w-8 text-center font-semibold tabular-nums">{guests}</output>
                 <button type="button" onClick={() => setGuests(g => g + 1)} disabled={guests >= capacity} aria-label={t('moreGuests')}
-                  className="grid h-11 w-11 place-items-center rounded-sm hover:bg-karst-100 disabled:opacity-30"><Plus size={18} aria-hidden="true" /></button>
+                  className="grid h-11 w-11 place-items-center rounded-full hover:bg-karst-100 disabled:opacity-30"><Plus size={18} aria-hidden="true" /></button>
               </div>
             </div>
           </div>
@@ -324,15 +334,15 @@ export default function BookingRequest({ apt, whatsapp, email }: Props) {
           {rows([...summary, ...contactRows])}
           {price && <PriceSummary price={price} />}
           <p><a href={`/${siteLocale}/privacy`} target="_blank" className="link">{t('privacyLink')}</a></p>
-          <p className="bg-karst-100 px-4 py-3">{t('noPaymentNow')}</p>
+          <p className="rounded-2xl bg-karst-100 px-4 py-3">{t('noPaymentNow')}</p>
           <div role="alert">
             {failure && (
-              <div className="border-l-4 border-red-700 bg-red-50 px-4 py-3">
+              <div className="rounded-2xl bg-red-50 px-4 py-3 text-red-900">
                 <p>{t(failure === 'tooMany' ? 'errTooMany' : 'errDelivery')}</p>
                 {failure === 'delivery' && (
                   <div className="mt-3 flex flex-wrap gap-3">
                     {whatsapp && <a href={waLink(fullMessage)} target="_blank" rel="noopener noreferrer" className="btn-dark"><WhatsAppIcon />{t('sendByWhatsapp')}</a>}
-                    <a href={`mailto:${email}?subject=${encodeURIComponent(apt.name)}&body=${encodeURIComponent(fullMessage)}`} className="btn-line bg-white">{t('sendByEmail')}</a>
+                    <a href={`mailto:${email}?subject=${encodeURIComponent(apt.name)}&body=${encodeURIComponent(fullMessage)}`} className="btn-line">{t('sendByEmail')}</a>
                   </div>
                 )}
               </div>

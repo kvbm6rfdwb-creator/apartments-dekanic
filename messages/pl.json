@@ -11,9 +11,9 @@
     "skip": "Przejdź do treści"
   },
   "hero": {
-    "subtitle": "Bezpośrednio na wybrzeżu adriatyckim · Baška · Chorwacja",
+    "subtitle": "Rodzinne apartamenty w Bašce na wyspie Krk",
     "cta": "Przeglądaj apartamenty",
-    "title": "Twój raj na wyspie Krk"
+    "title": "Baška, bez pośpiechu."
   },
   "apartments": {
     "title": "Nasze apartamenty",
@@ -32,15 +32,17 @@
     "parking": "Parking",
     "size": "Powierzchnia",
     "detailsOnRequest": "Zdjęcia i szczegóły na zapytanie",
-    "askHost": "Zapytaj gospodarza o ten apartament"
+    "askHost": "Zapytaj gospodarza o ten apartament",
+    "saraText": "Miejsce dla całej rodziny, 14 minut pieszo od plaży.",
+    "registration": "Numer rejestracyjny"
   },
   "whyBook": {
     "title": "Dlaczego rezerwować bezpośrednio?",
-    "subtitle": "Lepsze ceny, osobista obsługa i pełny spokój.",
-    "price": "Gwarancja najlepszej ceny",
-    "priceDesc": "Zaoszczędź do 10% rezerwując bezpośrednio — bez prowizji platformy, bez pośredników.",
-    "available": "Zawsze dostępny",
-    "availableDesc": "Bezpośredni kontakt z gospodarzem w razie pytań lub specjalnych próśb.",
+    "subtitle": "Umawiasz się bezpośrednio z rodziną, która Cię przyjmie.",
+    "price": "Nawet 10% taniej",
+    "priceDesc": "W porównaniu z rezerwacją przez platformę, bo nie ma jej prowizji.",
+    "available": "Odpowiada gospodarz",
+    "availableDesc": "Pytaj wiadomością lub telefonicznie. Odpowiadamy w ciągu 24 godzin.",
     "registered": "Licencjonowany gospodarz",
     "registeredDesc": "Oficjalnie zarejestrowany przez Chorwacką Radę Turystyki jako certyfikowany lokalny gospodarz."
   },
@@ -73,7 +75,8 @@
   },
   "footer": {
     "rights": "Wszelkie prawa zastrzeżone.",
-    "privacy": "Prywatność"
+    "privacy": "Prywatność",
+    "legal": "Informacje prawne"
   },
   "booking": {
     "back": "Wstecz",
@@ -127,7 +130,8 @@
     "sendByEmail": "Wyślij e-mailem",
     "sendByWhatsapp": "Wyślij przez WhatsApp",
     "greeting": "Dzień dobry! Interesuje mnie {name}.",
-    "privacyLink": "Jak wykorzystujemy Twoje dane"
+    "privacyLink": "Jak wykorzystujemy Twoje dane",
+    "taxIncluded": "Opłata turystyczna jest wliczona w cenę."
   },
   "calendar": {
     "loading": "Ładowanie dostępności…",
@@ -154,6 +158,17 @@
       "unhealthy": "Niezdrowa",
       "veryUnhealthy": "Bardzo niezdrowa",
       "hazardous": "Niebezpieczna"
+    },
+    "now": "Baška teraz",
+    "sea": "Morze",
+    "kinds": {
+      "sun": "Bezchmurnie",
+      "partly": "Częściowe zachmurzenie",
+      "cloud": "Pochmurno",
+      "fog": "Mgła",
+      "rain": "Deszcz",
+      "snow": "Śnieg",
+      "storm": "Burza"
     }
   },
   "gallery": {
@@ -161,7 +176,9 @@
     "photo": "{name}, zdjęcie {n}",
     "close": "Zamknij zdjęcia",
     "previous": "Poprzednie zdjęcie",
-    "next": "Następne zdjęcie"
+    "next": "Następne zdjęcie",
+    "previousItem": "Poprzednie",
+    "nextItem": "Następne"
   },
   "notFound": {
     "title": "Nie znaleziono strony",
@@ -169,9 +186,9 @@
     "home": "Przejdź do strony głównej"
   },
   "meta": {
-    "title": "Apartamenty Dekanić w Bašce, wyspa Krk",
-    "description": "Apartamenty wakacyjne w Bašce na wyspie Krk w Chorwacji. Zobacz zdjęcia, sprawdź dostępność i wyślij zapytanie bezpośrednio do gospodarza.",
-    "apartmentTitle": "{name}, Baška, Krk"
+    "title": "Apartamenty Baška, wyspa Krk | Apartamenty Dekanić",
+    "description": "Rodzinne apartamenty w Bašce na wyspie Krk, 14 minut pieszo od plaży. Zdjęcia, ceny i zapytanie bezpośrednio do gospodarza.",
+    "apartmentTitle": "{name}: apartament w Bašce, Krk"
   },
   "amenityGroups": {
     "internet": "Internet i media",
@@ -242,5 +259,12 @@
     "petFriendly": "Zwierzęta mile widziane",
     "breakfast": "Śniadanie w cenie",
     "welcomeBasket": "Kosz powitalny"
+  },
+  "guide": {
+    "title": "Poznaj Baškę",
+    "beaches": "Plaże",
+    "gettingHere": "Dojazd i parking",
+    "thingsToDo": "Co robić",
+    "inEnglish": "po angielsku"
   }
 }

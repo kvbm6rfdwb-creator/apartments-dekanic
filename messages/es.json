@@ -11,9 +11,9 @@
     "skip": "Ir al contenido"
   },
   "hero": {
-    "subtitle": "Directamente en la costa adriática · Baška · Croacia",
+    "subtitle": "Apartamentos familiares en Baška, en la isla de Krk",
     "cta": "Explorar los apartamentos",
-    "title": "Tu paraíso en la isla de Krk"
+    "title": "Baška, sin prisas."
   },
   "apartments": {
     "title": "Nuestros apartamentos",
@@ -32,15 +32,17 @@
     "parking": "Aparcamiento",
     "size": "Superficie",
     "detailsOnRequest": "Fotos y detalles a petición",
-    "askHost": "Pregunta al anfitrión por este apartamento"
+    "askHost": "Pregunta al anfitrión por este apartamento",
+    "saraText": "Espacio para toda la familia, a 14 minutos a pie de la playa.",
+    "registration": "Número de registro"
   },
   "whyBook": {
     "title": "¿Por qué reservar directamente?",
-    "subtitle": "Mejores precios, servicio personalizado y total tranquilidad.",
-    "price": "Garantía de mejor precio",
-    "priceDesc": "Ahorra hasta un 10% reservando directamente — sin comisiones de plataforma, sin intermediarios.",
-    "available": "Siempre disponible",
-    "availableDesc": "Contacto directo con el anfitrión para cualquier pregunta o solicitud especial.",
+    "subtitle": "Hablas directamente con la familia que te recibe.",
+    "price": "Hasta un 10 % menos",
+    "priceDesc": "En comparación con reservar en una plataforma, porque no hay comisión.",
+    "available": "Responde el anfitrión",
+    "availableDesc": "Pregunta lo que quieras por mensaje o teléfono. Respondemos en 24 horas.",
     "registered": "Anfitrión autorizado",
     "registeredDesc": "Registrado oficialmente en la Junta de Turismo de Croacia como Local Host certificado."
   },
@@ -73,7 +75,8 @@
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
-    "privacy": "Privacidad"
+    "privacy": "Privacidad",
+    "legal": "Información legal"
   },
   "booking": {
     "back": "Atrás",
@@ -127,7 +130,8 @@
     "sendByEmail": "Enviar por correo",
     "sendByWhatsapp": "Enviar por WhatsApp",
     "greeting": "¡Hola! Me interesa {name}.",
-    "privacyLink": "Cómo se usan tus datos"
+    "privacyLink": "Cómo se usan tus datos",
+    "taxIncluded": "La tasa turística está incluida en el precio."
   },
   "calendar": {
     "loading": "Cargando disponibilidad…",
@@ -154,6 +158,17 @@
       "unhealthy": "No saludable",
       "veryUnhealthy": "Muy no saludable",
       "hazardous": "Peligrosa"
+    },
+    "now": "Baška ahora mismo",
+    "sea": "Mar",
+    "kinds": {
+      "sun": "Despejado",
+      "partly": "Parcialmente nublado",
+      "cloud": "Nublado",
+      "fog": "Niebla",
+      "rain": "Lluvia",
+      "snow": "Nieve",
+      "storm": "Tormenta"
     }
   },
   "gallery": {
@@ -161,7 +176,9 @@
     "photo": "{name}, foto {n}",
     "close": "Cerrar fotos",
     "previous": "Foto anterior",
-    "next": "Foto siguiente"
+    "next": "Foto siguiente",
+    "previousItem": "Anterior",
+    "nextItem": "Siguiente"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -169,9 +186,9 @@
     "home": "Ir a la página de inicio"
   },
   "meta": {
-    "title": "Apartamentos Dekanić en Baška, isla de Krk",
-    "description": "Apartamentos de vacaciones en Baška, en la isla de Krk, Croacia. Mira las fotos, consulta la disponibilidad y envía tu solicitud directamente al anfitrión.",
-    "apartmentTitle": "{name} en Baška, Krk"
+    "title": "Apartamentos en Baška, isla de Krk | Apartamentos Dekanić",
+    "description": "Apartamentos familiares en Baška, isla de Krk, a 14 minutos a pie de la playa. Mira fotos y precios y escribe directamente al anfitrión.",
+    "apartmentTitle": "{name}: apartamento en Baška, Krk"
   },
   "amenityGroups": {
     "internet": "Internet y multimedia",
@@ -242,5 +259,12 @@
     "petFriendly": "Se admiten mascotas",
     "breakfast": "Desayuno incluido",
     "welcomeBasket": "Cesta de bienvenida"
+  },
+  "guide": {
+    "title": "Descubre Baška",
+    "beaches": "Playas",
+    "gettingHere": "Cómo llegar y aparcar",
+    "thingsToDo": "Qué hacer",
+    "inEnglish": "en inglés"
   }
 }

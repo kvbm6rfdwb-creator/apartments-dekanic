@@ -11,9 +11,9 @@
     "skip": "Zum Inhalt springen"
   },
   "hero": {
-    "subtitle": "Direkt an der Adriaküste · Baška · Kroatien",
+    "subtitle": "Familiengeführte Apartments in Baška auf der Insel Krk",
     "cta": "Apartments entdecken",
-    "title": "Ihr Paradies auf der Insel Krk"
+    "title": "Baška, ganz in Ruhe."
   },
   "apartments": {
     "title": "Unsere Apartments",
@@ -32,15 +32,17 @@
     "parking": "Parkplatz",
     "size": "Größe",
     "detailsOnRequest": "Fotos und Details auf Anfrage",
-    "askHost": "Fragen Sie den Gastgeber nach diesem Apartment"
+    "askHost": "Fragen Sie den Gastgeber nach diesem Apartment",
+    "saraText": "Platz für die ganze Familie, 14 Gehminuten vom Strand.",
+    "registration": "Registrierungsnummer"
   },
   "whyBook": {
     "title": "Warum direkt buchen?",
-    "subtitle": "Bessere Preise, persönlicher Service und vollständige Sicherheit.",
-    "price": "Bestpreisgarantie",
-    "priceDesc": "Sparen Sie bis zu 10% bei Direktbuchung — keine Plattformgebühren, keine Zwischenhändler.",
-    "available": "Immer erreichbar",
-    "availableDesc": "Direkter Kontakt mit dem Gastgeber für alle Fragen und Sonderwünsche.",
+    "subtitle": "Sie sprechen direkt mit der Familie, die Sie empfängt.",
+    "price": "Bis zu 10 % günstiger",
+    "priceDesc": "Im Vergleich zur Buchung über eine Plattform, weil deren Gebühr entfällt.",
+    "available": "Antwort vom Gastgeber",
+    "availableDesc": "Fragen Sie per Nachricht oder Telefon. Wir melden uns innerhalb von 24 Stunden.",
     "registered": "Lizenzierter Gastgeber",
     "registeredDesc": "Offiziell beim kroatischen Tourismusverband als zertifizierter Local Host registriert."
   },
@@ -73,7 +75,8 @@
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "legal": "Rechtliche Hinweise"
   },
   "booking": {
     "back": "Zurück",
@@ -127,7 +130,8 @@
     "sendByEmail": "Per E-Mail senden",
     "sendByWhatsapp": "Per WhatsApp senden",
     "greeting": "Hallo! Ich interessiere mich für {name}.",
-    "privacyLink": "Wie Ihre Daten verwendet werden"
+    "privacyLink": "Wie Ihre Daten verwendet werden",
+    "taxIncluded": "Die Kurtaxe ist im Preis enthalten."
   },
   "calendar": {
     "loading": "Verfügbarkeit wird geladen…",
@@ -154,6 +158,17 @@
       "unhealthy": "Ungesund",
       "veryUnhealthy": "Sehr ungesund",
       "hazardous": "Gefährlich"
+    },
+    "now": "Baška gerade jetzt",
+    "sea": "Meer",
+    "kinds": {
+      "sun": "Klar",
+      "partly": "Teilweise bewölkt",
+      "cloud": "Bewölkt",
+      "fog": "Nebel",
+      "rain": "Regen",
+      "snow": "Schnee",
+      "storm": "Gewitter"
     }
   },
   "gallery": {
@@ -161,7 +176,9 @@
     "photo": "{name}, Foto {n}",
     "close": "Fotos schließen",
     "previous": "Vorheriges Foto",
-    "next": "Nächstes Foto"
+    "next": "Nächstes Foto",
+    "previousItem": "Zurück",
+    "nextItem": "Weiter"
   },
   "notFound": {
     "title": "Seite nicht gefunden",
@@ -169,9 +186,9 @@
     "home": "Zur Startseite"
   },
   "meta": {
-    "title": "Apartments Dekanić in Baška, Insel Krk",
-    "description": "Ferienwohnungen in Baška auf der Insel Krk, Kroatien. Fotos ansehen, Verfügbarkeit prüfen und direkt beim Gastgeber anfragen.",
-    "apartmentTitle": "{name} in Baška, Krk"
+    "title": "Ferienwohnungen in Baška, Insel Krk | Apartments Dekanić",
+    "description": "Familiengeführte Ferienwohnungen in Baška auf Krk, 14 Gehminuten vom Strand. Fotos und Preise ansehen und direkt beim Gastgeber anfragen.",
+    "apartmentTitle": "{name}: Ferienwohnung in Baška, Krk"
   },
   "amenityGroups": {
     "internet": "Internet und Medien",
@@ -242,5 +259,12 @@
     "petFriendly": "Haustiere willkommen",
     "breakfast": "Frühstück inklusive",
     "welcomeBasket": "Willkommenskorb"
+  },
+  "guide": {
+    "title": "Baška entdecken",
+    "beaches": "Strände",
+    "gettingHere": "Anreise und Parken",
+    "thingsToDo": "Aktivitäten",
+    "inEnglish": "auf Englisch"
   }
 }

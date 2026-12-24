@@ -11,7 +11,7 @@ export async function GET(req: Request) {
   const data = await loadSiteData();
   const apt = data.apartments?.find((a: any) => a.id === id);
   if (!apt) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-  const availability = await getAvailability(apt);
+  const availability = await getAvailability(apt, data.bookings);
   return NextResponse.json(availability, {
     headers: {
       // Do not let the CDN keep an incomplete calendar for half an hour

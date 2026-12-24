@@ -27,7 +27,7 @@ export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
   const menuRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -56,7 +56,9 @@ export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const overPhoto = isHome && !scrolled;
+  const overPhoto = (isHome || pathname.includes('/baska/')) && !scrolled;
+  // Further down the home page the floating bar carries this button
+  const barTakesOver = isHome && scrolled ? 'invisible opacity-0' : '';
   const section = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
   const links = ['apartments', 'reviews', 'location', 'contact'].filter(id => sections.includes(id));
   const bookHref = isApartment ? '#booking' : section('apartments');
@@ -67,17 +69,17 @@ export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
   const brand = (
     <>
       <LogoMark />
-      <span className="whitespace-nowrap font-serif text-[1.15rem] leading-tight sm:text-xl">{logoText}</span>
+      <span className="whitespace-nowrap text-[1.1rem] font-semibold leading-tight tracking-[-.025em] sm:text-xl">{logoText}</span>
     </>
   );
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        overPhoto ? 'on-dark text-white' : 'border-b border-karst-200 bg-karst-50 text-ink'}`}
+        overPhoto ? 'on-dark text-white' : 'bg-white/80 text-ink shadow-[0_1px_0_rgba(4,20,31,.08)] backdrop-blur-xl backdrop-saturate-150'}`}
     >
       <a href="#main" className="btn-dark absolute left-4 top-2 z-10 -translate-y-24 focus:translate-y-0">{t('skip')}</a>
-      <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+      <div className="wrap flex h-16 items-center justify-between gap-6">
         <a href={home} className="flex items-center gap-3">{brand}</a>
 
         <nav className="hidden items-center gap-7 whitespace-nowrap xl:flex 2xl:gap-9">
@@ -94,7 +96,7 @@ export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
               <ChevronDown size={16} aria-hidden="true" className={`transition-transform ${langOpen ? 'rotate-180' : ''}`} />
             </button>
             {langOpen && (
-              <ul id="language-list" className="absolute right-0 top-full w-44 border border-karst-200 bg-white py-2 text-ink shadow-xl">
+              <ul id="language-list" className="absolute right-0 top-full w-48 overflow-hidden rounded-2xl bg-white py-2 text-ink shadow-[0_12px_50px_rgba(4,20,31,.25)]">
                 {locales.map(loc => (
                   <li key={loc}>
                     <a href={inLanguage(loc)} hrefLang={loc} lang={loc} aria-current={loc === locale ? 'true' : undefined}
@@ -106,11 +108,11 @@ export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
               </ul>
             )}
           </div>
-          <a href={bookHref} className={overPhoto ? 'btn-apricot' : 'btn-dark'}>{t('checkAvailability')}</a>
+          <a href={bookHref} className={`${overPhoto ? 'btn-light' : 'btn-dark'} ${barTakesOver} !min-h-10 !px-5 !py-2 !text-base`}>{t('checkAvailability')}</a>
         </nav>
 
         <div className="flex items-center gap-3 xl:hidden">
-          <a href={bookHref} className={`${overPhoto ? 'btn-apricot' : 'btn-dark'} !hidden sm:!inline-flex`}>{t('checkAvailability')}</a>
+          <a href={bookHref} className={`${overPhoto ? 'btn-light' : 'btn-dark'} ${barTakesOver} !hidden !min-h-10 !px-5 !py-2 !text-base sm:!inline-flex`}>{t('checkAvailability')}</a>
           <button
             type="button" onClick={() => menuRef.current?.showModal()} aria-label={t('openMenu')} aria-haspopup="dialog"
             className="-mr-2.5 grid h-12 w-12 place-items-center"
@@ -122,10 +124,10 @@ export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
 
       <dialog
         ref={menuRef} aria-label={t('openMenu')}
-        className="on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-adria-900 text-white backdrop:bg-adria-900"
+        className="sheet on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-adria-900 text-white backdrop:bg-adria-900"
       >
         <div className="flex min-h-full flex-col px-5 pb-8 sm:px-8">
-          <div className="flex h-[4.5rem] shrink-0 items-center justify-between">
+          <div className="flex h-16 shrink-0 items-center justify-between">
             <a href={home} onClick={closeMenu} className="flex items-center gap-3">{brand}</a>
             <button type="button" onClick={closeMenu} aria-label={t('closeMenu')} className="-mr-2.5 grid h-12 w-12 place-items-center">
               <X size={26} aria-hidden="true" />
@@ -133,11 +135,11 @@ export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
           </div>
           <nav className="mt-4 flex flex-col">
             {links.map(id => (
-              <a key={id} href={section(id)} onClick={closeMenu} className="border-b border-white/15 py-4 font-serif text-3xl">{t(id)}</a>
+              <a key={id} href={section(id)} onClick={closeMenu} className="border-b border-white/15 py-4 text-4xl font-semibold tracking-[-.03em]">{t(id)}</a>
             ))}
           </nav>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <a href={bookHref} onClick={closeMenu} className="btn-apricot">{t('checkAvailability')}</a>
+            <a href={bookHref} onClick={closeMenu} className="btn-light">{t('checkAvailability')}</a>
             <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-ghost">
               <WhatsAppIcon /> {phone}
             </a>

@@ -11,9 +11,9 @@
     "skip": "Přejít k obsahu"
   },
   "hero": {
-    "subtitle": "Přímo na pobřeží Jadranu · Baška · Chorvatsko",
+    "subtitle": "Rodinné apartmány v Bašce na ostrově Krk",
     "cta": "Prozkoumat apartmány",
-    "title": "Váš ráj na ostrově Krk"
+    "title": "Baška, beze spěchu."
   },
   "apartments": {
     "title": "Naše apartmány",
@@ -32,15 +32,17 @@
     "parking": "Parkování",
     "size": "Plocha",
     "detailsOnRequest": "Fotografie a podrobnosti na vyžádání",
-    "askHost": "Zeptejte se hostitele na tento apartmán"
+    "askHost": "Zeptejte se hostitele na tento apartmán",
+    "saraText": "Místo pro celou rodinu, 14 minut pěšky od pláže.",
+    "registration": "Registrační číslo"
   },
   "whyBook": {
     "title": "Proč rezervovat přímo?",
-    "subtitle": "Lepší ceny, osobní servis a naprostý klid.",
-    "price": "Garance nejlepší ceny",
-    "priceDesc": "Ušetřete až 10 % při přímé rezervaci — žádné poplatky platformy, žádní zprostředkovatelé.",
-    "available": "Vždy dostupný",
-    "availableDesc": "Přímý kontakt s hostitelem pro jakékoli dotazy nebo zvláštní požadavky.",
+    "subtitle": "Domlouváte se přímo s rodinou, která vás přivítá.",
+    "price": "Až o 10 % levněji",
+    "priceDesc": "Oproti rezervaci přes platformu, protože odpadá její poplatek.",
+    "available": "Odpoví vám hostitel",
+    "availableDesc": "Zeptejte se zprávou nebo telefonicky. Odpovídáme do 24 hodin.",
     "registered": "Licencovaný hostitel",
     "registeredDesc": "Oficiálně registrován u Chorvatské turistické rady jako certifikovaný místní hostitel."
   },
@@ -73,7 +75,8 @@
   },
   "footer": {
     "rights": "Všechna práva vyhrazena.",
-    "privacy": "Ochrana osobních údajů"
+    "privacy": "Ochrana osobních údajů",
+    "legal": "Právní informace"
   },
   "booking": {
     "back": "Zpět",
@@ -127,7 +130,8 @@
     "sendByEmail": "Poslat e-mailem",
     "sendByWhatsapp": "Poslat přes WhatsApp",
     "greeting": "Dobrý den, mám zájem o {name}.",
-    "privacyLink": "Jak používáme vaše údaje"
+    "privacyLink": "Jak používáme vaše údaje",
+    "taxIncluded": "Turistická taxa je zahrnuta v ceně."
   },
   "calendar": {
     "loading": "Načítání dostupnosti…",
@@ -154,6 +158,17 @@
       "unhealthy": "Nezdravá",
       "veryUnhealthy": "Velmi nezdravá",
       "hazardous": "Nebezpečná"
+    },
+    "now": "Baška právě teď",
+    "sea": "Moře",
+    "kinds": {
+      "sun": "Jasno",
+      "partly": "Polojasno",
+      "cloud": "Zataženo",
+      "fog": "Mlha",
+      "rain": "Déšť",
+      "snow": "Sníh",
+      "storm": "Bouřka"
     }
   },
   "gallery": {
@@ -161,7 +176,9 @@
     "photo": "{name}, fotografie {n}",
     "close": "Zavřít fotografie",
     "previous": "Předchozí fotografie",
-    "next": "Další fotografie"
+    "next": "Další fotografie",
+    "previousItem": "Předchozí",
+    "nextItem": "Další"
   },
   "notFound": {
     "title": "Stránka nenalezena",
@@ -169,9 +186,9 @@
     "home": "Přejít na úvodní stránku"
   },
   "meta": {
-    "title": "Apartmány Dekanić v Bašce, ostrov Krk",
-    "description": "Prázdninové apartmány v Bašce na ostrově Krk v Chorvatsku. Prohlédněte si fotografie, ověřte dostupnost a napište přímo hostiteli.",
-    "apartmentTitle": "{name}, Baška, Krk"
+    "title": "Apartmány Baška, ostrov Krk | Apartmány Dekanić",
+    "description": "Rodinné apartmány v Bašce na ostrově Krk, 14 minut pěšky od pláže. Fotografie, ceny a poptávka přímo u hostitele.",
+    "apartmentTitle": "{name}: apartmán v Bašce, Krk"
   },
   "amenityGroups": {
     "internet": "Internet a média",
@@ -242,5 +259,12 @@
     "petFriendly": "Domácí mazlíčci vítáni",
     "breakfast": "Snídaně v ceně",
     "welcomeBasket": "Uvítací košík"
+  },
+  "guide": {
+    "title": "Poznejte Bašku",
+    "beaches": "Pláže",
+    "gettingHere": "Cesta a parkování",
+    "thingsToDo": "Co podniknout",
+    "inEnglish": "v angličtině"
   }
 }

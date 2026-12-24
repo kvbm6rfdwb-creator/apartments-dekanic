@@ -70,7 +70,7 @@ export async function POST(req: Request) {
   const minStay = minStayForDate(from, terms.minStayRules, terms.pricing?.specials, terms.minStay);
   if (differenceInCalendarDays(to, from) < minStay) return fail('min_stay', 400, { minStay });
 
-  const { blocked, complete } = await getAvailability(apt, true);
+  const { blocked, complete } = await getAvailability(apt, data.bookings, true);
   if (stayOverlaps(b.checkIn, b.checkOut, blocked)) return fail('dates_taken', 409);
 
   const price = terms.pricing

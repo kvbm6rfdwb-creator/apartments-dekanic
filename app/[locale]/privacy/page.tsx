@@ -95,12 +95,12 @@ export default async function PrivacyPage({ params }: Params) {
   const l = textLocale(locale);
   const text = TEXT[l];
   return (
-    <article lang={l} className="wrap pb-20 pt-32">
+    <article lang={l} className="wrap pb-24 pt-32 text-lg lg:pt-44">
       <div className="max-w-[68ch]">
         <h1 className="heading">{text.title}</h1>
         <p className="mt-5 text-lg text-ink-soft">{text.intro}</p>
         <h2 className="mt-12 text-2xl">{text.who}</h2>
-        <p className="mt-3">{property.name}<br />{property.address}</p>
+        <p className="mt-3">{property.legal.ownerName && <>{property.legal.ownerName}<br /></>}{property.name}<br />{property.address}</p>
         <p className="mt-2">
           <span lang={locale}>{t('email')}</span>: <a className="link [overflow-wrap:anywhere]" href={`mailto:${property.email}`}>{property.email}</a>
         </p>
