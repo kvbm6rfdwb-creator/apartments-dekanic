@@ -58,7 +58,7 @@ export default function Navbar({ logoText, phone, whatsapp, sections }: Props) {
 
   const overPhoto = (isHome || pathname.includes('/baska/')) && !scrolled;
   // Further down the home page the floating bar carries this button
-  const barTakesOver = isHome && scrolled ? 'invisible opacity-0' : '';
+  const barTakesOver = `overflow-hidden whitespace-nowrap !transition-all duration-500 ${isHome && scrolled ? 'invisible !-ml-7 !max-w-0 !px-0 opacity-0' : 'max-w-xs'}`;
   const section = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
   const links = ['apartments', 'reviews', 'location', 'contact'].filter(id => sections.includes(id));
   const bookHref = isApartment ? '#booking' : section('apartments');
